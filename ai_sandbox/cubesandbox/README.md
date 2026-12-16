@@ -22,6 +22,7 @@
 | 测试回放密度 | [SWE 回放入口](benchmark/swe-replay-density/README.md)、[密度指南](benchmark/swe-replay-density/docs/CUBESANDBOX_DENSITY_GUIDE.md) | 镜像、模板、回放方法及独立运行证据 |
 | 分析内存占用 | [内存测量指南](benchmark/analysis/cubesandbox-memory-density-measurement-guide.md)、[CoW 记账模型](benchmark/analysis/cubesandbox-cow-memory-accounting-model.md) | 内存测量口径、分析报告与勘误 |
 | 理解快照与生命周期 | [Snapshot](snapshot-deep-dive.md)、[Runtime Snapshot](snapshot-runtime-deep-dive.md)、[模板与快照内容](CUBESANDBOX_TEMPLATE_AND_SNAPSHOT_CONTENT_ANALYSIS.md) | 概念、运行机制与数据内容 |
+| 了解跨节点存储优化方案 | [镜像 ext4 入共享卷、冷数据经灵衢互取](design-proposals/juicefs-ub-adapter-20261216/README.md) | 2026-12-16 方案设计草稿：JuiceFS 后端现状、问题、两步方案、风险与 PoC 指标；未做 PoC |
 | 排查 ARM64 恢复故障 | [适配问题汇总](arm64-adaptation-issues-summary-zh.md)、[2026-08-06 调试包](debug/arm64-vgic-ap1r-nmi-active-20260806/README.md) | 历史调查、复现、修复与证据边界 |
 | 构建 guest / 内核 | [openEuler Guest 构建](CUBESANDBOX_OPENEULER_GUEST_IMAGE_BUILD_GUIDE.md)、[SP1 irqbypass 补丁指南](openeuler-24.03-sp1-irqbypass-xarray-v2-build-guide.md) | 镜像、内核与补丁的具体构建流程 |
 | 理解测试用例 | [testcases_analysis](testcases_analysis/README.md) | 测试矩阵、数据流、时序和源码证据 |
@@ -41,6 +42,7 @@
 | [debug/](debug/) | 调查过程与复现包 | 按问题和日期组织的现场、实验及修复验证材料 |
 | [testcases_analysis/](testcases_analysis/README.md) | 测试源码解读 | 用例行为、时序、存储及源码证据 |
 | [articles/](articles/) | 工程文章 | 从专项工作整理的叙事文章；查数值与结论仍回到对应报告 |
+| [design-proposals/](design-proposals/README.md) | 方案设计 | 尚未实现或未验证的改进方案：背景、问题、设计与待确认事项；PoC 结果放 benchmark / perf 并回链 |
 
 `benchmark` 侧重“测什么、怎么测和测试结果”，`perf` 侧重“耗时在哪里、怎样观测”，`c100n100-perf-tuning` 侧重“怎样配置、修改和复测”。同一实验可以跨目录引用，不复制证据包。
 
