@@ -11,7 +11,7 @@
 | CubeSandbox | [专题导航](ai_sandbox/cubesandbox/README.md) | 架构、版本演进、ARM64 适配、镜像与内核、性能、故障修复及历史报告 |
 | AI Sandbox 与 MicroVM | [平台资料导航](ai_sandbox/README.md) | Firecracker、Cloud Hypervisor、StratoVirt、Kata、gVisor、E2B、Nydus 与跨项目分析 |
 | KVM 与 ARM64 虚拟化 | [KVM](kvm/)、[虚拟化](virtualization/) | KVM/QEMU、CPU、内存、中断、timer、virtio、架构手册与学习路线 |
-| Kubernetes 与资源管理 | [kubelet 源代码解析](kubelet源代码解析/)、[Katalyst](katalyst分析/)、[MPAM](mpam/) | kubelet 组件、资源分配、监控与硬件资源隔离 |
+| Kubernetes 与资源管理 | [Kunpeng TAP](kunpeng-tap/README.md)、[kubelet 源代码解析](kubelet源代码解析/)、[Katalyst](katalyst分析/)、[MPAM](mpam/) | 节点拓扑感知调度、kubelet 组件、资源分配、监控与硬件资源隔离 |
 | Kata 启动时延 | [基础测试](kata-startup-latency-lite/README.md)、[direct](kata-startup-latency-direct-lite/README.md)、[direct + Nydus](kata-startup-latency-direct-nydus-lite/README.md) | 各测试方式的独立材料；[direct 结果](results-direct-lite/)与[辅助脚本](scripts/)单独保留 |
 | AI / Agent 调研与负载 | [研究导航](research/README.md) | Agent 趋势、CPU 需求、benchmark 目录与任务工具包 |
 | 可观测性与存储专题 | [tracing](tracing/)、[unified_bus](unified_bus/) | bpftrace 与 ubcache snapshotter 分析 |
