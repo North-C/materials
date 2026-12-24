@@ -1,0 +1,5 @@
+mode,machine,slots,trajectories,commands_executed,commands_planned,wall_s,sum_command_s,matched,known_timeout,known_sigpipe,other_mismatch,replayer_timeout_included_in_other,round_passed_validation,last_slot,last_slot_case,last_slot_commands_s,last_slot_wait_s
+keep_wait,kunpeng950,384,768,63540,63540,4000.873,36903.098,747,11,0,10,0,false,95,Sucrase #800,170.740,3822.639
+keep_wait,epyc9654,384,768,63538,63540,3983.062,34711.963,735,11,0,22,1,false,95,Sucrase #800,151.297,3822.639
+no_wait,kunpeng950,384,384,31770,31770,387.772,53540.601,374,7,3,0,0,false,72,Hipparchus #266,380.969,0.000
+no_wait,epyc9654,384,384,31770,31770,342.671,54753.357,367,7,2,8,0,false,72,Hipparchus #266,327.469,0.000

@@ -1,0 +1,13 @@
+mode,reason,pairs
+no_wait,paired,343
+no_wait,local reference mismatch,8
+no_wait,cross-platform mismatch,12
+no_wait,toolchain constraint,7
+no_wait,platform lock/diff,7
+no_wait,known timeout,7
+keep_wait,paired,690
+keep_wait,local reference mismatch,25
+keep_wait,toolchain constraint,14
+keep_wait,platform lock/diff,14
+keep_wait,known timeout,14
+keep_wait,cross-platform mismatch,11
