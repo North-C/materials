@@ -117,7 +117,7 @@ cat images.lock
 bash prepare.sh
 ```
 
-仓库清单中的 `mssql` 对应 `docker.io/xdlyqdocker/java-replay-jdbc`，`refine` 对应 `docker.io/xdlyqdocker/java-replay-openrefine`。只有对应架构的两个镜像均能按摘要拉取时才能使用这条路径，发布状态见[依赖清单](../DEPENDENCIES.md)。不要把上游原始源镜像、另一架构的镜像或相同标签下的其他版本直接代入。
+仓库清单中的 `mssql` 对应 `docker.io/xdlyqdocker/java-replay-jdbc`，`refine` 对应 `docker.io/xdlyqdocker/java-replay-openrefine`。只有对应架构的两个镜像均能按摘要拉取时才能使用这条路径。2026 年 12 月 24 日 11:54（北京时间）匿名回读标签清单和各架构清单，摘要均与 `images.lock` 一致。当时未从公网重新拉取全部镜像层，使用时请以 `docker pull` 的实际结果为准。验证范围见[依赖清单](../DEPENDENCIES.md)。不要把上游原始源镜像、另一架构的镜像或相同标签下的其他版本直接代入。
 
 **方式二 · 使用已取得的本地离线包。** 无法联网时，在目标机放置同版仓库和三个经校验的输入文件。将文件原样放入仓库根目录的 `downloads/`，再执行离线准备。该路径还需要 zstd。公共数据包来自随实验保留的离线文件，目前未公开，JDK 使用[华为官方毕昇 JDK](https://repo.huaweicloud.com/kunpeng/archive/compiler/bisheng_jdk/) 原包。
 

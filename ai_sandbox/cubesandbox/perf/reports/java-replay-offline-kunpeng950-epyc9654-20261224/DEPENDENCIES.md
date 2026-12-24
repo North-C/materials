@@ -8,10 +8,15 @@
 | --- | --- | --- |
 | [java-replay-bench](https://github.com/North-C/java-replay-bench/tree/96b5129607a1e6fefe879cbeb16207f74c61e2a2) | 回放脚本、精简轨迹、校验清单 | 已公开，提交 `96b5129` |
 | 毕昇 JDK 原包 | 编译与运行 | 可从[华为官方目录](https://repo.huaweicloud.com/kunpeng/archive/compiler/bisheng_jdk/)下载 |
-| 两个双架构回放镜像 | 提供源码、Maven、本地依赖仓库和沙箱环境 | 2026-12-24 11:17（北京时间）检查时，标签和下列摘要均不能匿名拉取 |
+| 两个双架构回放镜像 | 提供源码、Maven、本地依赖仓库和沙箱环境 | 已在 Docker Hub 公开。2026-12-24 11:54（北京时间）匿名回读清单通过 |
 | `inputs-common.tar.zst` | 无法使用镜像时的离线输入 | 未公开，仅保留校验值 |
 
-镜像可拉取之前，外部读者可以核对脚本、轨迹和数据，但不能按指南完成输入准备。请以下列摘要能否拉取作为判断依据，不要用同名标签的其他版本代替。
+镜像的验证分为两部分：
+
+- **公网清单**：不登录账号，读取两个标签的索引和 4 个平台清单，摘要全部与 `images.lock` 及实测镜像一致。每个标签都包含 linux/arm64 和 linux/amd64。
+- **镜像内容**：在两种架构的测试机上，从本地镜像仓库按相同摘要完整提取输入，两项任务的裸机冒烟回放均通过。
+
+尚未从公网完整重拉镜像层并回放。请按摘要拉取，不要用同名标签的其他版本代替。
 
 ## 软件版本
 
@@ -36,9 +41,14 @@ Maven 离线模式由测试用户的 `~/.m2/settings.xml` 启用，轨迹中的�
 </settings>
 ```
 
-## 镜像的目标引用
+## 镜像引用
 
-目标标签为 `xdlyqdocker/java-replay-jdbc:offline-v1` 和 `xdlyqdocker/java-replay-openrefine:offline-v1`。实测使用下列平台镜像，与运行器仓库的 `images.lock` 一致。
+标签为 `xdlyqdocker/java-replay-jdbc:offline-v1` 和 `xdlyqdocker/java-replay-openrefine:offline-v1`。实测使用下列平台镜像，与运行器仓库的 `images.lock` 一致。
+
+| 标签 | 多架构索引摘要 |
+| --- | --- |
+| `java-replay-jdbc:offline-v1` | `sha256:54eb1ee5c543aedc84e08004b5dce20342371bb6d8e4f3e93d490e2a836841f4` |
+| `java-replay-openrefine:offline-v1` | `sha256:e45140ea099d016eec34430888810c536b17d1ceafe0bed0b12a919e8fd4d573` |
 
 | 任务 | 架构 | 平台镜像摘要 |
 | --- | --- | --- |
