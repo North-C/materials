@@ -1,0 +1,3 @@
+case,sandbox384_20261106_n,sandbox384_20261106_median_s,sandbox384_20261106_sd_s,native_single_image_bash_n,native_single_image_bash_median_s,native_single_image_bash_sd_s,native384_n,native384_median_s,native384_sd_s,native384_vs_native_single_pct,native384_vs_sandbox384_pct
+JDBC #1838,14,12.062780,0.451812,5,10.203248,0.130626,14,10.246886,0.533776,0.4277,-15.0537
+OpenRefine #6161,14,24.771800,0.516879,5,22.108924,0.252418,14,23.429368,0.621252,5.9724,-5.4192

@@ -24,10 +24,11 @@ offline = {(r['机型'],r['任务'].split()[0],r['指标'],r['环境']):
            (float(r['中位数_秒']),float(r['样本标准差_秒'])) for r in load('offline/summary.csv')}
 hist, raw = load('historical/summary.csv'), load('historical/runs.csv')
 earlier = {(r['source'],r['case'],r['ratio']):r for r in load('earlier/summary.csv')}
-mixed = {(r['case'],r['source'],r['metric']):r for r in load('density384/summary.csv')}
 rounds = {r['source']:r for r in load('density384/rounds.csv')}
-paired = load('density384/paired_commands.csv')[0]
-scale = {(r['case'],r['environment'],r['metric']):r for r in load('density384/single_vs_384.csv')}
+dist = {(r['selection'],r['metric']):r for r in load('density384/trajectory_vs_nov06.csv')}
+cdf = load('density384/trajectory_quantiles.csv')
+java = load('density384/java_vs_nov06.csv')
+parts = load('density384/java_breakdown.csv')
 breakdown = load('density384/native_breakdown.csv')
 work = {(r['case'],r['phase']):(int(r['commands']),float(r['kunpeng950_native_median_s'])) for r in load('workload/summary.csv')}
 
@@ -64,7 +65,7 @@ def head(page,title,tag,summary):
     md.extend([['# Java 离线回放：负载、鲲鹏 950 与 EPYC 9654 耗时\n\n## 负载介绍　','---\n\n## ','---\n\n## ','---\n\n## 补充观察　','---\n\n## 补充观察　','---\n\n## 附录 1　','---\n\n## 附录 2　'][page-1]+title,
         tag+'　|　2026 年 12 月 24 日　|　终稿　|　面向性能工程与平台开发团队',''.join(summary)])
     rule(36,792,560,792)
-    label(36,811,'Java 命令回放     /     '+('负载介绍' if page==1 else '镜像级离线配置' if page<=3 else '384 槽单次试跑' if page==4 else '单实例与 384 槽对照' if page==5 else '历史混合负载' if page==6 else '历史依赖预置验证'),9,muted)
+    label(36,811,'Java 命令回放     /     '+('负载介绍' if page==1 else '镜像级离线配置' if page<=3 else '384 槽混合回放' if page==4 else 'Java 任务三组对照' if page==5 else '历史混合负载' if page==6 else '历史依赖预置验证'),9,muted)
     label(560,811,f'0{page}    /    07',10,teal,True,'right')
 def section(y,title,lines):
     label(36,y,title,13,ink,True)
@@ -125,7 +126,7 @@ head(1,'两条编码任务共 105 条命令，耗时集中在 Maven','Java 离�
     'JDBC 有 56 条命令，OpenRefine 有 49 条。其中 Maven 只有 1 条和 2 条，却占裸机耗时的 63% 和 89%。',
     '回放时不调用模型，只按原顺序逐条执行命令。耗时对比的结论从第 2 页开始。'])
 chart(181,'图 1    命令以检索和阅读源码为主，时间主要花在 Maven 编译',
-      '耗时取鲲鹏 950 裸机单实例 5 次正式回放的中位数  ·  不含模拟等待  ·  各部分分别取中位数','workload')
+      '耗时取鲲鹏 950 裸机单实例（宿主机 Bash）5 次正式回放的中位数  ·  不含模拟等待  ·  各部分分别取中位数','workload')
 JOBS=['JDBC #1838','OpenRefine #6161']
 MV,JV='Maven 编译','直接调用 Java'
 PH=['清理旧构建产物','检索与阅读源码','修改源码与写临时文件',MV,JV,'运行自查脚本','查看差异与导出补丁']
@@ -185,7 +186,7 @@ section(559,'测试环境与计时范围',[
     '鲲鹏 950 7592C 和 AMD EPYC 9654 均为双路，每路 96 核，启用同步多线程。',
     '宿主系统为 openEuler 24.03 LTS SP3。裸机绑定逻辑 CPU 32 和 34。单沙箱由平台 CubeSandbox ',
     '调度 2 个虚拟 CPU。两端内存上限均为 4 GiB，用毕昇 JDK 21 构建。',
-    '镜像预置依赖，在 settings.xml 中启用离线模式。裸机读取同一配置。两端均禁外网，保留宿主页缓存。',
+    '镜像预置依赖，在 settings.xml 中启用离线模式。裸机用宿主机 Bash，读取同一配置。均禁外网，保留页缓存。',
     'SQL Server JDBC 驱动任务有 56 步，数据清洗工具 OpenRefine 任务有 49 步。每组预热 1 次。',
     '按原命令串行回放，累加各步执行时间。总耗时排除模拟等待、环境准备和沙箱创建、销毁。'])
 section(698,'两台整机的实测差异不能单独归因于处理器架构',[
@@ -204,123 +205,142 @@ section(559,'其余命令的耗时缩短，抵消了部分构建时间差',[
     '以 EPYC 9654 上的 OpenRefine 为例，单沙箱的 Maven 命令从 18.64 秒增至 20.64 秒，',
     '其余命令从 2.63 秒降至 1.40 秒，整条任务的耗时只增加 0.74 秒。分项分别取中位数，',
     '相加可能与总耗时的中位数不同。'])
-section(643,'40 次正式回放均通过等价校验',[
+section(638,'40 次正式回放均通过等价校验',[
     '两台机器各测两项任务，每项任务在裸机和单沙箱中分别测 5 次。所有回放的逐步退出码和最终',
     '补丁摘要均匹配各自的参考结果。单独检查管道中的 Maven 进程，60 次执行全部成功。'])
-section(711,'同机耗时差不能直接视为虚拟化开销',[
+section(700,'同机耗时差不能直接视为虚拟化开销',[
     '两端的用户、文件系统和调度方式不同。裸机从启动 Shell 开始计时，沙箱从发出命令请求开始计时。',
     '鲲鹏 950 的 OpenRefine 单沙箱耗时为 24.40 至 26.81 秒，与裸机的 24.50 至 24.91 秒重叠。',
-    '仅凭中位数低 0.59%，无法认定单沙箱更快。'])
+    '仅凭中位数低 0.59%，无法认定单沙箱更快。裸机改用镜像内的 Bash 等环境重测后，鲲鹏 950 裸机的中位数',
+    'JDBC 为 10.20 秒、OpenRefine 为 22.11 秒，均低于本页的单沙箱。可见结果受裸机执行环境影响，见第 5 页。'])
 pdf.showPage()
-head(4,'384 槽单次试跑中，两项任务的裸机耗时较短','补充观察     /     鲲鹏 950 混合回放',[
-    '55 个项目的轨迹混合回放。JDBC 的命令总耗时中位数，沙箱为 12.06 秒，裸机为 10.25 秒。',
-    'OpenRefine 分别为 24.77 秒和 23.43 秒。沙箱整轮多用 227.95 秒，最慢的两个槽位各有 1 条超时。',
-    '两组相隔 48 天，各跑 1 次，裸机整轮也未通过校验。结果只作观察，不能证明裸机稳定更快。'])
-chart(181,'图 4    两项任务的裸机命令耗时较短，整轮差距受沙箱超时影响',
-      '鲲鹏 950  ·  384 槽 × 2 条  ·  保留模拟等待  ·  各 1 次  ·  单位为秒  ·  变化以沙箱为基准','density384')
+head(4,'每条轨迹的平均命令耗时接近，中位数裸机较高','补充观察     /     鲲鹏 950 的 384 槽混合回放',[
+    '55 个项目混合回放。每条轨迹的命令耗时之和，沙箱平均 48.61 秒，裸机平均 48.05 秒，低 1.14%。',
+    '中位数方向相反，沙箱为 35.13 秒，裸机为 39.91 秒，高 13.63%。去掉两个项目后，裸机转为较低。',
+    '沙箱测于 11 月 6 日，裸机测于 12 月 24 日，各跑 1 次，裸机整轮未通过校验。结果只作观察。'])
+chart(181,'图 4    两组的耗时分布大体重合，中位附近裸机偏右',
+      '鲲鹏 950  ·  384 槽 × 2 条  ·  每组 768 条轨迹  ·  各 1 次  ·  不含模拟等待','density384')
+SB,NB=('sandbox_20261106_s','#D08A2E'),('native_20261224_s',teal)
+label(36,225,'不超过该耗时的轨迹占比（%）',10.2,ink,True)
+for x,(_,c),t in [(330,SB,'11 月 6 日沙箱'),(450,NB,'12 月 24 日裸机')]:
+    pdf.setDash([4,2] if c!=teal else [])
+    rule(x,222,x+18,222,c,1.6)
+    pdf.setDash([])
+    label(x+23,225,t,9.5,ink,True)
+def cx(v):return 62+v*488/280
+def cy(p):return 366-p*1.28
+for p in (0,25,50,75,100):
+    rule(62,cy(p),550,cy(p),gray,.45)
+    label(56,cy(p)+3,str(p),8.3,muted,False,'right')
+for v in range(0,281,40):
+    rule(cx(v),cy(100),cx(v),cy(0),gray,.45)
+    label(cx(v),378,str(v),8.3,muted,False,'center')
+for k,c in (SB,NB):
+    pdf.setLineWidth(1.5)
+    pdf.setStrokeColor(HexColor(c))
+    pdf.setDash([4,2] if c!=teal else [])
+    path=pdf.beginPath()
+    for i,r in enumerate(cdf):
+        (path.lineTo if i else path.moveTo)(cx(float(r[k])),842-cy(float(r['percentile'])))
+    pdf.drawPath(path)
+    pdf.setDash([])
+for (k,c),dx,dy,al in ((SB,-7,-5,'right'),(NB,7,11,'left')):
+    v=float(dist['all','p50'][k])
+    pdf.setFillColor(HexColor(c))
+    pdf.circle(cx(v),842-cy(50),3,stroke=0,fill=1)
+    label(cx(v)+dx,cy(50)+dy,f'P50 {v:.2f}',9.3,ink,True,al)
+label(311,391,'单条轨迹全部命令的耗时之和（秒）',9.2,muted,False,'center')
+title='表 2    384 槽混合回放与 11 月 6 日沙箱对照（秒，变化以沙箱为基准）'
+label(36,415,title,12,ink,True)
+md.append('**'+title+'**')
+def cells(name,n,a,b,d=2):return [name,n,f'{a:,.{d}f}',f'{b:,.{d}f}',f'{b-a:+,.{d}f}',f'{(b/a-1)*100:+.2f}%']
+def drow(sel,metric,name,n,d=2):return cells(name,n,*[float(dist[sel,metric][k]) for k in (SB[0],NB[0])],d)
 OLD,NEW='sandbox-20261106','native-20261224'
-def pair_rows(y,title,maximum,rows,legend=('11 月沙箱','12 月裸机')):
-    label(36,y,title,10.2,ink,True)
-    for v in range(0,maximum+1,maximum//4):
-        x=169+168*v/maximum
-        rule(x,y+5,x,y+7+31*len(rows))
-        label(x,y,str(v),8.3,muted,False,'center')
-    for col,(x,t) in enumerate(zip([350,430],legend)):
-        key(x,y-7,col)
-        label(x+14,y,t,9.5,ink,True)
-    label(560,y,'变化',9.5,ink,True,'right')
-    for i,(name,sub,vals,sds) in enumerate(rows):
-        z=y+21+31*i
-        label(36,z+(3 if not sub else -2),name,9.5,ink,True)
-        if sub:label(36,z+10,sub,8.6,muted)
-        for k,v in enumerate(vals):
-            a=z-5+10*k
-            box(169,a-3,168*v/maximum,6,['#94BBD3',teal][k])
-            if sds:
-                lo,hi=[169+168*(v+q*sds[k])/maximum for q in (-1,1)]
-                rule(lo,a,hi,a,ink,.85)
-                for p in (lo,hi):rule(p,a-3,p,a+3,ink,.85)
-            label(417+80*k,z+3,f'{v:.2f} ± {sds[k]:.2f}' if sds else f'{v:,.2f}',9.9,text,False,'right')
-        change=(vals[1]/vals[0]-1)*100
-        label(560,z+3,f'{change:+.2f}%',10,red if change>0 else teal,True,'right')
-        rule(36,z+15,560,z+15,gray,.45)
-def pick(case,metric,field='median_s'):return [float(mixed[case,s,metric][field]) for s in (OLD,NEW)]
-JD,OR,OR2='JDBC #1838','OpenRefine #6161','OpenRefine #7176'
-pair_rows(225,'命令总耗时中位数',28,[(c.split()[0],'',pick(c,'command_s'),pick(c,'command_s','sample_sd_s')) for c in (JD,OR)])
-pair_rows(311,'整轮与最长槽位',4800,[
-    ('整轮耗时','含等待与调度',[float(rounds[s]['wall_s']) for s in (OLD,NEW)],None),
-    ('最长槽位回放时间','去掉 2 个含超时的槽位',[float(rounds[s]['longest_slot_replay_excl_2_timeout_slots_s']) for s in (OLD,NEW)],None)])
-label(36,392,'上图不含模拟等待，每项 14 条，误差线表示样本标准差。去掉的槽位编号在两组中相同。',9.2,muted)
-title='表 2    384 槽回放的其余指标（秒）'
-label(36,420,title,12,ink,True)
-md.append('**'+title+'**')
-def cells(name,n,a,b):return [name,n,f'{a:,.2f}',f'{b:,.2f}',f'{b-a:+,.2f}',f'{(b/a-1)*100:+.2f}%']
-more=[cells('JDBC 回放时间中位数，含等待','14 对',*pick(JD,'replay_s')),
-      cells('OpenRefine 回放时间中位数，含等待','14 对',*pick(OR,'replay_s')),
-      *[[c.split()[0]+' Maven 步骤中位数','14 条','无逐步记录',f"{float(mixed[c,NEW,'maven_s']['median_s']):.2f}",'—','—'] for c in (JD,OR)],
-      cells('OpenRefine #7176 命令总耗时中位数','14 对',*pick(OR2,'command_s')),
-      cells('全部项目命令累计，剔除异常',paired['pairs']+' 对',float(paired['sandbox_command_s']),float(paired['native_command_s']))]
+def rrow(name,n,k):return cells(name,n,*[float(rounds[s][k]) for s in (OLD,NEW)])
+more=[*[drow('all',k,'每条轨迹命令耗时之和，'+t,'768 条') for k,t in (('mean','均值'),('p50','P50（中位数）'),('p90','P90'),('p99','P99'))],
+      *[drow('paired',k,'剔除异常后，'+t,'745 对') for k,t in (('mean','均值'),('p50','P50（中位数）'),('p90','P90'),('p99','P99'))],
+      drow('all','mean_per_command','每条命令平均耗时','63,540 条',3),
+      rrow('整轮耗时，含等待与调度','1 轮','wall_s'),
+      rrow('最长槽位回放时间，去掉 2 个含超时的槽位','1 轮','longest_slot_replay_excl_2_timeout_slots_s')]
 cols=['指标','样本','11 月沙箱','12 月裸机','差值','变化']
-table(cols,more)
-box(36,429,524,19,light)
+table(cols,more,fold=False)
+box(36,423,524,18,light)
 for i,row in enumerate([cols]+more):
-    for j,(x,t) in enumerate(zip([43,268,352,430,493,553],row)):
-        label(x,442+18*i,t,9.4,ink if not i else text,not i,'left' if not j else 'right')
-rule(36,556,560,556)
-section(580,'两组的槽位与轨迹对应一致，运行条件不同',[
-    '每个槽位依次回放 2 条轨迹，每组共 768 条、63,540 步。裸机每槽使用 2 个逻辑 CPU 和 4 GiB 内存，',
-    '写入内存文件系统 tmpfs。正文的单实例裸机写入 XFS，运行方式也不同，对照见下一页。',
-    'OpenRefine #7176 是另一项 33 步任务，不含 Maven，不并入正文使用的 #6161。'])
-section(656,'裸机有 21 条轨迹未通过校验，沙箱有 2 条超时',[
-    '裸机的 JDBC 和 OpenRefine 轨迹均与参考一致。NATS 有 11 条触发原命令自带的 60 秒限时，另有 10 条',
-    '与参考不同（Lingui 4 条，NATS 与 Svelte 各 3 条）。沙箱的 2 条超时均来自 Sucrase。'])
-section(716,'整轮差额不能视为沙箱开销',[
-    '整轮耗时取决于最慢的槽位。两组都去掉含超时的 2 个槽位后，裸机的最长槽位反而多用 98.07 秒。',
-    '裸机最慢的槽位回放 Sucrase，它在两组中的执行工作量不同。沙箱没有逐步记录，无法核对退出码和补丁。'])
-label(36,781,'数据索引    data/density384 保存两组的分组统计、整轮耗时和剔除异常后的命令累计。',8.6,muted)
-md.append('数据索引见[分组统计](../data/density384/summary.csv)、[整轮耗时](../data/density384/rounds.csv)和[命令累计](../data/density384/paired_commands.csv)。')
+    for j,(x,t) in enumerate(zip([43,300,372,442,499,553],row)):
+        label(x,435+16*i,t,9.4,ink if i in (0,1) else text,i in (0,1),'left' if not j else 'right')
+    if i in (4,8,9):rule(36,440+16*i,560,440+16*i,gray,.45)
+rule(36,617,560,617)
+section(636,'中位数较高，与两个项目的轨迹跨过中位附近有关',[
+    'NATS #5783 从约 34 秒增至约 135 秒，Svelte #302 从约 35 秒增至约 48 秒，各 14 条。两组都去掉这两个项目后，',
+    '中位数变为沙箱 41.74 秒、裸机 38.74 秒。745 对正常轨迹中，有 628 对裸机较短。'])
+section(698,'剔除异常后均值低 5.40%，仍不能视为沙箱开销',[
+    '裸机 747 条与参考一致，11 条 NATS 触发原命令的 60 秒限时，10 条有其他差异。沙箱有 2 条 Sucrase 超时。',
+    '两组都去掉含超时的 2 个槽位后，裸机的最长槽位反而多用 98.07 秒。两组日期不同，部分项目的执行工作量',
+    '也不同。沙箱没有逐步记录和补丁，无法逐步核对。'])
+label(36,781,'数据索引    data/density384 中的 trajectory_vs_nov06、trajectory_quantiles 和 rounds。',8.6,muted)
+md.append('数据索引见[分布对照](../data/density384/trajectory_vs_nov06.csv)、[百分位数](../data/density384/trajectory_quantiles.csv)和[整轮耗时](../data/density384/rounds.csv)。')
 pdf.showPage()
-head(5,'裸机 384 槽的两项命令耗时低于单实例','补充观察     /     鲲鹏 950 单实例与 384 槽对照',[
-    '裸机从单实例到 384 槽，JDBC 的命令总耗时中位数从 12.32 秒降至 10.25 秒，OpenRefine 从 24.76 秒',
-    '降至 23.43 秒，减少的时间主要在短命令。两组的 shell、写入层和等待方式不同，不能说明增加并发会加快',
-    'Java 任务。沙箱的 384 槽数据来自 11 月 6 日，JDBC 高 8.74%，OpenRefine 高 0.66%，只作背景。'])
-chart(181,'图 5    384 槽相对单实例，裸机两项任务耗时较短，沙箱 JDBC 较长',
-      '鲲鹏 950  ·  不含模拟等待  ·  中位数 ± 样本标准差（秒）  ·  变化以同一环境的单实例为基准','scale384')
-def scale_rows(env):
-    out=[]
-    for c in (JD,OR):
-        r=scale[c,env,'command_s']
-        out.append((c.split()[0],'',[float(r[k+'_median_s']) for k in ('single','mixed')],[float(r[k+'_sd_s']) for k in ('single','mixed')]))
-    return out
-pair_rows(225,'裸机，均为 12 月 24 日',28,scale_rows('native'),('单实例','384 槽'))
-pair_rows(311,'沙箱，跨日期',28,scale_rows('sandbox'),('单实例','384 槽'))
-label(36,392,'单实例每项 5 次正式测量。384 槽每项 14 条，来自一次混合回放。沙箱单实例为 12 月 24 日，384 槽为 11 月 6 日。',9.2,muted)
-title='表 3    裸机命令耗时的组成，各部分分别取中位数（秒）'
-label(36,420,title,12,ink,True)
+head(5,'统一环境后，384 槽 JDBC 持平，OpenRefine 略高','补充观察     /     鲲鹏 950 的 Java 任务三组对照',[
+    '裸机单实例改用与 384 槽相同的执行环境重测：镜像内的 Bash、独立的 tmpfs 写入层，并保留模拟等待。',
+    '384 槽相对重测的单实例，JDBC 高 0.43%，OpenRefine 高 5.97%。与 11 月 6 日沙箱同为 384 槽相比，',
+    '裸机分别低 15.05% 和 5.42%。384 槽数据来自单次试跑，结果只作观察。'])
+chart(181,'图 5    裸机 384 槽与同环境单实例接近，均低于 11 月 6 日的 384 槽沙箱',
+      '鲲鹏 950  ·  单条轨迹的命令总耗时中位数 ± 样本标准差（秒）  ·  裸机均用镜像 Bash  ·  不含模拟等待','scale384')
+G=[('sandbox384_20261106','11 月 6 日沙箱，384 槽','#D08A2E'),('native_single_image_bash','12 月 24 日裸机，单实例','#94BBD3'),('native384','12 月 24 日裸机，384 槽',teal)]
+for v in range(0,29,7):
+    x=250+10*v
+    rule(x,212,x,336,gray,.45)
+    label(x,348,str(v),8.3,muted,False,'center')
+for i,r in enumerate(java):
+    for k,(g,name,c) in enumerate(G):
+        z=222+20*k+63*i
+        if not k:label(36,z+3,r['case'].split()[0],9.8,ink,True)
+        label(113,z+3,name,9.6)
+        v,sd=float(r[g+'_median_s']),float(r[g+'_sd_s'])
+        box(250,z-6,10*v,12,c)
+        rule(250+10*(v-sd),z,250+10*(v+sd),z,ink,.85)
+        for q in (v-sd,v+sd):rule(250+10*q,z-3,250+10*q,z+3,ink,.85)
+        label(250+10*(v+sd)+6,z+3,f'{v:.2f}',9.6,ink,True)
+    if not i:rule(36,275,560,275,gray,.45)
+title='表 3    Java 任务与 11 月 6 日沙箱对照（中位数 ± 样本标准差，秒，裸机均用镜像 Bash）'
+label(36,374,title,12,ink,True)
 md.append('**'+title+'**')
-names={'Maven':'Maven 步骤','Java':'直接调用 Java','other':'其余短命令'}
-rows=[]
-for r in breakdown:
-    a,b=float(r['single_sum_median_s']),float(r['mixed_sum_median_s'])
-    rows.append([r['case'].split()[0]+' '+names[r['component']],r['step_count'],f'{a:.2f}',f'{b:.2f}',f'{b-a:+.2f}',f'{(b/a-1)*100:+.2f}%'])
-cols=['组成','步数','单实例','384 槽','差值','变化']
-table(cols,rows)
-box(36,429,524,19,light)
-for i,row in enumerate([cols]+rows):
-    for j,(x,t) in enumerate(zip([43,268,352,430,493,553],row)):
-        label(x,442+18*i,t,9.4,ink if not i else text,not i,'left' if not j else 'right')
-    if i in (3,6):rule(36,448+18*i,560,448+18*i)
-section(580,'裸机减少的时间主要在短命令，Maven 变化较小',[
-    '其余短命令包括检索、查看和编辑。每步耗时的中位数，JDBC 从 35.1 毫秒降至 6.4 毫秒，OpenRefine 从',
-    '34.5 毫秒降至 5.5 毫秒。这可能与 shell 启动方式和写入层有关，未单独验证。'])
-section(642,'两组裸机的执行方式不同，不能据此推断并发的作用',[
-    '单实例跳过模拟等待，使用宿主机 shell 和复制的工作目录。384 槽保留等待，使用镜像内的工具和独立的',
-    'tmpfs 写入层，与其他项目混合运行。每项任务只占 7 个槽位，整轮只跑 1 次，且未通过校验。'])
-section(704,'裸机两组的回放结果一致，沙箱无法同样核对',[
-    '裸机两组使用相同的源轨迹，逐步退出码和提交补丁摘要一致。11 月 6 日沙箱没有逐步记录和补丁摘要，',
-    '日期与配置也不同，差异不能归因于并发。'])
-label(36,781,'数据索引    data/density384 中的 single_vs_384 为单实例对照，native_breakdown 为裸机命令的组成。',8.6,muted)
-md.append('数据索引见[单实例对照](../data/density384/single_vs_384.csv)和[裸机命令组成](../data/density384/native_breakdown.csv)。')
+cols=[('任务',''),('11 月 6 日沙箱','384 槽，14 条'),('12 月 24 日裸机','单实例，5 次'),('12 月 24 日裸机','384 槽，14 条'),('裸机 384 槽','相对裸机单实例'),('裸机 384 槽','相对沙箱 384 槽')]
+rows=[[r['case'],*[f"{float(r[g+'_median_s']):.2f} ± {float(r[g+'_sd_s']):.2f}" for g,_,_ in G],*[f"{float(r[k]):+.2f}%" for k in ('native384_vs_native_single_pct','native384_vs_sandbox384_pct')]] for r in java]
+table([a+(' ' if b and not a.endswith('槽') else '')+b for a,b in cols],rows)
+box(36,383,524,31,light)
+X=[43,205,295,385,472,553]
+for j,(x,pair) in enumerate(zip(X,cols)):
+    for i,t in enumerate(pair):
+        if t:label(x,395+13*i,t,9.2,ink,True,'left' if not j else 'right')
+for i,row in enumerate(rows):
+    for j,(x,t) in enumerate(zip(X,row)):label(x,429+18*i,t,9.6,text,False,'left' if not j else 'right')
+rule(36,454,560,454)
+title='表 4    裸机命令耗时的组成，各部分分别取中位数（秒）'
+label(36,478,title,12,ink,True)
+md.append('**'+title+'**')
+names={'total':'命令总耗时','Maven':'Maven 步骤','Java':'直接调用 Java','other':'其余短命令'}
+H=['single_host_bash','single_image_bash','native384']
+rows=[[r['case'].split()[0]+' '+names[r['component']],r['step_count'],*[f"{float(r[h+'_median_s']):.2f}" for h in H],f"{float(r['native384_vs_single_image_bash_pct']):+.2f}%"] for r in parts]
+cols=[('组成',''),('步数',''),('历史口径','宿主机 Bash 单实例'),('镜像 Bash','单实例'),('镜像 Bash','384 槽'),('384 槽相对','镜像 Bash 单实例')]
+table(['组成','步数','历史口径：宿主机 Bash 单实例','镜像 Bash 单实例','镜像 Bash 384 槽','384 槽相对镜像 Bash 单实例'],rows,fold=False)
+box(36,487,524,31,light)
+X=[43,205,318,390,462,553]
+for j,(x,pair) in enumerate(zip(X,cols)):
+    for i,t in enumerate(pair):
+        if t:label(x,499+13*i,t,9.2,ink,True,'left' if not j else 'right')
+for i,row in enumerate(rows):
+    for j,(x,t) in enumerate(zip(X,row)):label(x,531+15.5*i,t,9.4,muted if j==2 else ink if not i%4 else text,not i%4 and j!=2,'left' if not j else 'right')
+    if i==3:rule(36,582,560,582,gray,.45)
+rule(36,646,560,646)
+section(664,'宿主机 Bash 单实例是历史口径，不再用作 384 槽的基线',[
+    '第 1 至 3 页的裸机单实例使用宿主机 Bash，跳过等待，写入 XFS。384 槽比它低 16.83% 和 5.36%，其中混入了',
+    '执行环境的差别，不能解释为增加并发使任务变快。环境统一后，单实例的短命令降至 0.32 秒和 0.26 秒。'])
+section(724,'384 槽的样本不独立，差异不能推算为并发损耗',[
+    '每项占 7 个槽位，各回放 2 条，来自同一轮。单实例固定用该任务首个槽位的 CPU，384 槽还用到其他 CPU。',
+    '裸机两组都与参考一致。沙箱缺逐步记录和补丁，日期也不同，不宜与裸机单实例直接相比。'])
+label(36,781,'数据索引    data/density384 中的 java_vs_nov06 为三组对照，java_breakdown 为裸机命令的组成。',8.6,muted)
+md.append('数据索引见[三组对照](../data/density384/java_vs_nov06.csv)和[裸机命令组成](../data/density384/java_breakdown.csv)。')
 pdf.showPage()
 head(6,'历史压测中，6 倍超分时两项任务的长尾最突出','附录 1     /     鲲鹏 950 历史混合负载',[
     'OpenRefine 的命令耗时第 99 百分位（P99）从 1 倍的 40.05 秒升至 6 倍的 153.50 秒。',
@@ -371,7 +391,7 @@ for i,r in enumerate(hist):
 note='耗时排除模拟等待。箱体为第 25 至 75 百分位，须线为最小值至最大值。小样本的 P99 接近最大值。'
 label(36,431,note,9.2,muted)
 
-title='表 4    单次压测内的轨迹数与耗时分位数（秒）'
+title='表 5    单次压测内的轨迹数与耗时分位数（秒）'
 label(36,459,title,12,ink,True)
 cols=['任务','超分倍率','轨迹数','总耗时 P50','总耗时 P90','总耗时 P99','Maven 中位数']
 md.append('**'+title+'**')
@@ -449,7 +469,7 @@ for task in ['OpenRefine','JDBC']:
 for i in range(6):
     label(105+82*i,498,f'{i+1} 倍',9.3,ink,True,'center')
     label(105+82*i,511,'各 '+earlier['20261106-213327','JDBC',str(i+1)]['n']+' 条',8.6,muted,False,'center')
-md.append('**表 5    11 月 6 日混合压测的命令总耗时分位数（秒）**')
+md.append('**表 6    11 月 6 日混合压测的命令总耗时分位数（秒）**')
 table(['任务','超分倍率','轨迹数','P50','P90','P99'],ratio_rows)
 label(36,531,'误差线表示样本标准差。“各 n 条”为每项任务的轨迹数，并发和任务总量随倍率一起增加。',9.2,muted)
 section(559,'两次 Maven 验证的条件不同，只能看量级',[
@@ -467,7 +487,7 @@ md.append('数据索引见[历史汇总](../data/earlier/summary.csv)和[逐条�
 pdf.showPage()
 pdf.save()
 BASE.with_suffix('.md').write_text('\n\n'.join(md)+'\n',encoding='utf-8')
-for i,stem,end in [(1,'workload',366),(2,'hosts',540),(3,'offline',540),(4,'density384',398),(5,'scale384',398),(6,'historical',441),(7,'earlier',540)]:
+for i,stem,end in [(1,'workload',366),(2,'hosts',540),(3,'offline',540),(4,'density384',396),(5,'scale384',354),(6,'historical',441),(7,'earlier',540)]:
     subprocess.run(['pdftoppm','-f',str(i),'-l',str(i),'-singlefile','-png','-r','216',
                     '-x','72','-y','480','-W','1644','-H',str((end-160)*3),
                     str(BASE.with_suffix('.pdf')),str(FIG/stem)],check=True)
