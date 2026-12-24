@@ -23,6 +23,7 @@ def load(file):
 offline = {(r['机型'],r['任务'].split()[0],r['指标'],r['环境']):
            (float(r['中位数_秒']),float(r['样本标准差_秒'])) for r in load('offline/summary.csv')}
 hist, raw = load('historical/summary.csv'), load('historical/runs.csv')
+earlier = {(r['source'],r['case'],r['ratio']):r for r in load('earlier/summary.csv')}
 
 ink, text, muted, gray, light = '#102D42','#233F52','#445F72','#C9D8E1','#EEF4F7'
 blue, teal, red, violet = '#006BA8','#006D63','#B04311','#634596'
@@ -54,11 +55,11 @@ def head(page,title,tag,summary):
     rule(36,46,560,46,teal,1.2)
     label(36,83,title,21,ink,True)
     for i,t in enumerate(summary):label(36,111+i*18,t,11,text)
-    md.extend([['# ','---\n\n## ','---\n\n## 附录　'][page-1]+title,
+    md.extend([['# ','---\n\n## ','---\n\n## 附录 1　','---\n\n## 附录 2　'][page-1]+title,
         tag+'　|　2026 年 12 月 24 日　|　终稿　|　面向性能工程与平台开发团队',''.join(summary)])
     rule(36,792,560,792)
-    label(36,811,'Java 命令回放     /     '+('镜像级离线配置' if page<=2 else '历史混合负载'),9,muted)
-    label(560,811,f'0{page}    /    03',10,teal,True,'right')
+    label(36,811,'Java 命令回放     /     '+('镜像级离线配置' if page<=2 else '历史混合负载' if page==3 else '历史依赖预置验证'),9,muted)
+    label(560,811,f'0{page}    /    04',10,teal,True,'right')
 def section(y,title,lines):
     label(36,y,title,13,ink,True)
     for i,t in enumerate(lines):label(36,y+21+i*16,t,10.2)
@@ -70,7 +71,7 @@ def chart(y,title,sub,name):
 def table(headers,rows):
     def row(a):return '| '+' | '.join(a)+' |'
     data='\n'.join([row(headers),row(['---','---']+['---:']*(len(headers)-2)), *map(row,rows)])
-    md.append('<details>\n<summary>展开查看数值表</summary>\n\n'+data+'\n\n</details>' if len(rows)==8 else data)
+    md.append('<details>\n<summary>展开查看数值表</summary>\n\n'+data+'\n\n</details>' if len(rows)>=8 else data)
 
 def key(x,y,kind):
     if kind==0:box(x,y,10,6,'#94BBD3')
@@ -151,7 +152,7 @@ section(711,'同机耗时差不能直接视为虚拟化开销',[
     '鲲鹏 950 的 OpenRefine 单沙箱耗时为 24.40 至 26.81 秒，与裸机的 24.50 至 24.91 秒重叠。',
     '仅凭中位数低 0.59%，无法认定单沙箱更快。'])
 pdf.showPage()
-head(3,'历史压测中，6 倍超分时两项任务的长尾最突出','附录     /     鲲鹏 950 历史混合负载',[
+head(3,'历史压测中，6 倍超分时两项任务的长尾最突出','附录 1     /     鲲鹏 950 历史混合负载',[
     'OpenRefine 的命令耗时第 99 百分位（P99）从 1 倍的 40.05 秒升至 6 倍的 153.50 秒。',
     'JDBC 在三个倍率下都出现执行异常。每个倍率只压测 1 次，两项任务均未核对最终补丁。',
     '这些记录仅描述历史压测内的耗时分布，不能与正文的单沙箱离线回放直接比较。'])
@@ -221,9 +222,82 @@ source='数据索引    data/offline 与 data/historical 分别保存离线和�
 label(36,781,source,8.6,muted)
 md.append('数据索引见[离线回放](../data/offline/summary.csv)和[历史压测](../data/historical/summary.csv)。两个目录的 `summary.csv`、`runs.csv` 和 `steps.csv` 分别保存汇总、逐次和逐步数据。')
 pdf.showPage()
+head(4,'11 月依赖预置验证的 Maven 耗时，与离线配置量级接近','附录 2     /     鲲鹏 950 历史依赖预置验证',[
+    '11 月 6 日预置依赖后，单沙箱的 Maven 命令合计耗时为 JDBC 7.86 秒、OpenRefine 22.70 秒，',
+    '各测 1 次。12 月 24 日离线配置的 5 次中位数为 8.06 秒和 23.26 秒。两次测试的联网条件和',
+    '样本数不同，只能比较量级，不能当作配置优化前后的对照。'])
+chart(181,'图 4    预置依赖后的 Maven 耗时量级接近，混合压测耗时随超分倍率上升',
+      '鲲鹏 950  ·  单位为秒  ·  上图为单沙箱，下图为 11 月 6 日混合压测，每档 1 次  ·  不含模拟等待','earlier')
+label(36,225,'单沙箱 Maven 命令合计',10.2,ink,True)
+for v in range(0,29,7):
+    rule(169+6*v,230,169+6*v,292)
+    label(169+6*v,225,str(v),8.3,muted,False,'center')
+for x,c,t in [(350,'#94BBD3','11 月 6 日'),(455,teal,'12 月 24 日离线')]:
+    box(x,218,10,6,c)
+    label(x+14,225,t,9.5,ink,True)
+compare_rows=[]
+for i,task in enumerate(['JDBC','OpenRefine']):
+    z=246+31*i
+    first=float(earlier['20261106-preload',task,'']['maven_s_median'])
+    value,sd=offline['鲲鹏 950',task,'maven','单沙箱']
+    label(36,z+3,task,9.5,ink,True)
+    box(169,z-8,6*first,6,'#94BBD3')
+    box(169,z+2,6*value,6,teal)
+    rule(169+6*(value-sd),z+5,169+6*(value+sd),z+5,ink,.85)
+    for q in (value-sd,value+sd):rule(169+6*q,z+2,169+6*q,z+8,ink,.85)
+    texts=[f'{first:.2f}（1 次）',f'{value:.2f} ± {sd:.2f}（5 次）']
+    label(425,z+3,texts[0],9.9,text,False,'right')
+    label(560,z+3,texts[1],9.9,text,False,'right')
+    rule(36,z+15,560,z+15,gray,.45)
+    compare_rows.append([task,'单沙箱',*texts])
+table(['任务','环境','11 月 6 日预置依赖，允许联网（秒）','12 月 24 日离线配置（秒）'],compare_rows)
+label(36,322,'混合压测命令总耗时中位数',10.2,ink,True)
+def line_mark(x,y,task):
+    c=blue if task=='JDBC' else red
+    pdf.setFillColor(HexColor(c))
+    if task=='JDBC':pdf.circle(x,842-y,3,stroke=0,fill=1)
+    else:pdf.rect(x-2.8,842-y-2.8,5.6,5.6,stroke=0,fill=1)
+for x,task in [(350,'JDBC'),(455,'OpenRefine')]:
+    line_mark(x+5,319,task)
+    label(x+14,322,task,9.5,ink,True)
+for v in range(0,71,10):
+    rule(70,482-2*v,560,482-2*v,gray,.45)
+    if not v%20:label(62,485-2*v,str(v),8.3,muted,False,'right')
+ratio_rows=[]
+for task in ['OpenRefine','JDBC']:
+    rs=[earlier['20261106-213327',task,str(k)] for k in range(1,7)]
+    pts=[(105+82*i,482-2*float(r['command_s_median'])) for i,r in enumerate(rs)]
+    pdf.setLineWidth(1.5)
+    pdf.setStrokeColor(HexColor(blue if task=='JDBC' else red))
+    pdf.setDash([5,3] if task=='JDBC' else [])
+    for (a,b),(c,d) in zip(pts,pts[1:]):pdf.line(a,842-b,c,842-d)
+    pdf.setDash([])
+    for (x,y),r in zip(pts,rs):
+        line_mark(x,y,task)
+        label(x-5 if task=='OpenRefine' else x,y+15 if task=='JDBC' else y-8,f"{float(r['command_s_median']):.2f}",9.3,blue if task=='JDBC' else red,True,'center')
+        ratio_rows.append([task,r['ratio']+' 倍',r['n'],*[f"{float(r['command_s_'+k]):.2f}" for k in ['median','p90','p99']]])
+for i in range(6):
+    label(105+82*i,498,f'{i+1} 倍',9.3,ink,True,'center')
+    label(105+82*i,511,'各 '+earlier['20261106-213327','JDBC',str(i+1)]['n']+' 条',8.6,muted,False,'center')
+md.append('**表 2    11 月 6 日混合压测的命令总耗时分位数（秒）**')
+table(['任务','超分倍率','轨迹数','P50','P90','P99'],ratio_rows)
+label(36,531,'误差线表示样本标准差。“各 n 条”为每项任务的轨迹数，并发和任务总量随倍率一起增加。',9.2,muted)
+section(559,'两次 Maven 验证的条件不同，只能看量级',[
+    '11 月 6 日下午的验证预置了依赖，但允许联网，也没有强制 Maven 离线。OpenRefine 的两条',
+    '命令分别用时 18.70 秒和 4.00 秒。12 月 24 日的单沙箱断开外网，并启用 Maven 离线模式。'])
+section(627,'混合压测缺少等价证据，不能与正文结果直接比较',[
+    '11 月 6 日晚使用同一批模板压测。1 倍只有累计耗时，没有逐步记录。2 至 6 倍中，两项任务',
+    '各 280 条轨迹在最后读取补丁时全部失败，JDBC 第 25、28、31 步还返回 127（命令未找到）。'])
+section(695,'后续记录的耗时更高，原因未确认',[
+    '11 月 7 日用预置依赖的模板重测 1 倍，中位数为 JDBC 17.11 秒、OpenRefine 26.99 秒，高于前一晚',
+    '的 12.06 秒和 24.77 秒。12 月 14 日使用毕昇 JDK 的单沙箱回放，JDBC 两次为 16.63 秒和 18.52 秒，',
+    'OpenRefine 一次为 26.14 秒。这两批记录同样未能读取补丁。'])
+label(36,781,'数据索引    data/earlier 保存 11 月 6 日至 12 月 15 日的历史汇总与逐条记录，含未画入图中的批次。',8.6,muted)
+md.append('数据索引见[历史汇总](../data/earlier/summary.csv)和[逐条记录](../data/earlier/runs.csv)，其中包含未画入图中的批次。')
+pdf.showPage()
 pdf.save()
 BASE.with_suffix('.md').write_text('\n\n'.join(md)+'\n',encoding='utf-8')
-for i,stem,end in [(1,'hosts',540),(2,'offline',540),(3,'historical',441)]:
+for i,stem,end in [(1,'hosts',540),(2,'offline',540),(3,'historical',441),(4,'earlier',540)]:
     subprocess.run(['pdftoppm','-f',str(i),'-l',str(i),'-singlefile','-png','-r','216',
                     '-x','72','-y','480','-W','1644','-H',str((end-160)*3),
                     str(BASE.with_suffix('.pdf')),str(FIG/stem)],check=True)
