@@ -29,6 +29,7 @@ rounds = {r['source']:r for r in load('density384/rounds.csv')}
 paired = load('density384/paired_commands.csv')[0]
 scale = {(r['case'],r['environment'],r['metric']):r for r in load('density384/single_vs_384.csv')}
 breakdown = load('density384/native_breakdown.csv')
+work = {(r['case'],r['phase']):(int(r['commands']),float(r['kunpeng950_native_median_s'])) for r in load('workload/summary.csv')}
 
 ink, text, muted, gray, light = '#102D42','#233F52','#445F72','#C9D8E1','#EEF4F7'
 blue, teal, red, violet = '#006BA8','#006D63','#B04311','#634596'
@@ -60,11 +61,11 @@ def head(page,title,tag,summary):
     rule(36,46,560,46,teal,1.2)
     label(36,83,title,21,ink,True)
     for i,t in enumerate(summary):label(36,111+i*18,t,11,text)
-    md.extend([['# ','---\n\n## ','---\n\n## 补充观察　','---\n\n## 补充观察　','---\n\n## 附录 1　','---\n\n## 附录 2　'][page-1]+title,
+    md.extend([['# Java 离线回放：负载、鲲鹏 950 与 EPYC 9654 耗时\n\n## 负载介绍　','---\n\n## ','---\n\n## ','---\n\n## 补充观察　','---\n\n## 补充观察　','---\n\n## 附录 1　','---\n\n## 附录 2　'][page-1]+title,
         tag+'　|　2026 年 12 月 24 日　|　终稿　|　面向性能工程与平台开发团队',''.join(summary)])
     rule(36,792,560,792)
-    label(36,811,'Java 命令回放     /     '+('镜像级离线配置' if page<=2 else '384 槽单次试跑' if page==3 else '单实例与 384 槽对照' if page==4 else '历史混合负载' if page==5 else '历史依赖预置验证'),9,muted)
-    label(560,811,f'0{page}    /    06',10,teal,True,'right')
+    label(36,811,'Java 命令回放     /     '+('负载介绍' if page==1 else '镜像级离线配置' if page<=3 else '384 槽单次试跑' if page==4 else '单实例与 384 槽对照' if page==5 else '历史混合负载' if page==6 else '历史依赖预置验证'),9,muted)
+    label(560,811,f'0{page}    /    07',10,teal,True,'right')
 def section(y,title,lines):
     label(36,y,title,13,ink,True)
     for i,t in enumerate(lines):label(36,y+21+i*16,t,10.2)
@@ -73,10 +74,10 @@ def chart(y,title,sub,name):
     label(36,y,title,13,ink,True)
     label(36,y+19,sub,9.5,muted)
     md.extend(['!['+title+'。'+sub+'](figures/'+name+'.png)'])
-def table(headers,rows):
+def table(headers,rows,fold=True):
     def row(a):return '| '+' | '.join(a)+' |'
     data='\n'.join([row(headers),row(['---','---']+['---:']*(len(headers)-2)), *map(row,rows)])
-    md.append('<details>\n<summary>展开查看数值表</summary>\n\n'+data+'\n\n</details>' if len(rows)>=8 else data)
+    md.append('<details>\n<summary>展开查看数值表</summary>\n\n'+data+'\n\n</details>' if fold and len(rows)>=8 else data)
 
 def key(x,y,kind):
     if kind==0:box(x,y,10,6,'#94BBD3')
@@ -119,11 +120,65 @@ def comparison(compare_hosts):
     note=f'上条代表{groups[0]}，下条代表{groups[1]}。误差线表示样本标准差。变化率以未舍入的中位数计算。'
     label(36,528,note.replace('代表EPYC','代表 EPYC'),9.2,muted)
 
-head(1,'EPYC 9654 耗时较短，单沙箱下两机差距缩小','Java 离线回放     /     两台整机对比',[
+head(1,'两条编码任务共 105 条命令，耗时集中在 Maven','Java 离线回放     /     负载介绍',[
+    '每条轨迹记录了编码智能体完成一次代码修改时执行的全部命令，从检索源码、修改文件到编译和导出补丁。',
+    'JDBC 有 56 条命令，OpenRefine 有 49 条。其中 Maven 只有 1 条和 2 条，却占裸机耗时的 63% 和 89%。',
+    '回放时不调用模型，只按原顺序逐条执行命令。耗时对比的结论从第 2 页开始。'])
+chart(181,'图 1    命令以检索和阅读源码为主，时间主要花在 Maven 编译',
+      '耗时取鲲鹏 950 裸机单实例 5 次正式回放的中位数  ·  不含模拟等待  ·  各部分分别取中位数','workload')
+JOBS=['JDBC #1838','OpenRefine #6161']
+MV,JV='Maven 编译','直接调用 Java'
+PH=['清理旧构建产物','检索与阅读源码','修改源码与写临时文件',MV,JV,'运行自查脚本','查看差异与导出补丁']
+for x,c,t in [(300,teal,'Maven'),(365,'#D08A2E','直接调用 Java'),(465,'#94BBD3','其余命令')]:
+    box(x,218,10,6,c)
+    label(x+14,225,t,9.5,ink,True)
+label(36,225,'各类命令的占比',10.2,ink,True)
+for i,(c,k,name) in enumerate((c,k,name) for c in JOBS for k,name in ((0,'命令数'),(1,'耗时'))):
+    z=246+26*i+(6 if i>1 else 0)
+    if k==0:label(36,z+3,c.split()[0],9.5,ink,True)
+    label(103,z+3,name,9.6)
+    vals=[work[c,MV][k],work[c,JV][k],sum(work[c,p][k] for p in PH if p not in (MV,JV))]
+    if k:vals[2]=next(float(r['single_sum_median_s']) for r in breakdown if (r['case'],r['component'])==(c,'other'))
+    x=143
+    for v,col in zip(vals,[teal,'#D08A2E','#94BBD3']):
+        w=417*v/sum(vals)
+        box(x,z-8,w,16,col)
+        t=f'{v} 条' if k==0 else f'{v:.2f} 秒'
+        if w>38:label(x+w/2,z+3,t,9.3,'#FFFFFF' if col==teal else ink,True,'center')
+        x+=w
+    if i==1:rule(36,z+16,560,z+16,gray,.45)
+label(36,360,'耗时较短或条数较少的部分未标数值，见表 1。',9.2,muted)
+title='表 1    两条轨迹的命令构成'
+label(36,386,title,12,ink,True)
+md.append('**'+title+'**')
+tools=['rm、find','find、grep、sed、cat','cat、cp、python3','mvn compile','javac、java','bash','git diff、diff、cat']
+rows=[[p,t,*[v for c in JOBS for v in (str(work[c,p][0]),f'{work[c,p][1]:.2f}')]] for p,t in zip([*PH,'合计'],[*tools,'—'])]
+cols=['内容','主要工具','JDBC 命令数','耗时（秒）','OpenRefine 命令数','耗时（秒）']
+table(cols,rows,fold=False)
+box(36,395,524,19,light)
+for i,row in enumerate([cols]+rows):
+    for j,(x,t) in enumerate(zip([43,165,335,398,494,553],row)):
+        label(x,408+17.5*i,t,9.4,ink if i in (0,8) else text,i in (0,8),'left' if j<2 else 'right')
+rule(36,536,560,536,gray,.45)
+rule(36,554,560,554)
+section(577,'JDBC #1838：更正拼错的方法名，保留旧方法',[
+    '微软的 SQL Server JDBC 驱动把两个登录配置方法名中的 JAAS 误写成 JASS。轨迹新增拼写正确的方法，',
+    '旧方法标为弃用并转调新方法，共改 2 个文件。随后执行 mvn clean compile，并用 javac 单独编译这两个文件。'])
+section(638,'OpenRefine #6161：删除工程时同步减少标签计数',[
+    '数据清洗工具 OpenRefine 统计每个标签被多少个工程使用。轨迹补上增减计数的方法，把标签表改为只读返回，',
+    '并新增 1 个测试辅助方法，共改 2 个文件。随后在根目录和 main 模块各执行一次 mvn compile，',
+    '再编译运行一个独立小程序，检查计数逻辑。'])
+section(715,'负载只覆盖编译，不运行项目自带的测试',[
+    'Maven 命令都带 -DskipTests，也不连接数据库。参考结果中，JDBC 有 7 条、OpenRefine 有 2 条命令返回非零，',
+    '例如搜索没有匹配项。这是轨迹原有的行为，不代表回放失败。'])
+label(36,781,'数据索引    data/workload/steps.csv 逐条列出 105 条命令的类别、内容、退出码和耗时。',8.6,muted)
+md.append('数据索引见[逐条命令](../data/workload/steps.csv)和[分类汇总](../data/workload/summary.csv)。完整命令见 [java-replay-bench 的轨迹文件](https://github.com/North-C/java-replay-bench/tree/main/traces)。')
+pdf.showPage()
+head(2,'EPYC 9654 耗时较短，单沙箱下两机差距缩小','Java 离线回放     /     两台整机对比',[
     '同一任务、同一运行环境下，EPYC 9654 的命令总耗时中位数均低于鲲鹏 950。',
     'JDBC 在裸机上的差距为 1.26 秒，单沙箱下缩至 0.38 秒。OpenRefine 的差距从 3.49 秒缩至 ',
     '2.61 秒。两台机器在单沙箱下的 Maven 构建耗时差距也更小。'])
-chart(181,'图 1    相比鲲鹏 950，EPYC 9654 的命令总耗时中位数低 3.39% 至 14.10%',
+chart(181,'图 2    相比鲲鹏 950，EPYC 9654 的命令总耗时中位数低 3.39% 至 14.10%',
       '镜像离线配置  ·  Maven 3.9.16  ·  每组 5 次  ·  中位数 ± 样本标准差（秒）  ·  变化以鲲鹏 950 为基准','hosts')
 comparison(True)
 section(559,'测试环境与计时范围',[
@@ -138,11 +193,11 @@ section(698,'两台整机的实测差异不能单独归因于处理器架构',[
     '无法据此给处理器架构排名。单沙箱下，JDBC 在鲲鹏 950 上的总耗时为 10.89 至 11.26 秒，',
     '在 EPYC 9654 上为 10.52 至 11.17 秒。两组样本范围重叠，不能断言每次回放都有同样的差距。'])
 pdf.showPage()
-head(2,'单沙箱的 Maven 步骤更慢，总耗时有增有减','Java 离线回放     /     同机裸机与单沙箱对比',[
+head(3,'单沙箱的 Maven 步骤更慢，总耗时有增有减','Java 离线回放     /     同机裸机与单沙箱对比',[
     '与同机裸机相比，单沙箱执行 Maven 构建命令多用 0.27 至 2.00 秒，其余命令少用 1.23 至 1.51 秒。',
     '鲲鹏 950 上，JDBC 总耗时中位数从 12.32 秒降至 11.09 秒。EPYC 9654 上，OpenRefine ',
     '从 21.27 秒升至 22.00 秒。评估回放速度时，应同时看总耗时和构建耗时。'])
-chart(181,'图 2    四组 Maven 耗时均增加，只有 EPYC 9654 的 OpenRefine 总耗时增加',
+chart(181,'图 3    四组 Maven 耗时均增加，只有 EPYC 9654 的 OpenRefine 总耗时增加',
       '镜像离线配置  ·  Maven 3.9.16  ·  每组 5 次  ·  中位数 ± 样本标准差（秒）  ·  变化相对同机裸机','offline')
 comparison(False)
 section(559,'其余命令的耗时缩短，抵消了部分构建时间差',[
@@ -157,11 +212,11 @@ section(711,'同机耗时差不能直接视为虚拟化开销',[
     '鲲鹏 950 的 OpenRefine 单沙箱耗时为 24.40 至 26.81 秒，与裸机的 24.50 至 24.91 秒重叠。',
     '仅凭中位数低 0.59%，无法认定单沙箱更快。'])
 pdf.showPage()
-head(3,'384 槽单次试跑中，两项任务的裸机耗时较短','补充观察     /     鲲鹏 950 混合回放',[
+head(4,'384 槽单次试跑中，两项任务的裸机耗时较短','补充观察     /     鲲鹏 950 混合回放',[
     '55 个项目的轨迹混合回放。JDBC 的命令总耗时中位数，沙箱为 12.06 秒，裸机为 10.25 秒。',
     'OpenRefine 分别为 24.77 秒和 23.43 秒。沙箱整轮多用 227.95 秒，最慢的两个槽位各有 1 条超时。',
     '两组相隔 48 天，各跑 1 次，裸机整轮也未通过校验。结果只作观察，不能证明裸机稳定更快。'])
-chart(181,'图 3    两项任务的裸机命令耗时较短，整轮差距受沙箱超时影响',
+chart(181,'图 4    两项任务的裸机命令耗时较短，整轮差距受沙箱超时影响',
       '鲲鹏 950  ·  384 槽 × 2 条  ·  保留模拟等待  ·  各 1 次  ·  单位为秒  ·  变化以沙箱为基准','density384')
 OLD,NEW='sandbox-20261106','native-20261224'
 def pair_rows(y,title,maximum,rows,legend=('11 月沙箱','12 月裸机')):
@@ -196,7 +251,7 @@ pair_rows(311,'整轮与最长槽位',4800,[
     ('整轮耗时','含等待与调度',[float(rounds[s]['wall_s']) for s in (OLD,NEW)],None),
     ('最长槽位回放时间','去掉 2 个含超时的槽位',[float(rounds[s]['longest_slot_replay_excl_2_timeout_slots_s']) for s in (OLD,NEW)],None)])
 label(36,392,'上图不含模拟等待，每项 14 条，误差线表示样本标准差。去掉的槽位编号在两组中相同。',9.2,muted)
-title='表 1    384 槽回放的其余指标（秒）'
+title='表 2    384 槽回放的其余指标（秒）'
 label(36,420,title,12,ink,True)
 md.append('**'+title+'**')
 def cells(name,n,a,b):return [name,n,f'{a:,.2f}',f'{b:,.2f}',f'{b-a:+,.2f}',f'{(b/a-1)*100:+.2f}%']
@@ -225,11 +280,11 @@ section(716,'整轮差额不能视为沙箱开销',[
 label(36,781,'数据索引    data/density384 保存两组的分组统计、整轮耗时和剔除异常后的命令累计。',8.6,muted)
 md.append('数据索引见[分组统计](../data/density384/summary.csv)、[整轮耗时](../data/density384/rounds.csv)和[命令累计](../data/density384/paired_commands.csv)。')
 pdf.showPage()
-head(4,'裸机 384 槽的两项命令耗时低于单实例','补充观察     /     鲲鹏 950 单实例与 384 槽对照',[
+head(5,'裸机 384 槽的两项命令耗时低于单实例','补充观察     /     鲲鹏 950 单实例与 384 槽对照',[
     '裸机从单实例到 384 槽，JDBC 的命令总耗时中位数从 12.32 秒降至 10.25 秒，OpenRefine 从 24.76 秒',
     '降至 23.43 秒，减少的时间主要在短命令。两组的 shell、写入层和等待方式不同，不能说明增加并发会加快',
     'Java 任务。沙箱的 384 槽数据来自 11 月 6 日，JDBC 高 8.74%，OpenRefine 高 0.66%，只作背景。'])
-chart(181,'图 4    384 槽相对单实例，裸机两项任务耗时较短，沙箱 JDBC 较长',
+chart(181,'图 5    384 槽相对单实例，裸机两项任务耗时较短，沙箱 JDBC 较长',
       '鲲鹏 950  ·  不含模拟等待  ·  中位数 ± 样本标准差（秒）  ·  变化以同一环境的单实例为基准','scale384')
 def scale_rows(env):
     out=[]
@@ -240,7 +295,7 @@ def scale_rows(env):
 pair_rows(225,'裸机，均为 12 月 24 日',28,scale_rows('native'),('单实例','384 槽'))
 pair_rows(311,'沙箱，跨日期',28,scale_rows('sandbox'),('单实例','384 槽'))
 label(36,392,'单实例每项 5 次正式测量。384 槽每项 14 条，来自一次混合回放。沙箱单实例为 12 月 24 日，384 槽为 11 月 6 日。',9.2,muted)
-title='表 2    裸机命令耗时的组成，各部分分别取中位数（秒）'
+title='表 3    裸机命令耗时的组成，各部分分别取中位数（秒）'
 label(36,420,title,12,ink,True)
 md.append('**'+title+'**')
 names={'Maven':'Maven 步骤','Java':'直接调用 Java','other':'其余短命令'}
@@ -267,11 +322,11 @@ section(704,'裸机两组的回放结果一致，沙箱无法同样核对',[
 label(36,781,'数据索引    data/density384 中的 single_vs_384 为单实例对照，native_breakdown 为裸机命令的组成。',8.6,muted)
 md.append('数据索引见[单实例对照](../data/density384/single_vs_384.csv)和[裸机命令组成](../data/density384/native_breakdown.csv)。')
 pdf.showPage()
-head(5,'历史压测中，6 倍超分时两项任务的长尾最突出','附录 1     /     鲲鹏 950 历史混合负载',[
+head(6,'历史压测中，6 倍超分时两项任务的长尾最突出','附录 1     /     鲲鹏 950 历史混合负载',[
     'OpenRefine 的命令耗时第 99 百分位（P99）从 1 倍的 40.05 秒升至 6 倍的 153.50 秒。',
     'JDBC 在三个倍率下都出现执行异常。每个倍率只压测 1 次，两项任务均未核对最终补丁。',
     '这些记录仅描述历史压测内的耗时分布，不能与正文的单沙箱离线回放直接比较。'])
-chart(181,'图 5    6 倍超分时，OpenRefine 的 P99 达到中位数的 2.85 倍',
+chart(181,'图 6    6 倍超分时，OpenRefine 的 P99 达到中位数的 2.85 倍',
       '2026 年 12 月 23 日  ·  鲲鹏 950  ·  每沙箱 2 个虚拟 CPU、4 GiB  ·  各倍率 1 次  ·  JDBC 执行异常','historical')
 def mark(x,y,kind):
     if kind==0:rule(x,y-6,x,y+6,blue,1.9)
@@ -316,7 +371,7 @@ for i,r in enumerate(hist):
 note='耗时排除模拟等待。箱体为第 25 至 75 百分位，须线为最小值至最大值。小样本的 P99 接近最大值。'
 label(36,431,note,9.2,muted)
 
-title='表 3    单次压测内的轨迹数与耗时分位数（秒）'
+title='表 4    单次压测内的轨迹数与耗时分位数（秒）'
 label(36,459,title,12,ink,True)
 cols=['任务','超分倍率','轨迹数','总耗时 P50','总耗时 P90','总耗时 P99','Maven 中位数']
 md.append('**'+title+'**')
@@ -337,11 +392,11 @@ source='数据索引    data/offline 与 data/historical 分别保存离线和�
 label(36,781,source,8.6,muted)
 md.append('数据索引见[离线回放](../data/offline/summary.csv)和[历史压测](../data/historical/summary.csv)。两个目录的 `summary.csv`、`runs.csv` 和 `steps.csv` 分别保存汇总、逐次和逐步数据。')
 pdf.showPage()
-head(6,'11 月依赖预置验证的 Maven 耗时，与离线配置量级接近','附录 2     /     鲲鹏 950 历史依赖预置验证',[
+head(7,'11 月依赖预置验证的 Maven 耗时，与离线配置量级接近','附录 2     /     鲲鹏 950 历史依赖预置验证',[
     '11 月 6 日预置依赖后，单沙箱的 Maven 命令合计耗时为 JDBC 7.86 秒、OpenRefine 22.70 秒，',
     '各测 1 次。12 月 24 日离线配置的 5 次中位数为 8.06 秒和 23.26 秒。两次测试的联网条件和',
     '样本数不同，只能比较量级，不能当作配置优化前后的对照。'])
-chart(181,'图 6    预置依赖后的 Maven 耗时量级接近，混合压测耗时随超分倍率上升',
+chart(181,'图 7    预置依赖后的 Maven 耗时量级接近，混合压测耗时随超分倍率上升',
       '鲲鹏 950  ·  单位为秒  ·  上图为单沙箱，下图为 11 月 6 日混合压测，每档 1 次  ·  不含模拟等待','earlier')
 label(36,225,'单沙箱 Maven 命令合计',10.2,ink,True)
 for v in range(0,29,7):
@@ -394,7 +449,7 @@ for task in ['OpenRefine','JDBC']:
 for i in range(6):
     label(105+82*i,498,f'{i+1} 倍',9.3,ink,True,'center')
     label(105+82*i,511,'各 '+earlier['20261106-213327','JDBC',str(i+1)]['n']+' 条',8.6,muted,False,'center')
-md.append('**表 4    11 月 6 日混合压测的命令总耗时分位数（秒）**')
+md.append('**表 5    11 月 6 日混合压测的命令总耗时分位数（秒）**')
 table(['任务','超分倍率','轨迹数','P50','P90','P99'],ratio_rows)
 label(36,531,'误差线表示样本标准差。“各 n 条”为每项任务的轨迹数，并发和任务总量随倍率一起增加。',9.2,muted)
 section(559,'两次 Maven 验证的条件不同，只能看量级',[
@@ -412,7 +467,7 @@ md.append('数据索引见[历史汇总](../data/earlier/summary.csv)和[逐条�
 pdf.showPage()
 pdf.save()
 BASE.with_suffix('.md').write_text('\n\n'.join(md)+'\n',encoding='utf-8')
-for i,stem,end in [(1,'hosts',540),(2,'offline',540),(3,'density384',398),(4,'scale384',398),(5,'historical',441),(6,'earlier',540)]:
+for i,stem,end in [(1,'workload',366),(2,'hosts',540),(3,'offline',540),(4,'density384',398),(5,'scale384',398),(6,'historical',441),(7,'earlier',540)]:
     subprocess.run(['pdftoppm','-f',str(i),'-l',str(i),'-singlefile','-png','-r','216',
                     '-x','72','-y','480','-W','1644','-H',str((end-160)*3),
                     str(BASE.with_suffix('.pdf')),str(FIG/stem)],check=True)
