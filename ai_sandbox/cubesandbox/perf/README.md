@@ -12,6 +12,12 @@
 
 - [二进制 × 生效补丁 × 内核 × 性能，以及内核基线/附加补丁清单（2026-10-27）](../comparison-inventory-20261027/README.md)：独立专题保留两份公开报告、来源哈希与未公开证据说明。区分 original/kit/stack/hotset/自动学习 prewrite、旧K2与V2，不跨条件聚合；本次仅资料发布，没有新增测试。
 
+## Java 编码任务回放 · 裸机与单沙箱
+
+[2026-12-24｜鲲鹏 950 与 EPYC 9654 离线回放对比](reports/java-replay-offline-kunpeng950-epyc9654-20261224/README.md) · [报告](reports/java-replay-offline-kunpeng950-epyc9654-20261224/report/java-performance-brief.md) · [复现指南](reports/java-replay-offline-kunpeng950-epyc9654-20261224/guide/Java回放复现指南.md) · [依赖清单](reports/java-replay-offline-kunpeng950-epyc9654-20261224/DEPENDENCIES.md)
+
+实测报告，40 次正式回放均通过等价校验。EPYC 9654 的命令总耗时中位数比鲲鹏 950 低 3.39% 至 14.10%，单沙箱下两机差距缩小。结果只适用于两台测试机和两项任务，不能归因于处理器架构。附录另列 2026-12-23 鲲鹏 950 历史混合压测。
+
 ## 鲲鹏 950 · BoostKit CubeSandbox v0.7.1 + PR 49
 
 [2026-12-21｜100 并发创建、定时器优化与 TAP 池对照实测](reports/v071-kunpeng950-c100-pr32614-20261221/REPORT.md) · [数据与复算](reports/v071-kunpeng950-c100-pr32614-20261221/EVIDENCE.md)
