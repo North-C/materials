@@ -69,7 +69,7 @@
 
 逐条命令的类别、内容、退出码和耗时见 [`data/workload/steps.csv`](data/workload/steps.csv)，完整命令见 [java-replay-bench 的轨迹文件](https://github.com/North-C/java-replay-bench/tree/main/traces)。每条轨迹的预设等待合计为 JDBC 671.06 秒、OpenRefine 490.59 秒，均为估算值。本节的单实例回放关闭等待。
 
-后文的 384 槽混合回放还包含其他项目，共 55 个：Go 31 个、TypeScript 15 个、Java 9 个。每轮 768 条轨迹、63,540 条命令。
+后文的 384 槽混合回放还包含其他项目，共 55 个：Go 31 个、TypeScript 15 个、Java 9 个。保留模拟等待时，每轮计划回放 768 条轨迹、63,540 条命令。关闭模拟等待时，每轮计划回放 384 条轨迹、31,770 条命令。
 
 ## 结论与适用范围
 
