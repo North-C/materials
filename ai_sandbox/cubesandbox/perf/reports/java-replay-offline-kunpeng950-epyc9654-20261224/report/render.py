@@ -22,6 +22,11 @@ def load(file):
         return list(csv.DictReader(fp))
 offline = {(r['机型'],r['任务'].split()[0],r['指标'],r['环境']):
            (float(r['中位数_秒']),float(r['样本标准差_秒'])) for r in load('offline/summary.csv')}
+# Bare-metal figures use the image-Bash retest; offline/summary.csv keeps the earlier host-Bash runs.
+for r in load('aligned/single_vs_sandbox.csv'):
+    key=(r['machine'],r['case'].split()[0],r['component'])
+    assert abs(offline[(*key,'单沙箱')][0]-float(r['sandbox_median_s']))<1e-5
+    offline[(*key,'裸机')]=(float(r['native_image_bash_median_s']),float(r['native_image_bash_sample_sd_s']))
 hist, raw = load('historical/summary.csv'), load('historical/runs.csv')
 earlier = {(r['source'],r['case'],r['ratio']):r for r in load('earlier/summary.csv')}
 rounds = {r['source']:r for r in load('density384/rounds.csv')}
@@ -35,7 +40,6 @@ mix = {(r['mode'],r['selection'],r['metric']):r for r in load('aligned/mixed_sum
 mixcdf = load('aligned/mixed_quantiles.csv')
 mixround = {(r['mode'],r['machine']):r for r in load('aligned/mixed_rounds.csv')}
 classes = load('aligned/pair_classes.csv')
-breakdown = load('density384/native_breakdown.csv')
 work = {(r['case'],r['phase']):(int(r['commands']),float(r['kunpeng950_native_median_s'])) for r in load('workload/summary.csv')}
 
 ink, text, muted, gray, light = '#102D42','#233F52','#445F72','#C9D8E1','#EEF4F7'
@@ -129,7 +133,7 @@ def comparison(compare_hosts):
 
 head(1,'两条编码任务共 105 条命令，耗时集中在 Maven','Java 离线回放     /     负载介绍',[
     '每条轨迹记录了编码智能体完成一次代码修改时执行的全部命令，从检索源码、修改文件到编译和导出补丁。',
-    'JDBC 有 56 条命令，OpenRefine 有 49 条。其中 Maven 只有 1 条和 2 条，却占裸机耗时的 63% 和 89%。',
+    'JDBC 有 56 条命令，OpenRefine 有 49 条。其中 Maven 只有 1 条和 2 条，却占裸机耗时的 72% 和 95%。',
     '回放时不调用模型，只按原顺序逐条执行命令。耗时对比的结论从第 2 页开始。'])
 wait=[
     '执行每条命令前，回放程序按轨迹预设的时长暂停，模拟大模型生成下一条命令的时间。时长按',
@@ -140,7 +144,7 @@ label(43,171,'模拟等待',9.6,ink,True)
 for i,t in enumerate(wait):label(43 if i else 90,171+i*15,t,9.6)
 md.append('> **模拟等待**：'+''.join(wait))
 chart(229,'图 1    命令以检索和阅读源码为主，时间主要花在 Maven 编译',
-      '耗时取鲲鹏 950 裸机单实例（宿主机 Bash）5 次正式回放的中位数  ·  不含模拟等待  ·  各部分分别取中位数','workload')
+      '耗时取鲲鹏 950 裸机单实例（镜像 Bash）5 次正式回放的中位数  ·  不含模拟等待  ·  各部分分别取中位数','workload')
 JOBS=['JDBC #1838','OpenRefine #6161']
 MV,JV='Maven 编译','直接调用 Java'
 PH=['清理旧构建产物','检索与阅读源码','修改源码与写临时文件',MV,JV,'运行自查脚本','查看差异与导出补丁']
@@ -153,7 +157,7 @@ for i,(c,k,name) in enumerate((c,k,name) for c in JOBS for k,name in ((0,'命令
     if k==0:label(36,z+3,c.split()[0],9.5,ink,True)
     label(103,z+3,name,9.6)
     vals=[work[c,MV][k],work[c,JV][k],sum(work[c,p][k] for p in PH if p not in (MV,JV))]
-    if k:vals[2]=next(float(r['single_sum_median_s']) for r in breakdown if (r['case'],r['component'])==(c,'other'))
+    if k:vals[2]=next(float(r['kunpeng950_median_s']) for r in same if (r['case'],r['component'])==(c,'other'))
     x=143
     for v,col in zip(vals,[teal,'#D08A2E','#94BBD3']):
         w=417*v/sum(vals)
@@ -189,45 +193,46 @@ section(726,'负载只覆盖编译，不运行项目自带的测试',[
 label(36,781,'数据索引    data/workload/steps.csv 逐条列出 105 条命令的类别、内容、退出码和耗时。',8.6,muted)
 md.append('数据索引见[逐条命令](../data/workload/steps.csv)和[分类汇总](../data/workload/summary.csv)。完整命令见 [java-replay-bench 的轨迹文件](https://github.com/North-C/java-replay-bench/tree/main/traces)。')
 pdf.showPage()
-head(2,'EPYC 9654 耗时较短，单沙箱下两机差距缩小','Java 离线回放     /     两台整机对比',[
+head(2,'EPYC 9654 耗时较短，低 3.39% 至 10.59%','Java 离线回放     /     两台整机对比',[
     '同一任务、同一运行环境下，EPYC 9654 的命令总耗时中位数均低于鲲鹏 950。',
-    'JDBC 在裸机上的差距为 1.26 秒，单沙箱下缩至 0.38 秒。OpenRefine 的差距从 3.49 秒缩至 ',
-    '2.61 秒。两台机器在单沙箱下的 Maven 构建耗时差距也更小。'])
-chart(181,'图 2    相比鲲鹏 950，EPYC 9654 的命令总耗时中位数低 3.39% 至 14.10%',
+    'JDBC 在裸机上的差距为 0.86 秒，单沙箱下缩至 0.38 秒。OpenRefine 的差距从 2.28 秒增至 2.61 秒，',
+    '按百分比计算则接近，裸机低 10.30%，单沙箱低 10.59%。'])
+chart(181,'图 2    相比鲲鹏 950，EPYC 9654 的命令总耗时中位数低 3.39% 至 10.59%',
       '镜像离线配置  ·  Maven 3.9.16  ·  每组 5 次  ·  中位数 ± 样本标准差（秒）  ·  变化以鲲鹏 950 为基准','hosts')
 comparison(True)
 section(559,'测试环境与计时范围',[
-    '鲲鹏 950 7592C 和 AMD EPYC 9654 均为双路，每路 96 核，启用同步多线程。',
-    '宿主系统为 openEuler 24.03 LTS SP3。裸机绑定逻辑 CPU 32 和 34。单沙箱由平台 CubeSandbox ',
-    '调度 2 个虚拟 CPU。两端内存上限均为 4 GiB，用毕昇 JDK 21 构建。',
-    '镜像预置依赖，在 settings.xml 中启用离线模式。裸机用宿主机 Bash，读取同一配置。均禁外网，保留页缓存。',
-    'SQL Server JDBC 驱动任务有 56 步，数据清洗工具 OpenRefine 任务有 49 步。每组预热 1 次。',
-    '按原命令串行回放，累加各步执行时间。总耗时排除模拟等待、环境准备和沙箱创建、销毁。'])
+    '鲲鹏 950 7592C 和 AMD EPYC 9654 均为双路，每路 96 核，启用同步多线程，系统为 openEuler 24.03 SP3。',
+    '裸机绑定分属两个物理核的 2 个逻辑 CPU，使用镜像内的 Bash 和工具，写入 tmpfs，保留模拟等待。',
+    '单沙箱由平台 CubeSandbox 调度 2 个虚拟 CPU，写入沙箱磁盘，跳过模拟等待。内存上限均为 4 GiB。',
+    '镜像预置依赖，在 settings.xml 中启用离线模式，用毕昇 JDK 21 构建，均禁外网。两项任务为 56 步和 49 步。',
+    '每组预热 1 次、正式 5 次，串行回放并累加各步执行时间，排除模拟等待、环境准备和沙箱创建、销毁。',
+    '单沙箱测于 12 月 24 日。裸机为重测数据，鲲鹏 950 测于 12 月 24 日，EPYC 9654 测于 12 月 25 日。'])
 section(698,'两台整机的实测差异不能单独归因于处理器架构',[
     '两机的内存拓扑、宿主内核与文件系统也不同。本结果仅适用于两台测试机和这两项任务，',
     '无法据此给处理器架构排名。单沙箱下，JDBC 在鲲鹏 950 上的总耗时为 10.89 至 11.26 秒，',
     '在 EPYC 9654 上为 10.52 至 11.17 秒。两组样本范围重叠，不能断言每次回放都有同样的差距。',
-    '本页裸机使用宿主机 Bash。两台机器都改用镜像 Bash 的重测见第 6 页，EPYC 9654 的耗时同样较短。'])
+    '裸机的两机耗时范围不重叠，两项任务都是 EPYC 9654 较短。'])
 pdf.showPage()
-head(3,'单沙箱的 Maven 步骤更慢，总耗时有增有减','Java 离线回放     /     同机裸机与单沙箱对比',[
-    '与同机裸机相比，单沙箱执行 Maven 构建命令多用 0.27 至 2.00 秒，其余命令少用 1.23 至 1.51 秒。',
-    '鲲鹏 950 上，JDBC 总耗时中位数从 12.32 秒降至 11.09 秒。EPYC 9654 上，OpenRefine ',
-    '从 21.27 秒升至 22.00 秒。评估回放速度时，应同时看总耗时和构建耗时。'])
-chart(181,'图 3    四组 Maven 耗时均增加，只有 EPYC 9654 的 OpenRefine 总耗时增加',
+head(3,'单沙箱比同机裸机慢 8.73% 至 14.71%','Java 离线回放     /     同机裸机与单沙箱对比',[
+    '两台机器、两项任务都是单沙箱较慢，命令总耗时中位数多用 0.89 至 2.50 秒，差距主要在 Maven 构建。',
+    '鲲鹏 950 上，JDBC 从 10.20 秒增至 11.09 秒，高 8.73%。OpenRefine 从 22.11 秒增至 24.61 秒。',
+    '裸机与单沙箱的写入层和等待设置不同，这些差值不等于虚拟化开销。'])
+chart(181,'图 3    四组单沙箱的总耗时和 Maven 耗时都高于同机裸机',
       '镜像离线配置  ·  Maven 3.9.16  ·  每组 5 次  ·  中位数 ± 样本标准差（秒）  ·  变化相对同机裸机','offline')
 comparison(False)
-section(559,'其余命令的耗时缩短，抵消了部分构建时间差',[
-    '以 EPYC 9654 上的 OpenRefine 为例，单沙箱的 Maven 命令从 18.64 秒增至 20.64 秒，',
-    '其余命令从 2.63 秒降至 1.40 秒，整条任务的耗时只增加 0.74 秒。分项分别取中位数，',
-    '相加可能与总耗时的中位数不同。'])
-section(638,'40 次正式回放均通过等价校验',[
-    '两台机器各测两项任务，每项任务在裸机和单沙箱中分别测 5 次。所有回放的逐步退出码和最终',
-    '补丁摘要均匹配各自的参考结果。单独检查管道中的 Maven 进程，60 次执行全部成功。'])
-section(700,'同机耗时差不能直接视为虚拟化开销',[
-    '两端的用户、文件系统和调度方式不同。裸机从启动 Shell 开始计时，沙箱从发出命令请求开始计时。',
-    '鲲鹏 950 的 OpenRefine 单沙箱耗时为 24.40 至 26.81 秒，与裸机的 24.50 至 24.91 秒重叠。',
-    '仅凭中位数低 0.59%，无法认定单沙箱更快。裸机改用镜像内的 Bash 等环境重测后，两台机器、两项任务的裸机',
-    '中位数都低于本页的单沙箱，例如鲲鹏 950 的 JDBC 为 10.20 秒。可见结果受裸机执行环境影响，见第 6 页。'])
+section(559,'差距主要在 Maven，其余命令也较慢',[
+    '单沙箱的 Maven 步骤多用 0.72 至 2.34 秒，其余命令多用 0.13 至 0.42 秒。四组的总耗时范围都不重叠，',
+    '例如鲲鹏 950 的 JDBC，裸机为 10.12 至 10.44 秒，单沙箱为 10.89 至 11.26 秒。'])
+section(622,'裸机改用镜像 Bash 重测，结论与宿主机 Bash 的旧数据相反',[
+    '旧数据中，鲲鹏 950 的 JDBC 裸机为 12.32 秒，单沙箱反而低 9.96%。主要原因是宿主机登录脚本拖慢了每条命令。',
+    '执行一条空命令，宿主机 Bash 需 34.26 毫秒，镜像 Bash 只需 2.14 毫秒。改用镜像 Bash 后，JDBC 的 50 条短命令',
+    '从 1.87 秒降至 0.32 秒。旧数据保留在第 5 页，只作历史口径。'])
+section(701,'同机耗时差不能直接视为虚拟化开销',[
+    '只有裸机重测，单沙箱没有同时重测。裸机为普通用户、写入 tmpfs、保留等待，从启动 Shell 开始计时。单沙箱为',
+    'root 用户、写入沙箱磁盘、跳过等待，从发出命令请求开始计时。40 次正式回放的逐步退出码和最终补丁都与各自',
+    '参考一致，60 个 Maven 进程全部成功。'])
+label(36,781,'数据索引    data/aligned/single_vs_sandbox 为本页和第 2 页的数据。',8.6,muted)
+md.append('数据索引见[裸机与单沙箱对照](../data/aligned/single_vs_sandbox.csv)。')
 pdf.showPage()
 head(4,'每条轨迹的平均命令耗时接近，中位数裸机较高','补充观察     /     鲲鹏 950 的 384 槽混合回放',[
     '55 个项目混合回放。每条轨迹的命令耗时之和，沙箱平均 48.61 秒，裸机平均 48.05 秒，低 1.14%。',
@@ -351,7 +356,7 @@ for i,row in enumerate(rows):
     if i==3:rule(36,582,560,582,gray,.45)
 rule(36,646,560,646)
 section(664,'宿主机 Bash 单实例是历史口径，不再用作 384 槽的基线',[
-    '第 1 至 3 页的裸机单实例使用宿主机 Bash，跳过等待，写入 XFS。384 槽比它低 16.83% 和 5.36%，其中混入了',
+    '历史口径的裸机单实例使用宿主机 Bash，跳过等待，写入 XFS。384 槽比它低 16.83% 和 5.36%，其中混入了',
     '执行环境的差别，不能解释为增加并发使任务变快。环境统一后，单实例的短命令降至 0.32 秒和 0.26 秒。'])
 section(724,'384 槽的样本不独立，差异不能推算为并发损耗',[
     '每项占 7 个槽位，各回放 2 条，来自同一轮。单实例固定用该任务首个槽位的 CPU，384 槽还用到其他 CPU。',

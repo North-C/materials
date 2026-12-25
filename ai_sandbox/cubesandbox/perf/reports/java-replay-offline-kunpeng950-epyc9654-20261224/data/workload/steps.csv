@@ -1,106 +1,106 @@
 case,step,phase,command_first_line,command_last_line,preset_wait_s,exit_code,kunpeng950_native_median_s
-JDBC #1838,1,清理旧构建产物,ln -sfn /mssql-jdbc /testbed && ls /testbed | head -3; go clean -cache 2>/dev/null; rm -rf /testbed/target /testbed/dist /testbed/build /testbed/out /testbed...,,0.0,0,0.0402
-JDBC #1838,2,检索与阅读源码,"find /testbed -type f -name ""*.java"" | grep -E ""(DataSource|Connection)"" | head -20",,3.98,0,0.0348
-JDBC #1838,3,检索与阅读源码,cat /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java,,3.82,0,0.0333
-JDBC #1838,4,检索与阅读源码,"grep -n -i ""jass\|jaas"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,4.76,0,0.0334
-JDBC #1838,5,检索与阅读源码,"sed -n '790,810p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,4.44,0,0.0341
-JDBC #1838,6,检索与阅读源码,"sed -n '780,810p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,4.49,0,0.0342
-JDBC #1838,7,检索与阅读源码,"grep -n -i ""jass\|jaas"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java",,4.78,0,0.035
-JDBC #1838,8,检索与阅读源码,"grep -n ""JAAS_CONFIG_NAME"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDriverStringProperty.java",,4.91,2,0.034
-JDBC #1838,9,检索与阅读源码,"find /testbed -name ""*DriverStringProperty.java"" -o -name ""*Property.java"" | grep -v test",,4.56,1,0.035
-JDBC #1838,10,检索与阅读源码,"find /testbed -name ""*.java"" -type f | xargs grep -l ""JAAS_CONFIG_NAME"" | head -5",,4.56,0,0.0352
-JDBC #1838,11,检索与阅读源码,"grep -n ""JAAS_CONFIG_NAME"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDriver.java | head -20",,4.68,0,0.0342
-JDBC #1838,12,检索与阅读源码,"sed -n '450,470p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDriver.java",,6.6,0,0.0339
-JDBC #1838,13,检索与阅读源码,"grep -rn ""jaasConfigurationName\|jassConfigurationName"" /testbed/src/main/java --include=""*.java"" | head -20",,5.93,0,0.0579
-JDBC #1838,14,检索与阅读源码,"sed -n '980,995p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java",,7.57,0,0.0343
-JDBC #1838,15,检索与阅读源码,"grep -rn ""implements.*ISQLServerDataSource"" /testbed/src/main/java --include=""*.java""",,5.44,0,0.0392
-JDBC #1838,16,检索与阅读源码,"grep -rn ""extends.*SQLServerDataSource"" /testbed/src/main/java --include=""*.java""",,4.89,0,0.0391
-JDBC #1838,17,检索与阅读源码,"grep -rn ""extends.*SQLServerDataSource"" /testbed/src/main/java --include=""*.java"" -A 2",,5.0,0,0.0392
-JDBC #1838,18,检索与阅读源码,"grep -rn ""class.*DataSource.*extends"" /testbed/src/main/java --include=""*.java"" | grep -i sqlserver",,5.17,0,0.0395
-JDBC #1838,19,修改源码与写临时文件,cat > /tmp/test_jaas.java << 'EOF',cat /tmp/test_jaas.java,20.92,0,0.0348
-JDBC #1838,20,检索与阅读源码,"sed -n '785,805p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,9.5,0,0.0343
-JDBC #1838,21,修改源码与写临时文件,cat > /tmp/interface_patch.txt << 'EOF',cat /tmp/interface_patch.txt,18.17,0,0.0345
-JDBC #1838,22,检索与阅读源码,"grep -n ""void setJASSConfigurationName"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,6.63,0,0.0339
-JDBC #1838,23,检索与阅读源码,"grep -n ""String getJASSConfigurationName"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,5.98,0,0.034
-JDBC #1838,24,修改源码与写临时文件,cp /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java /tmp/ISQLServerDataSource.java.backup,,6.65,0,0.0354
-JDBC #1838,25,修改源码与写临时文件,cat > /tmp/fix_interface.py << 'EOF',python3 /tmp/fix_interface.py,37.45,0,0.0442
-JDBC #1838,26,检索与阅读源码,"sed -n '785,830p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,6.54,0,0.0348
-JDBC #1838,27,修改源码与写临时文件,cp /tmp/ISQLServerDataSource.java.backup /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java,,6.97,0,0.0354
-JDBC #1838,28,修改源码与写临时文件,cat > /tmp/fix_interface2.py << 'EOF',python3 /tmp/fix_interface2.py,26.31,0,0.0432
-JDBC #1838,29,检索与阅读源码,"sed -n '785,830p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,6.71,0,0.0346
-JDBC #1838,30,检索与阅读源码,"sed -n '975,1000p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java",,7.47,0,0.034
-JDBC #1838,31,修改源码与写临时文件,cat > /tmp/fix_implementation.py << 'EOF',python3 /tmp/fix_implementation.py,21.93,0,0.0431
-JDBC #1838,32,检索与阅读源码,"sed -n '975,1005p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java",,7.21,0,0.0351
-JDBC #1838,33,检索与阅读源码,"ls -la /testbed | grep -E ""pom.xml|build.gradle|mvnw""",,7.92,1,0.0357
-JDBC #1838,34,Maven 编译,cd /testbed && mvn clean compile -DskipTests 2>&1 | head -100,,7.41,0,7.7902
-JDBC #1838,35,直接调用 Java,java -version,,8.25,0,0.0634
-JDBC #1838,36,修改源码与写临时文件,cat > /tmp/TestJAASMethods.java << 'EOF',,45.95,0,0.0346
-JDBC #1838,37,检索与阅读源码,"cd /testbed && find src/main/java -name ""*.java"" -path ""*/microsoft/sqlserver/jdbc/*"" | wc -l",,9.33,0,0.0345
-JDBC #1838,38,直接调用 Java,cd /testbed && javac -version,,8.5,0,0.1355
-JDBC #1838,39,直接调用 Java,"cd /testbed && javac -cp ""target/classes:$(find ~/.m2/repository -name '*.jar' 2>/dev/null | tr '\n' ':')"" -d /tmp/classes src/main/java/com/microsoft/sqlser...",,10.61,0,0.9156
-JDBC #1838,40,直接调用 Java,"cd /testbed && javac -cp ""target/classes:$(find ~/.m2/repository -name '*.jar' 2>/dev/null | tr '\n' ':')"" -d /tmp/classes src/main/java/com/microsoft/sqlser...",,10.53,0,1.2469
-JDBC #1838,41,检索与阅读源码,"grep -A 5 ""setJAASConfigurationName\|getJAASConfigurationName"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java | head -30",,10.41,0,0.0356
-JDBC #1838,42,检索与阅读源码,"grep -A 5 ""setJAASConfigurationName\|getJAASConfigurationName"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java | head -40",,9.45,0,0.0353
-JDBC #1838,43,运行自查脚本,cat > /tmp/verify_changes.sh << 'EOF',/tmp/verify_changes.sh,32.41,0,0.0425
-JDBC #1838,44,直接调用 Java,cat > /tmp/test_functionality.java << 'EOF',java /tmp/test_functionality.java,29.03,1,0.303
-JDBC #1838,45,检索与阅读源码,"grep -rn ""setJASSConfigurationName\|getJASSConfigurationName"" /testbed/src/main/java --include=""*.java"" | grep -v ""ISQLServerDataSource.java\|SQLServerDataSo...",,11.08,1,0.0389
-JDBC #1838,46,检索与阅读源码,"grep -rn ""setJASSConfigurationName\|getJASSConfigurationName\|setJAASConfigurationName\|getJAASConfigurationName"" /testbed/src/test --include=""*.java"" | head...",,11.69,0,0.0569
-JDBC #1838,47,查看差异与导出补丁,cd /testbed && git diff src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java,,10.9,0,0.0407
-JDBC #1838,48,查看差异与导出补丁,cd /testbed && git diff src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java,,9.86,0,0.0368
-JDBC #1838,49,修改源码与写临时文件,cat > /tmp/CHANGES_SUMMARY.md << 'EOF',cat /tmp/CHANGES_SUMMARY.md,35.99,0,0.0346
-JDBC #1838,50,检索与阅读源码,"grep -n ""class.*DataSource"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerXADataSource.java | head -5",,11.68,0,0.0339
-JDBC #1838,51,检索与阅读源码,"grep -n ""class.*DataSource"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerConnectionPoolDataSource.java | head -5",,10.93,0,0.034
-JDBC #1838,52,检索与阅读源码,"grep -n ""setJASS\|getJASS\|setJAAS\|getJAAS"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerConnectionPoolDataSource.java",,12.6,1,0.0341
-JDBC #1838,53,检索与阅读源码,"grep -n ""setJASS\|getJASS\|setJAAS\|getJAAS"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerXADataSource.java",,11.38,1,0.0338
-JDBC #1838,54,运行自查脚本,cat > /tmp/final_verification.sh << 'EOF',/tmp/final_verification.sh,57.65,0,0.0453
-JDBC #1838,55,查看差异与导出补丁,cd /testbed && git diff src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.j...,,12.57,0,0.0367
-JDBC #1838,56,查看差异与导出补丁,cat patch.txt,,10.91,0,0.034
-OpenRefine #6161,1,清理旧构建产物,ln -sfn /OpenRefine /testbed && ls /testbed | head -3; go clean -cache 2>/dev/null; rm -rf /testbed/target /testbed/dist /testbed/build /testbed/out /testbed...,,0.0,0,0.0393
-OpenRefine #6161,2,检索与阅读源码,"find /testbed -type f -name ""*.java"" | grep -E ""(ProjectManager|CommandTestBase)"" | head -20",,4.17,0,0.0346
-OpenRefine #6161,3,检索与阅读源码,cat /testbed/main/src/com/google/refine/ProjectManager.java,,3.83,0,0.0334
-OpenRefine #6161,4,检索与阅读源码,"grep -n ""Tag"" /testbed/main/src/com/google/refine/ProjectManager.java | head -20",,5.02,0,0.0344
-OpenRefine #6161,5,检索与阅读源码,"sed -n '450,500p' /testbed/main/src/com/google/refine/ProjectManager.java",,4.72,0,0.0341
-OpenRefine #6161,6,检索与阅读源码,"sed -n '520,570p' /testbed/main/src/com/google/refine/ProjectManager.java",,4.74,0,0.0339
-OpenRefine #6161,7,检索与阅读源码,"sed -n '570,600p' /testbed/main/src/com/google/refine/ProjectManager.java",,4.54,0,0.0343
-OpenRefine #6161,8,检索与阅读源码,"grep -n ""deleteProject"" /testbed/main/src/com/google/refine/io/FileProjectManager.java",,5.21,0,0.0338
-OpenRefine #6161,9,检索与阅读源码,"sed -n '342,380p' /testbed/main/src/com/google/refine/io/FileProjectManager.java",,4.82,0,0.0344
-OpenRefine #6161,10,检索与阅读源码,"sed -n '120,160p' /testbed/main/src/com/google/refine/ProjectManager.java",,8.98,0,0.034
-OpenRefine #6161,11,检索与阅读源码,"grep -n ""assertErrorNotCSRF"" /testbed/main/tests/server/src/com/google/refine/commands/CommandTestBase.java",,5.99,1,0.0337
-OpenRefine #6161,12,检索与阅读源码,head -100 /testbed/main/tests/server/src/com/google/refine/commands/CommandTestBase.java,,5.5,0,0.0342
-OpenRefine #6161,13,检索与阅读源码,"find /testbed -type f -name ""*.java"" -path ""*/tests/*"" | xargs grep -l ""afterEach\|@AfterMethod"" | head -10",,7.33,0,0.0354
-OpenRefine #6161,14,检索与阅读源码,"grep -A 10 ""@AfterMethod"" /testbed/main/tests/server/src/com/google/refine/RefineServletTests.java | head -20",,6.02,0,0.0345
-OpenRefine #6161,15,检索与阅读源码,"find /testbed -type f -name ""*TestBase.java"" -path ""*/tests/*"" | head -10",,5.85,0,0.0344
-OpenRefine #6161,16,检索与阅读源码,"grep -r ""deleteProject"" /testbed/main/tests/server/src/com/google/refine/ --include=""*.java"" | head -10",,6.0,0,0.0568
-OpenRefine #6161,17,检索与阅读源码,"grep -B 5 -A 10 ""@AfterMethod"" /testbed/main/tests/server/src/com/google/refine/operations/cell/BlankDownTests.java",,6.44,0,0.0344
-OpenRefine #6161,18,修改源码与写临时文件,cp /testbed/main/src/com/google/refine/ProjectManager.java /testbed/main/src/com/google/refine/ProjectManager.java.backup,,11.7,0,0.0355
-OpenRefine #6161,19,检索与阅读源码,"grep -n ""public void registerProject"" /testbed/main/src/com/google/refine/ProjectManager.java",,9.03,0,0.0342
-OpenRefine #6161,20,检索与阅读源码,"sed -n '131,150p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.14,0,0.0343
-OpenRefine #6161,21,检索与阅读源码,"grep -n ""protected void removeProject"" /testbed/main/src/com/google/refine/ProjectManager.java",,6.44,0,0.0343
-OpenRefine #6161,22,检索与阅读源码,"sed -n '572,580p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.18,0,0.0343
-OpenRefine #6161,23,检索与阅读源码,"sed -n '490,500p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.07,0,0.034
-OpenRefine #6161,24,检索与阅读源码,"grep -n ""import java.util"" /testbed/main/src/com/google/refine/ProjectManager.java",,6.3,0,0.0339
-OpenRefine #6161,25,修改源码与写临时文件,cat > /tmp/update_projectmanager.py << 'EOF',python3 /tmp/update_projectmanager.py,46.05,0,0.0488
-OpenRefine #6161,26,检索与阅读源码,"grep -n ""import java.util.Collections"" /testbed/main/src/com/google/refine/ProjectManager.java",,6.91,0,0.0347
-OpenRefine #6161,27,检索与阅读源码,"grep -n ""addProjectTags\|removeProjectTags"" /testbed/main/src/com/google/refine/ProjectManager.java",,6.59,0,0.0339
-OpenRefine #6161,28,检索与阅读源码,"sed -n '490,500p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.34,0,0.0342
-OpenRefine #6161,29,检索与阅读源码,"grep -n ""getAllProjectTags"" /testbed/main/src/com/google/refine/ProjectManager.java",,6.54,0,0.0338
-OpenRefine #6161,30,检索与阅读源码,"sed -n '541,545p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.48,0,0.034
-OpenRefine #6161,31,检索与阅读源码,"sed -n '615,625p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.52,0,0.0343
-OpenRefine #6161,32,检索与阅读源码,"sed -n '185,195p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.48,0,0.0338
-OpenRefine #6161,33,检索与阅读源码,"sed -n '133,185p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.68,0,0.0342
-OpenRefine #6161,34,检索与阅读源码,cat /testbed/main/tests/server/src/com/google/refine/commands/CommandTestBase.java,,8.18,0,0.0342
-OpenRefine #6161,35,修改源码与写临时文件,cat > /tmp/update_commandtestbase.py << 'EOF',python3 /tmp/update_commandtestbase.py,21.58,0,0.043
-OpenRefine #6161,36,检索与阅读源码,cat /testbed/main/tests/server/src/com/google/refine/commands/CommandTestBase.java,,7.16,0,0.0342
-OpenRefine #6161,37,修改源码与写临时文件,cat > /tmp/fix_commandtestbase.py << 'EOF',python3 /tmp/fix_commandtestbase.py,14.78,0,0.043
-OpenRefine #6161,38,检索与阅读源码,cat /testbed/main/tests/server/src/com/google/refine/commands/CommandTestBase.java,,7.36,0,0.0342
-OpenRefine #6161,39,检索与阅读源码,"cd /testbed && find . -name ""*.sh"" -o -name ""ant"" -o -name ""mvn"" | head -5",,9.34,0,0.0408
-OpenRefine #6161,40,检索与阅读源码,"cd /testbed && ls -la | grep -E ""build|pom|ant""",,7.63,0,0.0357
-OpenRefine #6161,41,Maven 编译,cd /testbed && mvn compile -DskipTests -q 2>&1 | head -50,,8.41,0,18.1395
-OpenRefine #6161,42,Maven 编译,cd /testbed/main && mvn compile -DskipTests -q 2>&1 | tail -20,,8.49,0,3.9651
-OpenRefine #6161,43,直接调用 Java,cat > /tmp/test_tag_logic.java << 'EOF',cd /tmp && javac test_tag_logic.java && java TestTagLogic,42.8,1,0.4601
-OpenRefine #6161,44,直接调用 Java,cat > /tmp/TestTagLogic.java << 'EOF',cd /tmp && javac TestTagLogic.java && java -ea TestTagLogic,42.2,0,0.5498
-OpenRefine #6161,45,查看差异与导出补丁,diff -u /testbed/main/src/com/google/refine/ProjectManager.java.backup /testbed/main/src/com/google/refine/ProjectManager.java | head -100,,10.15,0,0.0363
-OpenRefine #6161,46,查看差异与导出补丁,diff -u /testbed/main/src/com/google/refine/ProjectManager.java.backup /testbed/main/src/com/google/refine/ProjectManager.java | tail -50,,9.35,0,0.0347
-OpenRefine #6161,47,运行自查脚本,cat > /tmp/verify_changes.sh << 'EOF',chmod +x /tmp/verify_changes.sh && /tmp/verify_changes.sh,33.82,0,0.0404
-OpenRefine #6161,48,查看差异与导出补丁,cd /testbed && git diff main/src/com/google/refine/ProjectManager.java main/tests/server/src/com/google/refine/commands/CommandTestBase.java > patch.txt,,10.73,0,0.0354
-OpenRefine #6161,49,查看差异与导出补丁,cat patch.txt,,9.0,0,0.0334
+JDBC #1838,1,清理旧构建产物,ln -sfn /mssql-jdbc /testbed && ls /testbed | head -3; go clean -cache 2>/dev/null; rm -rf /testbed/target /testbed/dist /testbed/build /testbed/out /testbed...,,0.0,0,0.0089
+JDBC #1838,2,检索与阅读源码,"find /testbed -type f -name ""*.java"" | grep -E ""(DataSource|Connection)"" | head -20",,3.98,0,0.0052
+JDBC #1838,3,检索与阅读源码,cat /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java,,3.82,0,0.0044
+JDBC #1838,4,检索与阅读源码,"grep -n -i ""jass\|jaas"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,4.76,0,0.0047
+JDBC #1838,5,检索与阅读源码,"sed -n '790,810p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,4.44,0,0.0045
+JDBC #1838,6,检索与阅读源码,"sed -n '780,810p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,4.49,0,0.0046
+JDBC #1838,7,检索与阅读源码,"grep -n -i ""jass\|jaas"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java",,4.78,0,0.0047
+JDBC #1838,8,检索与阅读源码,"grep -n ""JAAS_CONFIG_NAME"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDriverStringProperty.java",,4.91,2,0.0044
+JDBC #1838,9,检索与阅读源码,"find /testbed -name ""*DriverStringProperty.java"" -o -name ""*Property.java"" | grep -v test",,4.56,1,0.0047
+JDBC #1838,10,检索与阅读源码,"find /testbed -name ""*.java"" -type f | xargs grep -l ""JAAS_CONFIG_NAME"" | head -5",,4.56,0,0.0058
+JDBC #1838,11,检索与阅读源码,"grep -n ""JAAS_CONFIG_NAME"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDriver.java | head -20",,4.68,0,0.0049
+JDBC #1838,12,检索与阅读源码,"sed -n '450,470p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDriver.java",,6.6,0,0.0046
+JDBC #1838,13,检索与阅读源码,"grep -rn ""jaasConfigurationName\|jassConfigurationName"" /testbed/src/main/java --include=""*.java"" | head -20",,5.93,0,0.0096
+JDBC #1838,14,检索与阅读源码,"sed -n '980,995p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java",,7.57,0,0.0048
+JDBC #1838,15,检索与阅读源码,"grep -rn ""implements.*ISQLServerDataSource"" /testbed/src/main/java --include=""*.java""",,5.44,0,0.009
+JDBC #1838,16,检索与阅读源码,"grep -rn ""extends.*SQLServerDataSource"" /testbed/src/main/java --include=""*.java""",,4.89,0,0.0091
+JDBC #1838,17,检索与阅读源码,"grep -rn ""extends.*SQLServerDataSource"" /testbed/src/main/java --include=""*.java"" -A 2",,5.0,0,0.0093
+JDBC #1838,18,检索与阅读源码,"grep -rn ""class.*DataSource.*extends"" /testbed/src/main/java --include=""*.java"" | grep -i sqlserver",,5.17,0,0.0105
+JDBC #1838,19,修改源码与写临时文件,cat > /tmp/test_jaas.java << 'EOF',cat /tmp/test_jaas.java,20.92,0,0.0049
+JDBC #1838,20,检索与阅读源码,"sed -n '785,805p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,9.5,0,0.0046
+JDBC #1838,21,修改源码与写临时文件,cat > /tmp/interface_patch.txt << 'EOF',cat /tmp/interface_patch.txt,18.17,0,0.0048
+JDBC #1838,22,检索与阅读源码,"grep -n ""void setJASSConfigurationName"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,6.63,0,0.0046
+JDBC #1838,23,检索与阅读源码,"grep -n ""String getJASSConfigurationName"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,5.98,0,0.0045
+JDBC #1838,24,修改源码与写临时文件,cp /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java /tmp/ISQLServerDataSource.java.backup,,6.65,0,0.0047
+JDBC #1838,25,修改源码与写临时文件,cat > /tmp/fix_interface.py << 'EOF',python3 /tmp/fix_interface.py,37.45,0,0.0136
+JDBC #1838,26,检索与阅读源码,"sed -n '785,830p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,6.54,0,0.0046
+JDBC #1838,27,修改源码与写临时文件,cp /tmp/ISQLServerDataSource.java.backup /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java,,6.97,0,0.0046
+JDBC #1838,28,修改源码与写临时文件,cat > /tmp/fix_interface2.py << 'EOF',python3 /tmp/fix_interface2.py,26.31,0,0.0126
+JDBC #1838,29,检索与阅读源码,"sed -n '785,830p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java",,6.71,0,0.0047
+JDBC #1838,30,检索与阅读源码,"sed -n '975,1000p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java",,7.47,0,0.0046
+JDBC #1838,31,修改源码与写临时文件,cat > /tmp/fix_implementation.py << 'EOF',python3 /tmp/fix_implementation.py,21.93,0,0.0128
+JDBC #1838,32,检索与阅读源码,"sed -n '975,1005p' /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java",,7.21,0,0.0047
+JDBC #1838,33,检索与阅读源码,"ls -la /testbed | grep -E ""pom.xml|build.gradle|mvnw""",,7.92,1,0.0048
+JDBC #1838,34,Maven 编译,cd /testbed && mvn clean compile -DskipTests 2>&1 | head -100,,7.41,0,7.3401
+JDBC #1838,35,直接调用 Java,java -version,,8.25,0,0.0312
+JDBC #1838,36,修改源码与写临时文件,cat > /tmp/TestJAASMethods.java << 'EOF',,45.95,0,0.0046
+JDBC #1838,37,检索与阅读源码,"cd /testbed && find src/main/java -name ""*.java"" -path ""*/microsoft/sqlserver/jdbc/*"" | wc -l",,9.33,0,0.0052
+JDBC #1838,38,直接调用 Java,cd /testbed && javac -version,,8.5,0,0.0999
+JDBC #1838,39,直接调用 Java,"cd /testbed && javac -cp ""target/classes:$(find ~/.m2/repository -name '*.jar' 2>/dev/null | tr '\n' ':')"" -d /tmp/classes src/main/java/com/microsoft/sqlser...",,10.61,0,0.8607
+JDBC #1838,40,直接调用 Java,"cd /testbed && javac -cp ""target/classes:$(find ~/.m2/repository -name '*.jar' 2>/dev/null | tr '\n' ':')"" -d /tmp/classes src/main/java/com/microsoft/sqlser...",,10.53,0,1.2443
+JDBC #1838,41,检索与阅读源码,"grep -A 5 ""setJAASConfigurationName\|getJAASConfigurationName"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java | head -30",,10.41,0,0.0048
+JDBC #1838,42,检索与阅读源码,"grep -A 5 ""setJAASConfigurationName\|getJAASConfigurationName"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java | head -40",,9.45,0,0.0047
+JDBC #1838,43,运行自查脚本,cat > /tmp/verify_changes.sh << 'EOF',/tmp/verify_changes.sh,32.41,0,0.0127
+JDBC #1838,44,直接调用 Java,cat > /tmp/test_functionality.java << 'EOF',java /tmp/test_functionality.java,29.03,1,0.27
+JDBC #1838,45,检索与阅读源码,"grep -rn ""setJASSConfigurationName\|getJASSConfigurationName"" /testbed/src/main/java --include=""*.java"" | grep -v ""ISQLServerDataSource.java\|SQLServerDataSo...",,11.08,1,0.0091
+JDBC #1838,46,检索与阅读源码,"grep -rn ""setJASSConfigurationName\|getJASSConfigurationName\|setJAASConfigurationName\|getJAASConfigurationName"" /testbed/src/test --include=""*.java"" | head...",,11.69,0,0.0084
+JDBC #1838,47,查看差异与导出补丁,cd /testbed && git diff src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java,,10.9,0,0.0059
+JDBC #1838,48,查看差异与导出补丁,cd /testbed && git diff src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.java,,9.86,0,0.0061
+JDBC #1838,49,修改源码与写临时文件,cat > /tmp/CHANGES_SUMMARY.md << 'EOF',cat /tmp/CHANGES_SUMMARY.md,35.99,0,0.0048
+JDBC #1838,50,检索与阅读源码,"grep -n ""class.*DataSource"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerXADataSource.java | head -5",,11.68,0,0.0047
+JDBC #1838,51,检索与阅读源码,"grep -n ""class.*DataSource"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerConnectionPoolDataSource.java | head -5",,10.93,0,0.0046
+JDBC #1838,52,检索与阅读源码,"grep -n ""setJASS\|getJASS\|setJAAS\|getJAAS"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerConnectionPoolDataSource.java",,12.6,1,0.0043
+JDBC #1838,53,检索与阅读源码,"grep -n ""setJASS\|getJASS\|setJAAS\|getJAAS"" /testbed/src/main/java/com/microsoft/sqlserver/jdbc/SQLServerXADataSource.java",,11.38,1,0.0046
+JDBC #1838,54,运行自查脚本,cat > /tmp/final_verification.sh << 'EOF',/tmp/final_verification.sh,57.65,0,0.0155
+JDBC #1838,55,查看差异与导出补丁,cd /testbed && git diff src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java src/main/java/com/microsoft/sqlserver/jdbc/SQLServerDataSource.j...,,12.57,0,0.0067
+JDBC #1838,56,查看差异与导出补丁,cat patch.txt,,10.91,0,0.0041
+OpenRefine #6161,1,清理旧构建产物,ln -sfn /OpenRefine /testbed && ls /testbed | head -3; go clean -cache 2>/dev/null; rm -rf /testbed/target /testbed/dist /testbed/build /testbed/out /testbed...,,0.0,0,0.0085
+OpenRefine #6161,2,检索与阅读源码,"find /testbed -type f -name ""*.java"" | grep -E ""(ProjectManager|CommandTestBase)"" | head -20",,4.17,0,0.0051
+OpenRefine #6161,3,检索与阅读源码,cat /testbed/main/src/com/google/refine/ProjectManager.java,,3.83,0,0.0044
+OpenRefine #6161,4,检索与阅读源码,"grep -n ""Tag"" /testbed/main/src/com/google/refine/ProjectManager.java | head -20",,5.02,0,0.0047
+OpenRefine #6161,5,检索与阅读源码,"sed -n '450,500p' /testbed/main/src/com/google/refine/ProjectManager.java",,4.72,0,0.0047
+OpenRefine #6161,6,检索与阅读源码,"sed -n '520,570p' /testbed/main/src/com/google/refine/ProjectManager.java",,4.74,0,0.0045
+OpenRefine #6161,7,检索与阅读源码,"sed -n '570,600p' /testbed/main/src/com/google/refine/ProjectManager.java",,4.54,0,0.0045
+OpenRefine #6161,8,检索与阅读源码,"grep -n ""deleteProject"" /testbed/main/src/com/google/refine/io/FileProjectManager.java",,5.21,0,0.0045
+OpenRefine #6161,9,检索与阅读源码,"sed -n '342,380p' /testbed/main/src/com/google/refine/io/FileProjectManager.java",,4.82,0,0.0046
+OpenRefine #6161,10,检索与阅读源码,"sed -n '120,160p' /testbed/main/src/com/google/refine/ProjectManager.java",,8.98,0,0.0045
+OpenRefine #6161,11,检索与阅读源码,"grep -n ""assertErrorNotCSRF"" /testbed/main/tests/server/src/com/google/refine/commands/CommandTestBase.java",,5.99,1,0.0042
+OpenRefine #6161,12,检索与阅读源码,head -100 /testbed/main/tests/server/src/com/google/refine/commands/CommandTestBase.java,,5.5,0,0.0041
+OpenRefine #6161,13,检索与阅读源码,"find /testbed -type f -name ""*.java"" -path ""*/tests/*"" | xargs grep -l ""afterEach\|@AfterMethod"" | head -10",,7.33,0,0.0058
+OpenRefine #6161,14,检索与阅读源码,"grep -A 10 ""@AfterMethod"" /testbed/main/tests/server/src/com/google/refine/RefineServletTests.java | head -20",,6.02,0,0.0045
+OpenRefine #6161,15,检索与阅读源码,"find /testbed -type f -name ""*TestBase.java"" -path ""*/tests/*"" | head -10",,5.85,0,0.0047
+OpenRefine #6161,16,检索与阅读源码,"grep -r ""deleteProject"" /testbed/main/tests/server/src/com/google/refine/ --include=""*.java"" | head -10",,6.0,0,0.007
+OpenRefine #6161,17,检索与阅读源码,"grep -B 5 -A 10 ""@AfterMethod"" /testbed/main/tests/server/src/com/google/refine/operations/cell/BlankDownTests.java",,6.44,0,0.0045
+OpenRefine #6161,18,修改源码与写临时文件,cp /testbed/main/src/com/google/refine/ProjectManager.java /testbed/main/src/com/google/refine/ProjectManager.java.backup,,11.7,0,0.0047
+OpenRefine #6161,19,检索与阅读源码,"grep -n ""public void registerProject"" /testbed/main/src/com/google/refine/ProjectManager.java",,9.03,0,0.0044
+OpenRefine #6161,20,检索与阅读源码,"sed -n '131,150p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.14,0,0.0047
+OpenRefine #6161,21,检索与阅读源码,"grep -n ""protected void removeProject"" /testbed/main/src/com/google/refine/ProjectManager.java",,6.44,0,0.0044
+OpenRefine #6161,22,检索与阅读源码,"sed -n '572,580p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.18,0,0.0045
+OpenRefine #6161,23,检索与阅读源码,"sed -n '490,500p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.07,0,0.0044
+OpenRefine #6161,24,检索与阅读源码,"grep -n ""import java.util"" /testbed/main/src/com/google/refine/ProjectManager.java",,6.3,0,0.0044
+OpenRefine #6161,25,修改源码与写临时文件,cat > /tmp/update_projectmanager.py << 'EOF',python3 /tmp/update_projectmanager.py,46.05,0,0.0188
+OpenRefine #6161,26,检索与阅读源码,"grep -n ""import java.util.Collections"" /testbed/main/src/com/google/refine/ProjectManager.java",,6.91,0,0.0046
+OpenRefine #6161,27,检索与阅读源码,"grep -n ""addProjectTags\|removeProjectTags"" /testbed/main/src/com/google/refine/ProjectManager.java",,6.59,0,0.0044
+OpenRefine #6161,28,检索与阅读源码,"sed -n '490,500p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.34,0,0.0044
+OpenRefine #6161,29,检索与阅读源码,"grep -n ""getAllProjectTags"" /testbed/main/src/com/google/refine/ProjectManager.java",,6.54,0,0.0046
+OpenRefine #6161,30,检索与阅读源码,"sed -n '541,545p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.48,0,0.0044
+OpenRefine #6161,31,检索与阅读源码,"sed -n '615,625p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.52,0,0.0044
+OpenRefine #6161,32,检索与阅读源码,"sed -n '185,195p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.48,0,0.0045
+OpenRefine #6161,33,检索与阅读源码,"sed -n '133,185p' /testbed/main/src/com/google/refine/ProjectManager.java",,6.68,0,0.0046
+OpenRefine #6161,34,检索与阅读源码,cat /testbed/main/tests/server/src/com/google/refine/commands/CommandTestBase.java,,8.18,0,0.0041
+OpenRefine #6161,35,修改源码与写临时文件,cat > /tmp/update_commandtestbase.py << 'EOF',python3 /tmp/update_commandtestbase.py,21.58,0,0.013
+OpenRefine #6161,36,检索与阅读源码,cat /testbed/main/tests/server/src/com/google/refine/commands/CommandTestBase.java,,7.16,0,0.0042
+OpenRefine #6161,37,修改源码与写临时文件,cat > /tmp/fix_commandtestbase.py << 'EOF',python3 /tmp/fix_commandtestbase.py,14.78,0,0.0131
+OpenRefine #6161,38,检索与阅读源码,cat /testbed/main/tests/server/src/com/google/refine/commands/CommandTestBase.java,,7.36,0,0.0042
+OpenRefine #6161,39,检索与阅读源码,"cd /testbed && find . -name ""*.sh"" -o -name ""ant"" -o -name ""mvn"" | head -5",,9.34,0,0.012
+OpenRefine #6161,40,检索与阅读源码,"cd /testbed && ls -la | grep -E ""build|pom|ant""",,7.63,0,0.005
+OpenRefine #6161,41,Maven 编译,cd /testbed && mvn compile -DskipTests -q 2>&1 | head -50,,8.41,0,17.0159
+OpenRefine #6161,42,Maven 编译,cd /testbed/main && mvn compile -DskipTests -q 2>&1 | tail -20,,8.49,0,3.9056
+OpenRefine #6161,43,直接调用 Java,cat > /tmp/test_tag_logic.java << 'EOF',cd /tmp && javac test_tag_logic.java && java TestTagLogic,42.8,1,0.4248
+OpenRefine #6161,44,直接调用 Java,cat > /tmp/TestTagLogic.java << 'EOF',cd /tmp && javac TestTagLogic.java && java -ea TestTagLogic,42.2,0,0.5188
+OpenRefine #6161,45,查看差异与导出补丁,diff -u /testbed/main/src/com/google/refine/ProjectManager.java.backup /testbed/main/src/com/google/refine/ProjectManager.java | head -100,,10.15,0,0.0045
+OpenRefine #6161,46,查看差异与导出补丁,diff -u /testbed/main/src/com/google/refine/ProjectManager.java.backup /testbed/main/src/com/google/refine/ProjectManager.java | tail -50,,9.35,0,0.0047
+OpenRefine #6161,47,运行自查脚本,cat > /tmp/verify_changes.sh << 'EOF',chmod +x /tmp/verify_changes.sh && /tmp/verify_changes.sh,33.82,0,0.0104
+OpenRefine #6161,48,查看差异与导出补丁,cd /testbed && git diff main/src/com/google/refine/ProjectManager.java main/tests/server/src/com/google/refine/commands/CommandTestBase.java > patch.txt,,10.73,0,0.0064
+OpenRefine #6161,49,查看差异与导出补丁,cat patch.txt,,9.0,0,0.0042
