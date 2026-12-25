@@ -34,6 +34,7 @@ j384 = {(r['mode'],r['case'],r['component']):r for r in load('aligned/java_384.c
 mix = {(r['mode'],r['selection'],r['metric']):r for r in load('aligned/mixed_summary.csv')}
 mixcdf = load('aligned/mixed_quantiles.csv')
 mixround = {(r['mode'],r['machine']):r for r in load('aligned/mixed_rounds.csv')}
+classes = load('aligned/pair_classes.csv')
 breakdown = load('density384/native_breakdown.csv')
 work = {(r['case'],r['phase']):(int(r['commands']),float(r['kunpeng950_native_median_s'])) for r in load('workload/summary.csv')}
 
@@ -67,11 +68,11 @@ def head(page,title,tag,summary):
     rule(36,46,560,46,teal,1.2)
     label(36,83,title,21,ink,True)
     for i,t in enumerate(summary):label(36,111+i*18,t,11,text)
-    md.extend([['# Java 离线回放：负载、鲲鹏 950 与 EPYC 9654 耗时\n\n## 负载介绍　','---\n\n## ','---\n\n## ','---\n\n## 补充观察　','---\n\n## 补充观察　','---\n\n## 同环境两机对比　','---\n\n## 同环境两机对比　','---\n\n## 附录 1　','---\n\n## 附录 2　'][page-1]+title,
+    md.extend([['# Java 离线回放：负载、鲲鹏 950 与 EPYC 9654 耗时\n\n## 负载介绍　','---\n\n## ','---\n\n## ','---\n\n## 补充观察　','---\n\n## 补充观察　','---\n\n## 同环境两机对比　','---\n\n## 同环境两机对比　','---\n\n## 同环境两机对比　','---\n\n## 附录 1　','---\n\n## 附录 2　'][page-1]+title,
         tag+'　|　2026 年 12 月 25 日更新　|　终稿　|　面向性能工程与平台开发团队',''.join(summary)])
     rule(36,792,560,792)
-    label(36,811,'Java 命令回放     /     '+('负载介绍' if page==1 else '镜像级离线配置' if page<=3 else '384 槽混合回放' if page==4 else 'Java 任务三组对照' if page==5 else '同环境单实例与 384 槽' if page==6 else '同环境 384 槽混合回放' if page==7 else '历史混合负载' if page==8 else '历史依赖预置验证'),9,muted)
-    label(560,811,f'0{page}    /    09',10,teal,True,'right')
+    label(36,811,'Java 命令回放     /     '+('负载介绍' if page==1 else '镜像级离线配置' if page<=3 else '384 槽混合回放' if page==4 else 'Java 任务三组对照' if page==5 else '同环境单实例与 384 槽' if page==6 else '同环境 384 槽混合回放' if page==7 else '两机 384 槽的样本取舍' if page==8 else '历史混合负载' if page==9 else '历史依赖预置验证'),9,muted)
+    label(560,811,f'{page:02d}    /    10',10,teal,True,'right')
 def section(y,title,lines):
     label(36,y,title,13,ink,True)
     for i,t in enumerate(lines):label(36,y+21+i*16,t,10.2)
@@ -473,14 +474,59 @@ section(614,'整轮用时由最慢的槽位决定，不代表整体快慢',[
     '比较的是同一次失败尝试的用时。'])
 section(694,'EPYC 9654 有 1 条轨迹超时，原因未确认',[
     '保留等待时，一条 Robot 轨迹的第 46 步超过 300 秒，未执行最后 2 步，全场执行 63,538 条命令。单独复核时',
-    '该步用时 18.74 秒，未复现超时。原始异常保留，未用复核结果替换。主对照已排除两机中任一侧未匹配、限时或',
-    '断管的轨迹，以及跨机状态不同和依赖、工具链不可比的轨迹。去掉的条数见首页。'])
+    '该步用时 18.74 秒，未复现超时。原始异常保留，未用复核结果替换。主对照只用可比的轨迹对，已去掉执行异常',
+    '和不可比样本，分类与条数见第 8 页。'])
 label(36,767,'保留等待即按估算时长暂停，每槽 2 条轨迹。关闭即跳过，每槽 1 条。两档整轮用时不能相减。命令耗时都不含等待，见第 1 页。',8.6,muted)
 md.append('保留等待即按估算时长暂停，每槽 2 条轨迹。关闭即跳过，每槽 1 条。两档整轮用时不能相减。命令耗时都不含等待，见第 1 页。')
-label(36,781,'数据索引    data/aligned 中的 mixed_summary、mixed_quantiles、mixed_rounds 和 pair_selection。',8.6,muted)
-md.append('数据索引见[分布对照](../data/aligned/mixed_summary.csv)、[百分位数](../data/aligned/mixed_quantiles.csv)、[整轮状态](../data/aligned/mixed_rounds.csv)和[样本取舍](../data/aligned/pair_selection.csv)。')
+label(36,781,'数据索引    data/aligned 中的 mixed_summary、mixed_quantiles、mixed_rounds 和 pair_classes。',8.6,muted)
+md.append('数据索引见[分布对照](../data/aligned/mixed_summary.csv)、[百分位数](../data/aligned/mixed_quantiles.csv)、[整轮状态](../data/aligned/mixed_rounds.csv)和[样本取舍](../data/aligned/pair_classes.csv)。')
 pdf.showPage()
-head(8,'历史压测中，6 倍超分时两项任务的长尾最突出','附录 1     /     鲲鹏 950 历史混合负载',[
+head(8,'去掉的轨迹对中，执行异常与不可比各约一半','同环境两机对比     /     384 槽混合回放的样本取舍',[
+    '两台机器上项目、槽位和轮次都相同的两条轨迹配成一对，每对只归入下面三类中的一类。',
+    '保留等待时去掉 78 对，执行异常和不可比各 39 对。关闭等待时去掉 41 对，分别为 19 对和 22 对。',
+    '去掉的比例约为 10% 和 11%，不是测试失败率。整轮用时仍包含全部记录，也包括这些异常。'])
+CL=('execution_anomaly','not_comparable','comparable')
+def npairs(m,k,project=None):return sum(int(r['pairs']) for r in classes if (r['mode'],r['class'])==(m,k) and project in (None,r['project']))
+def grid(y,title,cols,rows,xs,left,step,bold=(),lines=()):
+    label(36,y,title,12,ink,True)
+    md.append('**'+title+'**')
+    table(cols,rows,fold=False)
+    box(36,y+9,524,18,light)
+    for i,row in enumerate([cols]+rows):
+        for j,(x,t) in enumerate(zip(xs,row)):
+            label(x,y+21+step*i,t,9.4,ink if i==0 or i in bold else text,i==0 or i in bold,'left' if j<left else 'right')
+        if i in lines:rule(36,y+26+step*i,560,y+26+step*i,gray,.8)
+    rule(36,y+27+step*len(rows),560,y+27+step*len(rows))
+rows=[]
+for m,n in (('keep_wait','保留等待'),('no_wait','关闭等待')):
+    a,b,c=(npairs(m,k) for k in CL)
+    assert a+b+c==int(mixround[m,KE[0]]['trajectories']) and c==int(mix[m,'paired','mean']['pairs'])
+    rows.append([n,f'{a+b+c} 对',str(a),str(b),str(c),f'{a+b}/{a+b+c}（{(a+b)/(a+b+c)*100:.2f}%）'])
+grid(181,'表 7    两机 384 槽混合回放的轨迹对构成（对）',['设置','配对总数','执行异常','不可比样本','可比','去掉的对数与占比'],rows,[43,185,255,335,405,553],1,16)
+section(263,'先看执行是否异常，再看两机是否可比',[
+    '执行异常：任一台机器的结果与它自己的校准参考不一致，或触发已知的限时、断管。两台都异常也只记一对。',
+    '不可比样本：两台机器都符合各自的参考，但依赖锁文件不同、Go 版本低于项目声明，或某步的管道状态跨机不同',
+    '且不在事先核实的允许范围内。校准参考是混合回放前在该机器上单独回放每个项目得到的结果。',
+    '命令返回非零或执行较慢，本身都不会被去掉。例如 Hipparchus 有一步 Maven 测试，两台机器都返回 1，用时',
+    '相差约 61 秒，仍计入可比。执行异常也不等于项目测试失败，例如 Zerolog 是只读查询的管道状态与参考不同。'])
+WHY=[('NATS #5783','至少一台触发原命令自带的 60 秒限时'),('Zerolog #663','EPYC 9654 只读查询的管道状态与参考不同'),('Svelte #302','至少一台的结果与参考不同'),('Lingui #807','其中一台的结果与参考不同'),('goFeed #259','至少一台触发已知断管'),('Robot #1225','EPYC 9654 有一步超过 300 秒，原因未确认'),('Happy DOM #824','EPYC 9654 的结果与参考不同')]
+WHY2=[('Sucrase #800','原生包架构不同，依赖锁文件不一致'),('goFeed #259','Go 1.19.13 低于项目声明的 1.21'),('Happy DOM #824','管道状态跨机不同'),('ClickHouse SQL Parser #128','管道状态跨机不同'),('JHipster #9405','管道状态跨机不同'),('Zerolog #663','管道状态跨机不同'),('PrimeFaces #8980','管道状态跨机不同'),('tslint-to-eslint-config #712','管道状态跨机不同')]
+rows=[]
+for k,n,W in ((CL[0],'执行异常',WHY),(CL[1],'不可比样本',WHY2)):
+    v=[[n,q,t,*[str(npairs(m,k,q)) for m in ('keep_wait','no_wait')]] for q,t in W]
+    rows+=v+[[n,'小计','',*[str(npairs(m,k)) for m in ('keep_wait','no_wait')]]]
+    for j in (3,4):assert sum(int(r[j]) for r in v)==int(rows[-1][j])
+grid(383,'表 8    去掉的轨迹对，按项目列出（对）',['分类','项目','判定依据','保留等待','关闭等待'],rows,[43,110,262,500,553],3,14.3,(8,17),(8,))
+section(674,'与原分类文件的对应关系',[
+    'pair_selection 按原因计数，先看依赖和工具链，再看执行状态。保留等待：已知限时 14 与未匹配参考 25 合为执行',
+    '异常，依赖 14、工具链 14 与其他跨机差异 11 合为不可比。关闭等待：工具链的 7 对 goFeed 中，有 4 对同时触发',
+    '已知断管，优先归入执行异常，所以执行异常为 7 + 8 + 4 = 19 对，不可比为 7 + 3 + 12 = 22 对。'])
+label(36,753,'本页分类只适用于两台机器的 384 槽对照，不适用于第 4 页与 11 月 6 日沙箱的对照。保留等待和关闭等待的含义见第 1 页。',8.6,muted)
+md.append('本页分类只适用于两台机器的 384 槽对照，不适用于第 4 页与 11 月 6 日沙箱的对照。保留等待和关闭等待的含义见第 1 页。')
+label(36,781,'数据索引    data/aligned 中的 pair_classes 为本页分类，pair_selection 为按原因计数的原分类。',8.6,muted)
+md.append('数据索引见[本页分类](../data/aligned/pair_classes.csv)和[按原因计数的原分类](../data/aligned/pair_selection.csv)。')
+pdf.showPage()
+head(9,'历史压测中，6 倍超分时两项任务的长尾最突出','附录 1     /     鲲鹏 950 历史混合负载',[
     'OpenRefine 的命令耗时第 99 百分位（P99）从 1 倍的 40.05 秒升至 6 倍的 153.50 秒。',
     'JDBC 在三个倍率下都出现执行异常。每个倍率只压测 1 次，两项任务均未核对最终补丁。',
     '这些记录仅描述历史压测内的耗时分布，不能与正文的单沙箱离线回放直接比较。'])
@@ -529,7 +575,7 @@ for i,r in enumerate(hist):
 note='耗时排除模拟等待。箱体为第 25 至 75 百分位，须线为最小值至最大值。小样本的 P99 接近最大值。'
 label(36,431,note,9.2,muted)
 
-title='表 7    单次压测内的轨迹数与耗时分位数（秒）'
+title='表 9    单次压测内的轨迹数与耗时分位数（秒）'
 label(36,459,title,12,ink,True)
 cols=['任务','超分倍率','轨迹数','总耗时 P50','总耗时 P90','总耗时 P99','Maven 中位数']
 md.append('**'+title+'**')
@@ -550,7 +596,7 @@ source='数据索引    data/offline 与 data/historical 分别保存离线和�
 label(36,781,source,8.6,muted)
 md.append('数据索引见[离线回放](../data/offline/summary.csv)和[历史压测](../data/historical/summary.csv)。两个目录的 `summary.csv`、`runs.csv` 和 `steps.csv` 分别保存汇总、逐次和逐步数据。')
 pdf.showPage()
-head(9,'11 月依赖预置验证的 Maven 耗时，与离线配置量级接近','附录 2     /     鲲鹏 950 历史依赖预置验证',[
+head(10,'11 月依赖预置验证的 Maven 耗时，与离线配置量级接近','附录 2     /     鲲鹏 950 历史依赖预置验证',[
     '11 月 6 日预置依赖后，单沙箱的 Maven 命令合计耗时为 JDBC 7.86 秒、OpenRefine 22.70 秒，',
     '各测 1 次。12 月 24 日离线配置的 5 次中位数为 8.06 秒和 23.26 秒。两次测试的联网条件和',
     '样本数不同，只能比较量级，不能当作配置优化前后的对照。'])
@@ -607,7 +653,7 @@ for task in ['OpenRefine','JDBC']:
 for i in range(6):
     label(105+82*i,498,f'{i+1} 倍',9.3,ink,True,'center')
     label(105+82*i,511,'各 '+earlier['20261106-213327','JDBC',str(i+1)]['n']+' 条',8.6,muted,False,'center')
-md.append('**表 8    11 月 6 日混合压测的命令总耗时分位数（秒）**')
+md.append('**表 10    11 月 6 日混合压测的命令总耗时分位数（秒）**')
 table(['任务','超分倍率','轨迹数','P50','P90','P99'],ratio_rows)
 label(36,531,'误差线表示样本标准差。“各 n 条”为每项任务的轨迹数，并发和任务总量随倍率一起增加。',9.2,muted)
 section(559,'两次 Maven 验证的条件不同，只能看量级',[
@@ -625,7 +671,7 @@ md.append('数据索引见[历史汇总](../data/earlier/summary.csv)和[逐条�
 pdf.showPage()
 pdf.save()
 BASE.with_suffix('.md').write_text('\n\n'.join(md)+'\n',encoding='utf-8')
-for i,stem,end in [(1,'workload',404),(2,'hosts',540),(3,'offline',540),(4,'density384',396),(5,'scale384',354),(6,'same_single',422),(7,'same_mixed',362),(8,'historical',441),(9,'earlier',540)]:
+for i,stem,end in [(1,'workload',404),(2,'hosts',540),(3,'offline',540),(4,'density384',396),(5,'scale384',354),(6,'same_single',422),(7,'same_mixed',362),(9,'historical',441),(10,'earlier',540)]:
     top=212 if i==1 else 160
     subprocess.run(['pdftoppm','-f',str(i),'-l',str(i),'-singlefile','-png','-r','216',
                     '-x','72','-y',str(top*3),'-W','1644','-H',str((end-top)*3),
