@@ -475,8 +475,8 @@ section(694,'EPYC 9654 有 1 条轨迹超时，原因未确认',[
     '保留等待时，一条 Robot 轨迹的第 46 步超过 300 秒，未执行最后 2 步，全场执行 63,538 条命令。单独复核时',
     '该步用时 18.74 秒，未复现超时。原始异常保留，未用复核结果替换。主对照已排除两机中任一侧未匹配、限时或',
     '断管的轨迹，以及跨机状态不同和依赖、工具链不可比的轨迹。去掉的条数见首页。'])
-label(36,767,'保留等待即按估算时长暂停，关闭等待即跳过，见第 1 页。命令耗时都不含等待，整轮耗时包含。各槽位并行，等待时间相互重叠。',8.6,muted)
-md.append('保留等待即按估算时长暂停，关闭等待即跳过，见第 1 页。命令耗时都不含等待，整轮耗时包含。各槽位并行，等待时间相互重叠。')
+label(36,767,'保留等待即按估算时长暂停，每槽 2 条轨迹。关闭即跳过，每槽 1 条。两档整轮用时不能相减。命令耗时都不含等待，见第 1 页。',8.6,muted)
+md.append('保留等待即按估算时长暂停，每槽 2 条轨迹。关闭即跳过，每槽 1 条。两档整轮用时不能相减。命令耗时都不含等待，见第 1 页。')
 label(36,781,'数据索引    data/aligned 中的 mixed_summary、mixed_quantiles、mixed_rounds 和 pair_selection。',8.6,muted)
 md.append('数据索引见[分布对照](../data/aligned/mixed_summary.csv)、[百分位数](../data/aligned/mixed_quantiles.csv)、[整轮状态](../data/aligned/mixed_rounds.csv)和[样本取舍](../data/aligned/pair_selection.csv)。')
 pdf.showPage()
