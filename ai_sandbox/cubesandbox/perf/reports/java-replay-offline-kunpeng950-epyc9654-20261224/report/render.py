@@ -39,6 +39,8 @@ j384 = {(r['mode'],r['case'],r['component']):r for r in load('aligned/java_384.c
 mix = {(r['mode'],r['selection'],r['metric']):r for r in load('aligned/mixed_summary.csv')}
 mixcdf = load('aligned/mixed_quantiles.csv')
 mixround = {(r['mode'],r['machine']):r for r in load('aligned/mixed_rounds.csv')}
+pairtest = load('aligned/jdbc_paired.csv')
+reference = [r for r in load('aligned/single_vs_sandbox.csv') if (r['machine'],r['case'])!=('鲲鹏 950','JDBC #1838')]
 classes = load('aligned/pair_classes.csv')
 work = {(r['case'],r['phase']):(int(r['commands']),float(r['kunpeng950_native_median_s'])) for r in load('workload/summary.csv')}
 
@@ -211,28 +213,62 @@ section(698,'两台整机的实测差异不能单独归因于处理器架构',[
     '两机的内存拓扑、宿主内核与文件系统也不同。本结果仅适用于两台测试机和这两项任务，',
     '无法据此给处理器架构排名。单沙箱下，JDBC 在鲲鹏 950 上的总耗时为 10.89 至 11.26 秒，',
     '在 EPYC 9654 上为 10.52 至 11.17 秒。两组样本范围重叠，不能断言每次回放都有同样的差距。',
-    '裸机的两机耗时范围不重叠，两项任务都是 EPYC 9654 较短。'])
+    '裸机与单沙箱的设置不同，本页只比较两台机器。同机裸机与单沙箱的同设置补测见第 3 页。'])
 pdf.showPage()
-head(3,'单沙箱比同机裸机慢 8.73% 至 14.71%','Java 离线回放     /     同机裸机与单沙箱对比',[
-    '两台机器、两项任务都是单沙箱较慢，命令总耗时中位数多用 0.89 至 2.50 秒，差距主要在 Maven 构建。',
-    '鲲鹏 950 上，JDBC 从 10.20 秒增至 11.09 秒，高 8.73%。OpenRefine 从 22.11 秒增至 24.61 秒。',
-    '裸机与单沙箱的写入层和等待设置不同，这些差值不等于虚拟化开销。'])
-chart(181,'图 3    四组单沙箱的总耗时和 Maven 耗时都高于同机裸机',
-      '镜像离线配置  ·  Maven 3.9.16  ·  每组 5 次  ·  中位数 ± 样本标准差（秒）  ·  变化相对同机裸机','offline')
-comparison(False)
-section(559,'差距主要在 Maven，其余命令也较慢',[
-    '单沙箱的 Maven 步骤多用 0.72 至 2.34 秒，其余命令多用 0.13 至 0.42 秒。四组的总耗时范围都不重叠，',
-    '例如鲲鹏 950 的 JDBC，裸机为 10.12 至 10.44 秒，单沙箱为 10.89 至 11.26 秒。'])
-section(622,'裸机改用镜像 Bash 重测，结论与宿主机 Bash 的旧数据相反',[
-    '旧数据中，鲲鹏 950 的 JDBC 裸机为 12.32 秒，单沙箱反而低 9.96%。主要原因是宿主机登录脚本拖慢了每条命令。',
-    '执行一条空命令，宿主机 Bash 需 34.26 毫秒，镜像 Bash 只需 2.14 毫秒。改用镜像 Bash 后，JDBC 的 50 条短命令',
-    '从 1.87 秒降至 0.32 秒。旧数据保留在第 5 页，只作历史口径。'])
-section(701,'同机耗时差不能直接视为虚拟化开销',[
-    '只有裸机重测，单沙箱没有同时重测。裸机为普通用户、写入 tmpfs、保留等待，从启动 Shell 开始计时。单沙箱为',
-    'root 用户、写入沙箱磁盘、跳过等待，从发出命令请求开始计时。40 次正式回放的逐步退出码和最终补丁都与各自',
-    '参考一致，60 个 Maven 进程全部成功。'])
-label(36,781,'数据索引    data/aligned/single_vs_sandbox 为本页和第 2 页的数据。',8.6,muted)
-md.append('数据索引见[裸机与单沙箱对照](../data/aligned/single_vs_sandbox.csv)。')
+head(3,'同设置补测：鲲鹏 950 的 JDBC 单沙箱慢 7.98%','Java 离线回放     /     同机裸机与单沙箱对比',[
+    '12 月 25 日在鲲鹏 950 上补测 JDBC，裸机与单沙箱交替运行，统一了写入位置、等待和 CPU 等设置。',
+    '命令总耗时中位数为裸机 9.70 秒、单沙箱 10.48 秒，单沙箱多 0.77 秒，其中 Maven 多 0.65 秒。',
+    '其余三组没有补测，两种环境的设置不同，只作参考。'])
+chart(181,'图 3    同设置下，单沙箱的 Maven 构建和其余命令都较慢',
+      '鲲鹏 950  ·  JDBC #1838  ·  每组 5 次  ·  中位数 ± 样本标准差（秒）  ·  变化相对裸机  ·  不含模拟等待','offline')
+axis(169,230,168,12)
+for col,x in enumerate([350,430]):
+    key(x,218,col)
+    label(x+14,225,['裸机','单沙箱'][col],9.5,ink,True)
+label(560,225,'变化',9.5,ink,True,'right')
+rows=[]
+for i,(r,t) in enumerate(zip(pairtest,['命令总耗时','其中的 Maven 步骤','其余 55 条命令','外部端到端耗时'])):
+    z=246+31*i
+    label(36,z+3,t,9.6,ink,not i)
+    vals=[(float(r[k+'_median_s']),float(r[k+'_sample_sd_s'])) for k in ('native','sandbox')]
+    for k,(v,sd) in enumerate(vals):
+        y=z-5+10*k
+        box(169,y-3,14*v,6,['#94BBD3',teal][k])
+        rule(169+14*(v-sd),y,169+14*(v+sd),y,ink,.85)
+        for q in (v-sd,v+sd):rule(169+14*q,y-3,169+14*q,y+3,ink,.85)
+        label(417+80*k,z+3,f'{v:.2f} ± {sd:.2f}',9.9,text,False,'right')
+    change=f"{float(r['sandbox_vs_native_pct']):+.2f}%"
+    label(560,z+3,change,10,red,True,'right')
+    rule(36,z+15,560,z+15,gray,.45)
+    rows.append([t,'鲲鹏 950',*[f'{v:.2f} ± {sd:.2f}' for v,sd in vals],change])
+table(['指标','机型','裸机（秒）','单沙箱（秒）','相对变化'],rows)
+label(36,373,'前三项由同一计时器在各自环境内测得。外部端到端从宿主机发出第 1 条命令计到收完第 56 条的输出。各项分别取中位数。',9,muted)
+section(403,'两组统一了写入位置、等待、用户、CPU 和计时方式',[
+    '使用相同的镜像、登录 Bash、JDK 和离线依赖，都用同一普通用户，跳过模拟等待，项目和产物写入 tmpfs。',
+    '内存上限均为 4 GiB。沙箱的 2 个虚拟 CPU 线程与裸机绑定到同一对物理核。各预热 1 次、正式 5 次，',
+    '12 次回放共 672 步，退出码、管道状态和补丁全部与参考一致。'])
+section(482,'5 对都是单沙箱较慢，但不能直接视为虚拟化开销',[
+    '每对的差值在 0.04 至 1.01 秒之间。第 4 对最小，因为那次裸机的 Maven 波动到 7.70 秒，该样本未剔除。',
+    '两组的内核、虚拟 CPU 调度和只读镜像路径仍不同。结果只适用于这台机器上的这一项任务。'])
+section(545,'其余三组：裸机写内存、保留等待，单沙箱写沙箱磁盘、跳过等待',[
+    '单沙箱的命令总耗时高 10.95% 至 14.71%，差距同样主要在 Maven。设置统一后的幅度需要补测才能确定。'])
+cols=['任务','机型','裸机（秒）','单沙箱（秒）','变化','Maven 差值','其余命令差值']
+rows=[]
+for c,h in dict.fromkeys((r['case'],r['machine']) for r in reference):
+    q={r['component']:r for r in reference if (r['case'],r['machine'])==(c,h)}
+    rows.append([c.split()[0],h,*[f"{float(q['total'][k+'_median_s']):.2f} ± {float(q['total'][k+'_sample_sd_s']):.2f}" for k in ('native_image_bash','sandbox')],f"{float(q['total']['sandbox_vs_native_pct']):+.2f}%",*[f"{float(q[k]['delta_s']):+.2f}" for k in ('maven','other')]])
+table(cols,rows)
+box(36,577,524,18,light)
+for i,row in enumerate([cols]+rows):
+    for j,(x,t) in enumerate(zip([43,115,270,350,415,483,553],row)):
+        label(x,589+16*i,t,9.4,ink if not i else text,not i,'left' if j<2 else 'right')
+rule(36,643,560,643)
+section(666,'此前的 −9.96% 来自宿主机 Bash，已不再使用',[
+    '最初的 JDBC 裸机为 12.32 秒，主要因为宿主机登录脚本拖慢了每条命令。空命令需 34.26 毫秒，镜像 Bash 只需',
+    '2.14 毫秒。改用镜像 Bash 后裸机为 10.20 秒，与当时的单沙箱 11.09 秒相差 8.73%，但两者设置不同。',
+    '补测的 9.70 秒和 10.48 秒同时改变了计时和多项设置，不能与这些旧数据混合计算，也不能用来比较两台机器。'])
+label(36,781,'数据索引    data/aligned 中的 jdbc_paired 为同设置补测，single_vs_sandbox 为其余三组和第 2 页的数据。',8.6,muted)
+md.append('数据索引见[同设置补测](../data/aligned/jdbc_paired.csv)和[其余三组](../data/aligned/single_vs_sandbox.csv)。')
 pdf.showPage()
 head(4,'每条轨迹的平均命令耗时接近，中位数裸机较高','补充观察     /     鲲鹏 950 的 384 槽混合回放',[
     '55 个项目混合回放。每条轨迹的命令耗时之和，沙箱平均 48.61 秒，裸机平均 48.05 秒，低 1.14%。',
@@ -676,7 +712,7 @@ md.append('数据索引见[历史汇总](../data/earlier/summary.csv)和[逐条�
 pdf.showPage()
 pdf.save()
 BASE.with_suffix('.md').write_text('\n\n'.join(md)+'\n',encoding='utf-8')
-for i,stem,end in [(1,'workload',404),(2,'hosts',540),(3,'offline',540),(4,'density384',396),(5,'scale384',354),(6,'same_single',422),(7,'same_mixed',362),(9,'historical',441),(10,'earlier',540)]:
+for i,stem,end in [(1,'workload',404),(2,'hosts',540),(3,'offline',380),(4,'density384',396),(5,'scale384',354),(6,'same_single',422),(7,'same_mixed',362),(9,'historical',441),(10,'earlier',540)]:
     top=212 if i==1 else 160
     subprocess.run(['pdftoppm','-f',str(i),'-l',str(i),'-singlefile','-png','-r','216',
                     '-x','72','-y',str(top*3),'-W','1644','-H',str((end-top)*3),

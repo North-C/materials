@@ -1,0 +1,5 @@
+machine,case,component,runs,native_median_s,native_sample_sd_s,native_min_s,native_max_s,sandbox_median_s,sandbox_sample_sd_s,sandbox_min_s,sandbox_max_s,delta_s,sandbox_vs_native_pct,paired_delta_min_s,paired_delta_max_s,ranges_overlap
+鲲鹏 950,JDBC #1838,command_total,5,9.701595,0.323028,9.558224,10.374247,10.476119,0.128976,10.413002,10.728858,0.774524,7.9835,0.038756,1.010076,false
+鲲鹏 950,JDBC #1838,maven,5,7.097603,0.289349,6.969038,7.701402,7.743311,0.123605,7.636066,7.932623,0.645709,9.0976,-0.065336,0.835021,true
+鲲鹏 950,JDBC #1838,other,5,2.621109,0.042288,2.559408,2.672845,2.776937,0.046956,2.681318,2.796234,0.155827,5.9451,0.060209,0.192711,false
+鲲鹏 950,JDBC #1838,end_to_end,5,9.790897,0.323364,9.648064,10.464753,10.777139,0.131157,10.704814,11.031154,0.986243,10.0731,0.240061,1.222828,false
