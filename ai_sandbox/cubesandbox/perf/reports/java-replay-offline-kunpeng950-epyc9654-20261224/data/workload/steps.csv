@@ -1,4 +1,4 @@
-case,step,phase,command_first_line,command_last_line,recorded_wait_s,exit_code,kunpeng950_native_median_s
+case,step,phase,command_first_line,command_last_line,preset_wait_s,exit_code,kunpeng950_native_median_s
 JDBC #1838,1,清理旧构建产物,ln -sfn /mssql-jdbc /testbed && ls /testbed | head -3; go clean -cache 2>/dev/null; rm -rf /testbed/target /testbed/dist /testbed/build /testbed/out /testbed...,,0.0,0,0.0402
 JDBC #1838,2,检索与阅读源码,"find /testbed -type f -name ""*.java"" | grep -E ""(DataSource|Connection)"" | head -20",,3.98,0,0.0348
 JDBC #1838,3,检索与阅读源码,cat /testbed/src/main/java/com/microsoft/sqlserver/jdbc/ISQLServerDataSource.java,,3.82,0,0.0333

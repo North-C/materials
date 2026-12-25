@@ -130,17 +130,25 @@ head(1,'两条编码任务共 105 条命令，耗时集中在 Maven','Java 离�
     '每条轨迹记录了编码智能体完成一次代码修改时执行的全部命令，从检索源码、修改文件到编译和导出补丁。',
     'JDBC 有 56 条命令，OpenRefine 有 49 条。其中 Maven 只有 1 条和 2 条，却占裸机耗时的 63% 和 89%。',
     '回放时不调用模型，只按原顺序逐条执行命令。耗时对比的结论从第 2 页开始。'])
-chart(181,'图 1    命令以检索和阅读源码为主，时间主要花在 Maven 编译',
+wait=[
+    '执行每条命令前，回放程序按轨迹预设的时长暂停，模拟大模型生成下一条命令的时间。时长按',
+    '输入每秒 3,000 个、输出每秒 30 个 token 的假设速率估算，不是实测推理延迟。保留等待时照此暂停，关闭等待时',
+    '跳过，两种设置都实际执行命令。命令耗时始终不含这段暂停，整轮耗时包含实际发生的等待。']
+box(36,157,524,51,light)
+label(43,171,'模拟等待',9.6,ink,True)
+for i,t in enumerate(wait):label(43 if i else 90,171+i*15,t,9.6)
+md.append('> **模拟等待**：'+''.join(wait))
+chart(229,'图 1    命令以检索和阅读源码为主，时间主要花在 Maven 编译',
       '耗时取鲲鹏 950 裸机单实例（宿主机 Bash）5 次正式回放的中位数  ·  不含模拟等待  ·  各部分分别取中位数','workload')
 JOBS=['JDBC #1838','OpenRefine #6161']
 MV,JV='Maven 编译','直接调用 Java'
 PH=['清理旧构建产物','检索与阅读源码','修改源码与写临时文件',MV,JV,'运行自查脚本','查看差异与导出补丁']
 for x,c,t in [(300,teal,'Maven'),(365,'#D08A2E','直接调用 Java'),(465,'#94BBD3','其余命令')]:
-    box(x,218,10,6,c)
-    label(x+14,225,t,9.5,ink,True)
-label(36,225,'各类命令的占比',10.2,ink,True)
+    box(x,263,10,6,c)
+    label(x+14,270,t,9.5,ink,True)
+label(36,270,'各类命令的占比',10.2,ink,True)
 for i,(c,k,name) in enumerate((c,k,name) for c in JOBS for k,name in ((0,'命令数'),(1,'耗时'))):
-    z=246+26*i+(6 if i>1 else 0)
+    z=291+24*i+(6 if i>1 else 0)
     if k==0:label(36,z+3,c.split()[0],9.5,ink,True)
     label(103,z+3,name,9.6)
     vals=[work[c,MV][k],work[c,JV][k],sum(work[c,p][k] for p in PH if p not in (MV,JV))]
@@ -152,29 +160,29 @@ for i,(c,k,name) in enumerate((c,k,name) for c in JOBS for k,name in ((0,'命令
         t=f'{v} 条' if k==0 else f'{v:.2f} 秒'
         if w>38:label(x+w/2,z+3,t,9.3,'#FFFFFF' if col==teal else ink,True,'center')
         x+=w
-    if i==1:rule(36,z+16,560,z+16,gray,.45)
-label(36,360,'耗时较短或条数较少的部分未标数值，见表 1。',9.2,muted)
+    if i==1:rule(36,z+15,560,z+15,gray,.45)
+label(36,398,'耗时较短或条数较少的部分未标数值，见表 1。',9.2,muted)
 title='表 1    两条轨迹的命令构成'
-label(36,386,title,12,ink,True)
+label(36,421,title,12,ink,True)
 md.append('**'+title+'**')
 tools=['rm、find','find、grep、sed、cat','cat、cp、python3','mvn compile','javac、java','bash','git diff、diff、cat']
 rows=[[p,t,*[v for c in JOBS for v in (str(work[c,p][0]),f'{work[c,p][1]:.2f}')]] for p,t in zip([*PH,'合计'],[*tools,'—'])]
 cols=['内容','主要工具','JDBC 命令数','耗时（秒）','OpenRefine 命令数','耗时（秒）']
 table(cols,rows,fold=False)
-box(36,395,524,19,light)
+box(36,429,524,18,light)
 for i,row in enumerate([cols]+rows):
     for j,(x,t) in enumerate(zip([43,165,335,398,494,553],row)):
-        label(x,408+17.5*i,t,9.4,ink if i in (0,8) else text,i in (0,8),'left' if j<2 else 'right')
-rule(36,536,560,536,gray,.45)
-rule(36,554,560,554)
-section(577,'JDBC #1838：更正拼错的方法名，保留旧方法',[
+        label(x,441.5+15.5*i,t,9.4,ink if i in (0,8) else text,i in (0,8),'left' if j<2 else 'right')
+rule(36,554.5,560,554.5,gray,.45)
+rule(36,570.5,560,570.5)
+section(591,'JDBC #1838：更正拼错的方法名，保留旧方法',[
     '微软的 SQL Server JDBC 驱动把两个登录配置方法名中的 JAAS 误写成 JASS。轨迹新增拼写正确的方法，',
     '旧方法标为弃用并转调新方法，共改 2 个文件。随后执行 mvn clean compile，并用 javac 单独编译这两个文件。'])
-section(638,'OpenRefine #6161：删除工程时同步减少标签计数',[
+section(650,'OpenRefine #6161：删除工程时同步减少标签计数',[
     '数据清洗工具 OpenRefine 统计每个标签被多少个工程使用。轨迹补上增减计数的方法，把标签表改为只读返回，',
     '并新增 1 个测试辅助方法，共改 2 个文件。随后在根目录和 main 模块各执行一次 mvn compile，',
     '再编译运行一个独立小程序，检查计数逻辑。'])
-section(715,'负载只覆盖编译，不运行项目自带的测试',[
+section(726,'负载只覆盖编译，不运行项目自带的测试',[
     'Maven 命令都带 -DskipTests，也不连接数据库。参考结果中，JDBC 有 7 条、OpenRefine 有 2 条命令返回非零，',
     '例如搜索没有匹配项。这是轨迹原有的行为，不代表回放失败。'])
 label(36,781,'数据索引    data/workload/steps.csv 逐条列出 105 条命令的类别、内容、退出码和耗时。',8.6,muted)
@@ -283,6 +291,8 @@ section(698,'剔除异常后均值低 5.40%，仍不能视为沙箱开销',[
     '裸机 747 条与参考一致，11 条 NATS 触发原命令的 60 秒限时，10 条有其他差异。沙箱有 2 条 Sucrase 超时。',
     '两组都去掉含超时的 2 个槽位后，裸机的最长槽位反而多用 98.07 秒。两组日期不同，部分项目的执行工作量',
     '也不同。沙箱没有逐步记录和补丁，无法逐步核对。'])
+label(36,767,'模拟等待是按 token 数估算的暂停，见第 1 页。命令耗时不含等待，整轮耗时包含。各槽位并行，等待时间相互重叠。',8.6,muted)
+md.append('模拟等待是按 token 数估算的暂停，见第 1 页。命令耗时不含等待，整轮耗时包含。各槽位并行，等待时间相互重叠。')
 label(36,781,'数据索引    data/density384 中的 trajectory_vs_nov06、trajectory_quantiles 和 rounds。',8.6,muted)
 md.append('数据索引见[分布对照](../data/density384/trajectory_vs_nov06.csv)、[百分位数](../data/density384/trajectory_quantiles.csv)和[整轮耗时](../data/density384/rounds.csv)。')
 pdf.showPage()
@@ -404,6 +414,8 @@ section(634,'两台机器的任务与工具一致，硬件和内核不同',[
 section(700,'384 槽的样本来自单次试跑，不能当作正式性能结论',[
     '保留等待时每项 14 对，来自 7 个槽位各 2 条。关闭等待时每项 7 对。这些样本都与参考一致，但两台机器的',
     '整轮都未通过校验。关闭等待时全部槽位连续执行命令，两项耗时升至单实例的 3 至 5 倍，波动也更大。'])
+label(36,767,'保留等待即按估算时长暂停，关闭等待即跳过，见第 1 页。命令耗时都不含等待，整轮耗时包含。各槽位并行，等待时间相互重叠。',8.6,muted)
+md.append('保留等待即按估算时长暂停，关闭等待即跳过，见第 1 页。命令耗时都不含等待，整轮耗时包含。各槽位并行，等待时间相互重叠。')
 label(36,781,'数据索引    data/aligned 中的 single 为单实例，java_384 为 384 槽。鲲鹏 950 测于 12 月 24 日，EPYC 9654 测于 12 月 25 日。',8.6,muted)
 md.append('数据索引见[单实例](../data/aligned/single.csv)和[384 槽 Java 任务](../data/aligned/java_384.csv)。鲲鹏 950 测于 12 月 24 日，EPYC 9654 测于 12 月 25 日。')
 pdf.showPage()
@@ -463,6 +475,8 @@ section(694,'EPYC 9654 有 1 条轨迹超时，原因未确认',[
     '保留等待时，一条 Robot 轨迹的第 46 步超过 300 秒，未执行最后 2 步，全场执行 63,538 条命令。单独复核时',
     '该步用时 18.74 秒，未复现超时。原始异常保留，未用复核结果替换。主对照已排除两机中任一侧未匹配、限时或',
     '断管的轨迹，以及跨机状态不同和依赖、工具链不可比的轨迹。去掉的条数见首页。'])
+label(36,767,'保留等待即按估算时长暂停，关闭等待即跳过，见第 1 页。命令耗时都不含等待，整轮耗时包含。各槽位并行，等待时间相互重叠。',8.6,muted)
+md.append('保留等待即按估算时长暂停，关闭等待即跳过，见第 1 页。命令耗时都不含等待，整轮耗时包含。各槽位并行，等待时间相互重叠。')
 label(36,781,'数据索引    data/aligned 中的 mixed_summary、mixed_quantiles、mixed_rounds 和 pair_selection。',8.6,muted)
 md.append('数据索引见[分布对照](../data/aligned/mixed_summary.csv)、[百分位数](../data/aligned/mixed_quantiles.csv)、[整轮状态](../data/aligned/mixed_rounds.csv)和[样本取舍](../data/aligned/pair_selection.csv)。')
 pdf.showPage()
@@ -611,7 +625,8 @@ md.append('数据索引见[历史汇总](../data/earlier/summary.csv)和[逐条�
 pdf.showPage()
 pdf.save()
 BASE.with_suffix('.md').write_text('\n\n'.join(md)+'\n',encoding='utf-8')
-for i,stem,end in [(1,'workload',366),(2,'hosts',540),(3,'offline',540),(4,'density384',396),(5,'scale384',354),(6,'same_single',422),(7,'same_mixed',362),(8,'historical',441),(9,'earlier',540)]:
+for i,stem,end in [(1,'workload',404),(2,'hosts',540),(3,'offline',540),(4,'density384',396),(5,'scale384',354),(6,'same_single',422),(7,'same_mixed',362),(8,'historical',441),(9,'earlier',540)]:
+    top=212 if i==1 else 160
     subprocess.run(['pdftoppm','-f',str(i),'-l',str(i),'-singlefile','-png','-r','216',
-                    '-x','72','-y','480','-W','1644','-H',str((end-160)*3),
+                    '-x','72','-y',str(top*3),'-W','1644','-H',str((end-top)*3),
                     str(BASE.with_suffix('.pdf')),str(FIG/stem)],check=True)
