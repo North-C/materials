@@ -14,9 +14,9 @@
 
 ## Java 编码任务回放 · 裸机与单沙箱
 
-[2026-12-24｜鲲鹏 950 与 EPYC 9654 离线回放对比](reports/java-replay-offline-kunpeng950-epyc9654-20261224/README.md) · [报告](reports/java-replay-offline-kunpeng950-epyc9654-20261224/report/java-performance-brief.md) · [复现指南](reports/java-replay-offline-kunpeng950-epyc9654-20261224/guide/Java回放复现指南.md) · [依赖清单](reports/java-replay-offline-kunpeng950-epyc9654-20261224/DEPENDENCIES.md)
+[2026-12-24｜鲲鹏 950 裸机与单沙箱离线回放，附 EPYC 9654 裸机对照](reports/java-replay-offline-kunpeng950-epyc9654-20261224/README.md) · [报告](reports/java-replay-offline-kunpeng950-epyc9654-20261224/report/java-performance-brief.md) · [复现指南](reports/java-replay-offline-kunpeng950-epyc9654-20261224/guide/Java回放复现指南.md) · [依赖清单](reports/java-replay-offline-kunpeng950-epyc9654-20261224/DEPENDENCIES.md)
 
-实测报告，40 次正式回放均通过等价校验。EPYC 9654 的命令总耗时中位数比鲲鹏 950 低 3.39% 至 10.59%，鲲鹏 950 的 JDBC 按同一设置补测，单沙箱比裸机慢 7.98%，其余三组设置不同，只作参考。结果只适用于两台测试机和两项任务，不能归因于处理器架构。补充观察以表格对照鲲鹏 950 裸机的一次 384 槽混合试跑与 2026-11-06 沙箱：每条轨迹的命令耗时，均值为 48.05 秒和 48.61 秒，中位数为 39.91 秒和 35.13 秒。另列两项 Java 任务在裸机单实例、裸机 384 槽和该沙箱中的耗时。该次试跑整轮未通过校验，不并入结论。两台机器另有同一镜像环境下的 384 槽混合回放，各跑 1 次，仅作观察。附录另列 2026-12-23 鲲鹏 950 历史混合压测，以及 2026-11-06 起的依赖预置验证，均不与正文作等价对照。
+实测报告，44 次正式回放均通过等价校验。鲲鹏 950 按同一设置测量（不绑核，每实例限 2 CPU、4 GiB，每组 6 次），单沙箱的命令总耗时中位数比裸机慢 15.84%（JDBC）和 10.58%（OpenRefine）。裸机单实例中，EPYC 9654 比鲲鹏 950 低 8.43% 和 10.30%，每组 5 次。睿频开关、硬件预取器和 RCU 的设置在测试当时没有记录。结果只适用于两台测试机和两项任务，不能归因于处理器架构，也不等于虚拟化开销。此前的单沙箱两机对比、384 槽混合回放对比和两个历史附录已撤下。
 
 ## 鲲鹏 950 · BoostKit CubeSandbox v0.7.1 + PR 49
 

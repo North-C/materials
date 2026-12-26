@@ -6,7 +6,6 @@
 
 - **只测裸机**，按第 1 至 3 节准备和运行，再按第 5 节验收。两个架构分别使用原生运行时。
 - **比较单沙箱**，先在同一台机器取得合格的裸机基线，再按第 4 节逐个创建沙箱。每种环境都应有 12 条轨迹记录、630 条命令记录，包含预热。
-- **核查历史密度结果**，可直接转到第 6 节。该操作只读旧数据。历史 JDBC 的 168 条轨迹均有源码修改异常，不能作为离线单实例的等价样本。
 
 ## 1. 先对齐主机，再准备输入
 
@@ -391,40 +390,6 @@ PY
 | Maven 提示离线状态下无法解析依赖 | 检查调用用户、仓库位置和缺失构件。单独补齐依赖并重做校验，保持测量时禁外网。 |
 | 出现元数据下载提示或域名解析失败 | 检查测试用户实际加载的 `settings.xml`、Maven 启动参数及本地仓库。即使构建通过，该次也不能按镜像离线组接收。 |
 | 退出码一致但耗时偏高 | 分开看 Maven 与其余步骤，检查负载、CPU 亲和性、频率和换页。保留异常记录，记录原因后增加独立测量。 |
-
-## 6. 读取历史混合压测的单项数据
-
-此节只读已发布的数表，无需重新启动高并发负载。[历史数据目录](../data/historical/)保存了从鲲鹏 950 混合压测中提取的两项 Java 任务。原始分片日志未公开，因此读者可以复算汇总值，不能重新执行提取。
-
-在本材料目录（`guide/` 的上一级）运行以下命令，核对记录数并复算命令耗时中位数。
-
-```bash
-python3 - <<'PY'
-import csv
-from statistics import median
-def read(name):
-    with open(f"data/historical/{name}.csv", encoding="utf-8-sig") as f:
-        return list(csv.DictReader(f))
-runs, steps, summary = read("runs"), read("steps"), read("summary")
-assert (len(runs), len(steps), len(summary)) == (360, 18816, 6)
-for row in summary:
-    values = [float(r["command_s"]) for r in runs
-              if (r["case"], r["ratio"]) == (row["case"], row["ratio"])]
-    assert len(values) == int(row["runs"])
-    assert abs(median(values) - float(row["command_s_median"])) < 1e-5
-    print(row["case"], row["ratio"], len(values), round(median(values), 2))
-PY
-```
-
-`wall_s` 包含模拟等待，查看执行耗时应使用 `command_s`。三个超分倍率各只有一次独立测试，总并发、分片数和任务总量同时变化。
-
-| 历史超分配置 | 总目标槽位 | JDBC 记录数 | OpenRefine 记录数 |
-|---|---:|---:|---:|
-| 1 倍 | 384 | 14 | 16 |
-| 5 倍 | 1,920 | 70 | 80 |
-| 6 倍 | 2,304 | 84 | 96 |
-
-历史 JDBC 的 168 条轨迹在第 25、28、31 步均返回 127，第 54 步也失败。此类样本只用于描述历史组内分布。OpenRefine 的 192 条轨迹退出码与单沙箱一致。历史记录缺少 Maven 管道首段状态和最终补丁摘要，无法判定这些构建完全等价。高并发数据的百分位数反映同一次测试内部的分布，小样本 P99 对最大值很敏感。
 
 ## 附录 · 归档实验的内容校验值
 
