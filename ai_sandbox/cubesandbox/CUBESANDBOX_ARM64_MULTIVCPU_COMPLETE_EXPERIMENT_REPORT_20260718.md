@@ -69,7 +69,7 @@ PR #8343 很可能可以解决问题；后续 v1-v9 实验表明，该 PR 修复
 | 项目 | 值 |
 | --- | --- |
 | 架构 | `aarch64` |
-| CPU | Kunpeng 950 7592C，2 Socket，384 逻辑 CPU |
+| CPU | ARM 机型 A，2 Socket，384 逻辑 CPU |
 | NUMA | 4 节点，每节点 96 个逻辑 CPU |
 | 内存 | 约 2.2 TiB |
 | 内核 | `6.6.0-132.0.0.111.oe2403sp3.aarch64-sbench-irqbypass-xarray` |

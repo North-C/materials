@@ -14,13 +14,13 @@
 
 ## Java 编码任务回放 · 裸机与单沙箱
 
-[2026-12-24｜鲲鹏 950 裸机与单沙箱离线回放，附 EPYC 9654 裸机对照](reports/java-replay-offline-kunpeng950-epyc9654-20261224/README.md) · [报告](reports/java-replay-offline-kunpeng950-epyc9654-20261224/report/java-performance-brief.md) · [复现指南](https://github.com/North-C/java-replay-bench/blob/main/docs/reproduction-guide.zh-CN.md) · [依赖清单](reports/java-replay-offline-kunpeng950-epyc9654-20261224/DEPENDENCIES.md)
+[2026-12-24｜ARM 机型 A 裸机与单沙箱离线回放，附 x86 机型 B 裸机对照](reports/java-replay-offline-arm-a-x86-b-20261224/README.md) · [报告](reports/java-replay-offline-arm-a-x86-b-20261224/report/java-performance-brief.md) · [复现指南](https://github.com/North-C/java-replay-bench/blob/main/docs/reproduction-guide.zh-CN.md) · [依赖清单](reports/java-replay-offline-arm-a-x86-b-20261224/DEPENDENCIES.md)
 
-实测报告，44 次正式回放均通过等价校验。鲲鹏 950 按同一设置测量（不绑核，每实例限 2 CPU、4 GiB，每组 6 次），单沙箱的命令总耗时中位数比裸机慢 15.84%（JDBC）和 10.58%（OpenRefine）。裸机单实例中，EPYC 9654 比鲲鹏 950 低 8.43% 和 10.30%，每组 5 次。睿频开关、硬件预取器和 RCU 的设置在测试当时没有记录。结果只适用于两台测试机和两项任务，不能归因于处理器架构，也不等于虚拟化开销。此前的单沙箱两机对比、384 槽混合回放对比和两个历史附录已撤下。
+实测报告，44 次正式回放均通过等价校验。ARM 机型 A 按同一设置测量（不绑核，每实例限 2 CPU、4 GiB，每组 6 次），单沙箱的命令总耗时中位数比裸机慢 15.84%（JDBC）和 10.58%（OpenRefine）。裸机单实例中，x86 机型 B 比ARM 机型 A 低 8.43% 和 10.30%，每组 5 次。睿频开关、硬件预取器和 RCU 的设置在测试当时没有记录。结果只适用于两台测试机和两项任务，不能归因于处理器架构，也不等于虚拟化开销。此前的单沙箱两机对比、384 槽混合回放对比和两个历史附录已撤下。
 
-## 鲲鹏 950 · BoostKit CubeSandbox v0.7.1 + PR 49
+## ARM 机型 A · BoostKit CubeSandbox v0.7.1 + PR 49
 
-[2026-12-21｜100 并发创建、定时器优化与 TAP 池对照实测](reports/v071-kunpeng950-c100-pr32614-20261221/REPORT.md) · [数据与复算](reports/v071-kunpeng950-c100-pr32614-20261221/EVIDENCE.md)
+[2026-12-21｜100 并发创建、定时器优化与 TAP 池对照实测](reports/v071-arm-a-c100-pr32614-20261221/REPORT.md) · [数据与复算](reports/v071-arm-a-c100-pr32614-20261221/EVIDENCE.md)
 
 2 vCPU、2000 MiB 模板，30 个正式批次共 3,000 次创建全部成功。500 TAP 下，开启 PR 32614 后，预缺页开启时整批耗时中位数下降 4.36%，预缺页关闭时上升 4.45%。两次对照中，每组 500 个请求合并统计的 p99 均上升。缩池测试包含服务重启，独立列示。
 
@@ -45,7 +45,7 @@
 
 ### 数据与时间轴
 
-- 2026-10-19 950（.90）与AMD 9654：[分级对比CSV](reports/c100n100-950-amd9654-stage-comparison-20261019/stage-latencies-950-vs-amd9654-review.csv)、[来源与口径说明](reports/c100n100-950-amd9654-stage-comparison-20261019/README.md)。按启动顺序和九级包含关系排列，五项指标相邻对照；AMD正式100、950组件含3次预热，不作为同条件硬件结论。
+- 2026-10-19 ARM 机型 A 与 x86 机型 B：[分级对比CSV](reports/c100n100-arm-a-x86-b-stage-comparison-20261019/stage-latencies-arm-a-vs-x86-b-review.csv)、[来源与口径说明](reports/c100n100-arm-a-x86-b-stage-comparison-20261019/README.md)。按启动顺序和九级包含关系排列，五项指标相邻对照；AMD正式100、950组件含3次预热，不作为同条件硬件结论。
 
 - 2026-10-19 独立 PR4/warn：[逐轮CSV](reports/v071-c100n100-pr4-agentwarn-unbound-20261019/round-summary.csv)、[历史整轮对比](reports/v071-c100n100-pr4-agentwarn-unbound-20261019/historical-comparison.csv)、[历史阶段对比](reports/v071-c100n100-pr4-agentwarn-unbound-20261019/stage-comparison.csv)、[folio采样摘要](reports/v071-c100n100-pr4-agentwarn-unbound-20261019/folio-sample-summary.csv)、[时间轴HTML](reports/v071-c100n100-pr4-agentwarn-unbound-20261019/analysis/timeline.html)、[公开文件SHA256](reports/v071-c100n100-pr4-agentwarn-unbound-20261019/SHA256SUMS)、[数据包SHA256](reports/v071-c100n100-pr4-agentwarn-unbound-20261019/result.tar.gz.sha256)。比较表注明各期模板、版本、CPU/NUMA和缓存差异，不能作为单因素补丁收益。
 
@@ -58,17 +58,17 @@
 
 早期报告主要提供派生结果和证据摘要，原始日志保留在其采集目录。2026-10-17 agentwarn/w3 按用户要求另发布完整数据包：保留全部记录，仅替换模板下载令牌，具体范围与原始/公开哈希边界见[发布说明](reports/v071-c100n100-agentwarn-w3-20261017/PUBLICATION.md)。
 
-## v0.7.1 · AMD 9654 · Template c100n100
+## v0.7.1 · x86 机型 B · Template c100n100
 
-2026-10-29 17:27–17:34：[EPYC 9654 当前持续运行版本 c100 与瓶颈抓取](reports/v071-c100n100-epyc9654-current-profiler-20261029/README.md)。B/D/F 各五轮、1500/1500正式请求成功；同一 cube-bench 与服务PID，未换版或重启。B中位130.501ms，D/F为129.468/132.245ms，F−D配对差正负混合；最慢请求集中Cubelet早期/storage，底层根因未确认。附逐轮对照、正式/预热阶段统计及匿名尾部数据；当前入口frontdoor缺失，不能与下述另一构建的阶段拼接。
+2026-10-29 17:27–17:34：[x86 机型 B 当前持续运行版本 c100 与瓶颈抓取](reports/v071-c100n100-x86-b-current-profiler-20261029/README.md)。B/D/F 各五轮、1500/1500正式请求成功；同一 cube-bench 与服务PID，未换版或重启。B中位130.501ms，D/F为129.468/132.245ms，F−D配对差正负混合；最慢请求集中Cubelet早期/storage，底层根因未确认。附逐轮对照、正式/预热阶段统计及匿名尾部数据；当前入口frontdoor缺失，不能与下述另一构建的阶段拼接。
 
-2026-10-29 新报告：[EPYC 9654 机器 c100 入口补齐与 profiler 开销](reports/v071-c100n100-epyc9654-frontdoor-profiler-20261029/README.md)。七组各五轮、3500/3500 成功；五轮完整采集覆盖500正式请求、79项阶段。U/F整轮中位174.288/170.883 ms，但均值与配对方向不稳定，不据此声称零开销。附35轮数据、匿名逐请求阶段、构建身份和离线复算；模板热路径查询已核验，SQL池/日志锁占比尚未实测。
+2026-10-29 新报告：[x86 机型 B c100 入口补齐与 profiler 开销](reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/README.md)。七组各五轮、3500/3500 成功；五轮完整采集覆盖500正式请求、79项阶段。U/F整轮中位174.288/170.883 ms，但均值与配对方向不稳定，不据此声称零开销。附35轮数据、匿名逐请求阶段、构建身份和离线复算；模板热路径查询已核验，SQL池/日志锁占比尚未实测。
 
 | 文档 | 内容与状态 |
 | --- | --- |
-| [profiler 五轮启动阶段剖析（2026-10-27）](reports/v071-c100n100-amd9654-profiler-20261027/REPORT.md) | 实测报告：v0.7.1-amd64 单节点，五轮各 100/100 成功、归属已采用、精确清理；r1–r4 客户端 avg 109.8–129.2 ms，进入 Master 前估算约 42 ms 为最大段，r5 RestoreVm 尖峰原因未查明；附同日 bash 基线五轮。只发布派生数据和 profiler 分析输出，原始日志未公开 |
-| [社区 v0.7.1 vs BoostKit 2babb6f7 cube-perf-bench 全矩阵（2026-10-27/28）](reports/v071-amd9654-community-vs-boostkit-20261027/REPORT.md) | 实测报告，部分完成：nvme1 全新部署，BoostKit 33/33 项、社区 27/33 项，均为单次调用，只作描述；pause c1/c5/c10 低 56–70%，resume 无明确改善，dirty d100 及以上工作量无效。c100 五轮：BoostKit 119.8 ms（无外部 VM）、社区 125.2 ms（外部 VM 在场），条件不同，**未判定**。附逐项原始输出与脚本，地址、主机名、路径已替换 |
-| [模板对照、profiler 瓶颈与 cube-perf-bench 全项（2026-10-28）](reports/v071-amd9654-template-compare-suite-20261028/REPORT.md) | 实测 + 诊断，完成：同一套 BoostKit 2babb6f7 组件下，另一用户的模板 c100n100 中位约 932 ms，重建原模板 127.4 ms（各五轮，区间不重叠）；profiler 定位为恢复后约 750 ms 的 guest 侧停顿（ResetVm / CreateContainer 双峰），缺就绪探针只是推测。重建原模板 snapshot c10 中位 93.6 ms、c50n500 中位 657.7 ms；[全项统一报告](reports/v071-amd9654-template-compare-suite-20261028/SUITE-REPORT.md) 中其余项为单次调用，只作描述；vmm.log 核对显示本次 pause 全部走 PR #32 dirty-log 路径；resume c10 约 0.9 s 来自就绪探针 500 ms 周期的长尾，常态约 400 ms 中重建 VM 约 300 ms（随并发线性增长，与另一用户的无探针模板相同）、就绪探针约 76 ms；无探针模板 c10 整批约 330 ms，差别全部在探针（诊断，口径不同）。共享主机，无同条件对照组，不判定优化效果 |
+| [profiler 五轮启动阶段剖析（2026-10-27）](reports/v071-c100n100-x86-b-profiler-20261027/REPORT.md) | 实测报告：v0.7.1-amd64 单节点，五轮各 100/100 成功、归属已采用、精确清理；r1–r4 客户端 avg 109.8–129.2 ms，进入 Master 前估算约 42 ms 为最大段，r5 RestoreVm 尖峰原因未查明；附同日 bash 基线五轮。只发布派生数据和 profiler 分析输出，原始日志未公开 |
+| [社区 v0.7.1 vs BoostKit 2babb6f7 cube-perf-bench 全矩阵（2026-10-27/28）](reports/v071-x86-b-community-vs-boostkit-20261027/REPORT.md) | 实测报告，部分完成：nvme1 全新部署，BoostKit 33/33 项、社区 27/33 项，均为单次调用，只作描述；pause c1/c5/c10 低 56–70%，resume 无明确改善，dirty d100 及以上工作量无效。c100 五轮：BoostKit 119.8 ms（无外部 VM）、社区 125.2 ms（外部 VM 在场），条件不同，**未判定**。附逐项原始输出与脚本，地址、主机名、路径已替换 |
+| [模板对照、profiler 瓶颈与 cube-perf-bench 全项（2026-10-28）](reports/v071-x86-b-template-compare-suite-20261028/REPORT.md) | 实测 + 诊断，完成：同一套 BoostKit 2babb6f7 组件下，另一用户的模板 c100n100 中位约 932 ms，重建原模板 127.4 ms（各五轮，区间不重叠）；profiler 定位为恢复后约 750 ms 的 guest 侧停顿（ResetVm / CreateContainer 双峰），缺就绪探针只是推测。重建原模板 snapshot c10 中位 93.6 ms、c50n500 中位 657.7 ms；[全项统一报告](reports/v071-x86-b-template-compare-suite-20261028/SUITE-REPORT.md) 中其余项为单次调用，只作描述；vmm.log 核对显示本次 pause 全部走 PR #32 dirty-log 路径；resume c10 约 0.9 s 来自就绪探针 500 ms 周期的长尾，常态约 400 ms 中重建 VM 约 300 ms（随并发线性增长，与另一用户的无探针模板相同）、就绪探针约 76 ms；无探针模板 c10 整批约 330 ms，差别全部在探针（诊断，口径不同）。共享主机，无同条件对照组，不判定优化效果 |
 
 ## 早期工具与专题资料
 

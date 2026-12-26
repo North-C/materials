@@ -41,7 +41,7 @@
 
 | 项目 | .90 的取值 |
 |---|---|
-| 硬件 | 双路 Kunpeng 950，384 逻辑 CPU，4 个 NUMA 节点（每节点 96 CPU，node0/1 属于 socket0），DDR5-6400 |
+| 硬件 | 双路 ARM 机型 A，384 逻辑 CPU，4 个 NUMA 节点（每节点 96 CPU，node0/1 属于 socket0），DDR5-6400 |
 | 系统 | openEuler 24.03 SP3，内核 6.6.0-9999.sp3.vnmi.xarray，cgroup v1 |
 | CubeSandbox | 社区 v0.7.1 @31d911e，单节点（Master、Cubelet 都在本机） |
 | 主机设置 | THP enabled/defrag=never，numa_balancing=0，未挂载 hugetlbfs，tuned=throughput-performance，governor=performance |

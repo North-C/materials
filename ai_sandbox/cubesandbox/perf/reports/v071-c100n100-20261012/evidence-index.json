@@ -25,8 +25,8 @@
       "sha256": "60751b69eab8139a89da1ea8f4dc4fa6e967797699800fd63fb15f3221acdbc1"
     },
     "environment.json": {
-      "bytes": 3914,
-      "sha256": "e6f9042e8cfff3fced170542a44aeb38e14856e88ab3328a3d947f2d6c5de97a"
+      "bytes": 3909,
+      "sha256": "381128d1ae67efc9a5b64969357cf755db46d3ed20f363835dee217ff0fc0c09"
     },
     "evidence/api-delta.log": {
       "bytes": 34088,

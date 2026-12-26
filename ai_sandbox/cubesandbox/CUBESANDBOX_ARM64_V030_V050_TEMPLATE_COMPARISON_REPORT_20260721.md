@@ -42,7 +42,7 @@ v0.3.0 部署中的 Cubelet 只暴露 `(devel)` Go module 信息，没有 commit
 | --- | --- | --- |
 | 节点 | `192.168.25.65` | `192.168.25.90` |
 | 架构 | aarch64 | aarch64 |
-| CPU | Kunpeng 950 7592C，384 CPU，2 Socket | Kunpeng 950 7592C，384 CPU，2 Socket |
+| CPU | ARM 机型 A，384 CPU，2 Socket | ARM 机型 A，384 CPU，2 Socket |
 | NUMA | 4 节点 | 4 节点 |
 | 宿主内核 | `6.6.0-132.0.0.111.oe2403sp3.aarch64` | `6.6.0-132.0.0.111.oe2403sp3.aarch64-sbench-irqbypass-xarray` |
 | 主对比 Template | 2C2000M | 2C2000M |

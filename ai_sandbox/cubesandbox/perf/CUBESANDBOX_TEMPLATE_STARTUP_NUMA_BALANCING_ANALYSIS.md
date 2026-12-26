@@ -299,7 +299,7 @@ D-state 快照只能说明某一刻线程在哪里等待。为了确认等待是
 2. 使用 `MemoryZoneConfig.host_numa_node` 或等价的 `cpuset.mems`，让 Guest 内存从同一 node 分配。
 3. 在 Cubelet 层按 NUMA node 分片放置 VM，同时约束该 node 的 CPU、内存和存量 VM 数量。
 4. 保留每个 node 的启动余量，避免新恢复 VM 与大量存量 vCPU 争用同一批 CPU。
-5. 对 AMD EPYC 9654 等平台记录实际 NPS 配置。NPS1/NPS2/NPS4 会改变 OS 可见的 NUMA 数，不能只按 `amd64` 或 CPU 型号比较。
+5. 对 x86 机型 B 等平台记录实际 NPS 配置。NPS1/NPS2/NPS4 会改变 OS 可见的 NUMA 数，不能只按 `amd64` 或 CPU 型号比较。
 
 验证 CPU/内存绑定时，应继续观察同一组指标：`numa_hint_faults`、`numa_pages_migrated`、`pgmigrate_fail`、blocked、D-state wchan、各阶段 P95 和吞吐。
 

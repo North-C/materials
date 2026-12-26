@@ -9,7 +9,7 @@
 - 服务端重新校验为社区 v0.7.1 ARM64，commit `31d911e430fdf8a8879bd062b8e78066c1a8e89d`；二进制、运行进程和三项版本基准容器镜像一致。证据：[version-before.json](version-before.json)。
 - 客户端固定 v0.7.1 构建 SHA256 `ae2f32cc4ca0e542543ce0200d26521416ca6a23c3377c63cd7ea5e9fbbfb511`，Go 1.25.0 ARM64，trimpath、CGO_ENABLED=0；不把客户端与 master 源码相同当作服务端身份依据。
 - 模板 `template-anonymous`，现场 READY，2 vCPU / 2048 MiB / 1 GiB 可写层。模板保存的原始镜像为 `sandbox-code@sha256:e1cb43e12ba70b8453b45f0c063306faab8a6974aa3fd76982dc4d019d07c60d`；本机镜像 ID `sha256:79972015a4a2b48b18a2165af61606d87e7d859143165fcd33f104fbd8590bee`。没有拉新 sandbox-code 镜像、重建模板或替换服务端二进制。
-- 双路 Kunpeng950、384逻辑CPU、4 NUMA节点；cgroup v1。根分区初始约24 GiB可用，本次远端证据在数据盘 `private-path-redacted`。THP enabled/defrag、numa_balancing、静态大页未修改。
+- 双路 ARM 机型 A、384逻辑CPU、4 NUMA节点；cgroup v1。根分区初始约24 GiB可用，本次远端证据在数据盘 `private-path-redacted`。THP enabled/defrag、numa_balancing、静态大页未修改。
 
 ## 参数语义与配置
 

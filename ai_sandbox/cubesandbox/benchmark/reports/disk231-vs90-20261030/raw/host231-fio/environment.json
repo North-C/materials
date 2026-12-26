@@ -103,11 +103,11 @@
         },
         {
           "field": "Model name:",
-          "data": "AMD EPYC 9654 96-Core Processor"
+          "data": "x86 机型 B"
         },
         {
           "field": "BIOS Model name:",
-          "data": "AMD EPYC 9654 96-Core Processor                 Unknown CPU @ 2.4GHz"
+          "data": "x86 机型 B                 Unknown CPU @ 2.4GHz"
         },
         {
           "field": "BIOS CPU family:",

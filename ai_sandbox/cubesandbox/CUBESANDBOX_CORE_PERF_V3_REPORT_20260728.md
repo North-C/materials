@@ -25,7 +25,7 @@
 | 项目 | 本次测试 | 官网参考环境 |
 |---|---|---|
 | 架构 | ARM64 | x86_64 |
-| CPU | Kunpeng 950 7592C, 2 socket x 96 core x 2 thread | Intel Xeon Platinum 8255C, 96 logical CPU |
+| CPU | ARM 机型 A, 2 socket x 96 core x 2 thread | Intel Xeon Platinum 8255C, 96 logical CPU |
 | 逻辑 CPU | 384 | 96 |
 | NUMA | 4 nodes | 2 nodes |
 | 内存 | 2,428,167,331,840 bytes，约 2.21 TiB | 375 GiB |

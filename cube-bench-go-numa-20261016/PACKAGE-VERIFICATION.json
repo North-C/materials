@@ -20,8 +20,8 @@
       "bytes": 3446
     },
     "REPORT.zh-CN.md": {
-      "sha256": "367a0b6f5ffe0a539513ad50ffe8a68df925594bc10a8b09a5cf091275a8ff47",
-      "bytes": 21774
+      "sha256": "80a024b9b195ebf3d82dd770b2c5a6cd4641af45548bdaab4d7f53749f8fe2fa",
+      "bytes": 21776
     },
     "SOURCE-LICENSE.txt": {
       "sha256": "ec4e72bcae6fbd76307517767f046f9c724fbf8aaee735b60310b21e46cd959a",
@@ -1400,7 +1400,7 @@
       "bytes": 10860
     },
     "publication-evidence-verification.json": {
-      "sha256": "95b57fcae1f530cf09790a606cab2b55f30dce266aa6f67565a112490ce0fb12",
+      "sha256": "29824ec68e12444be0afcf280cbf95f91d8481f1d4be0382ee7fa36fc2d2b693",
       "bytes": 84163
     },
     "results.md": {

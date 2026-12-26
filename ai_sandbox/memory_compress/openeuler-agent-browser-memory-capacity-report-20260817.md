@@ -18,7 +18,7 @@
 |---|---|
 | 测试主机 | `root@192.168.25.65` |
 | OS / 内核 | openEuler 24.03 LTS-SP3 / `6.6.0-sbench-irqbypass-xarray-v2-aprmask` |
-| CPU | Kunpeng 950 7592C，384 逻辑 CPU，4 NUMA 节点 |
+| CPU | ARM 机型 A，384 逻辑 CPU，4 NUMA 节点 |
 | Docker | 18.09.0，arm64 |
 | 仓库提交 | `d28fb24f5ab31bdf4223ea0243b24fd34bb49e38` |
 | 镜像 | `openeuler-agent-browser:24.03-lts-sp3-linuxarm64` |
