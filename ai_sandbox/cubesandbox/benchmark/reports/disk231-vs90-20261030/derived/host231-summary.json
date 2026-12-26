@@ -26,7 +26,7 @@
       "clat_p99_us": 4358.144,
       "slat_mean_us": 37.703688891,
       "actual_depth_percent": 99.983194,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/seq-read-r1.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/seq-read-r1.json"
     },
     {
       "operation": "rand-read",
@@ -46,7 +46,7 @@
       "clat_p99_us": 1679.36,
       "slat_mean_us": 2.858695815,
       "actual_depth_percent": 99.997393,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/rand-read-r1.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/rand-read-r1.json"
     },
     {
       "operation": "seq-read",
@@ -66,7 +66,7 @@
       "clat_p99_us": 3948.544,
       "slat_mean_us": 36.786299246000006,
       "actual_depth_percent": 99.983254,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/seq-read-r2.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/seq-read-r2.json"
     },
     {
       "operation": "rand-read",
@@ -86,7 +86,7 @@
       "clat_p99_us": 1695.744,
       "slat_mean_us": 2.804323087,
       "actual_depth_percent": 99.997391,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/rand-read-r2.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/rand-read-r2.json"
     },
     {
       "operation": "seq-read",
@@ -106,7 +106,7 @@
       "clat_p99_us": 3915.776,
       "slat_mean_us": 37.820708846,
       "actual_depth_percent": 99.983137,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/seq-read-r3.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/seq-read-r3.json"
     },
     {
       "operation": "rand-read",
@@ -126,7 +126,7 @@
       "clat_p99_us": 1646.592,
       "slat_mean_us": 3.045633054,
       "actual_depth_percent": 99.997393,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/rand-read-r3.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/rand-read-r3.json"
     },
     {
       "operation": "seq-read",
@@ -146,7 +146,7 @@
       "clat_p99_us": 3948.544,
       "slat_mean_us": 37.119646675000006,
       "actual_depth_percent": 99.983013,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/seq-read-r4.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/seq-read-r4.json"
     },
     {
       "operation": "rand-read",
@@ -166,7 +166,7 @@
       "clat_p99_us": 1679.36,
       "slat_mean_us": 2.857178168,
       "actual_depth_percent": 99.997391,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/rand-read-r4.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/rand-read-r4.json"
     },
     {
       "operation": "seq-read",
@@ -186,7 +186,7 @@
       "clat_p99_us": 3981.312,
       "slat_mean_us": 37.709729382,
       "actual_depth_percent": 99.98289,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/seq-read-r5.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/seq-read-r5.json"
     },
     {
       "operation": "rand-read",
@@ -206,7 +206,7 @@
       "clat_p99_us": 1662.976,
       "slat_mean_us": 2.781864345,
       "actual_depth_percent": 99.997392,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/rand-read-r5.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/rand-read-r5.json"
     },
     {
       "operation": "seq-write",
@@ -226,7 +226,7 @@
       "clat_p99_us": 13697.024,
       "slat_mean_us": 43.336280919,
       "actual_depth_percent": 99.942848,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/seq-write-r1.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/seq-write-r1.json"
     },
     {
       "operation": "rand-write",
@@ -246,7 +246,7 @@
       "clat_p99_us": 1892.352,
       "slat_mean_us": 2.743156961,
       "actual_depth_percent": 99.998052,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/rand-write-r1.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/rand-write-r1.json"
     },
     {
       "operation": "seq-write",
@@ -266,7 +266,7 @@
       "clat_p99_us": 14090.24,
       "slat_mean_us": 43.010818469,
       "actual_depth_percent": 99.942879,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/seq-write-r2.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/seq-write-r2.json"
     },
     {
       "operation": "rand-write",
@@ -286,7 +286,7 @@
       "clat_p99_us": 1843.2,
       "slat_mean_us": 2.834550088,
       "actual_depth_percent": 99.998048,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/rand-write-r2.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/rand-write-r2.json"
     },
     {
       "operation": "seq-write",
@@ -306,7 +306,7 @@
       "clat_p99_us": 14221.312,
       "slat_mean_us": 43.253193152,
       "actual_depth_percent": 99.942866,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/seq-write-r3.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/seq-write-r3.json"
     },
     {
       "operation": "rand-write",
@@ -326,7 +326,7 @@
       "clat_p99_us": 1843.2,
       "slat_mean_us": 2.748196011,
       "actual_depth_percent": 99.998052,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/rand-write-r3.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/rand-write-r3.json"
     },
     {
       "operation": "seq-write",
@@ -346,7 +346,7 @@
       "clat_p99_us": 14221.312,
       "slat_mean_us": 43.109413763999996,
       "actual_depth_percent": 99.943154,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/seq-write-r4.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/seq-write-r4.json"
     },
     {
       "operation": "rand-write",
@@ -366,7 +366,7 @@
       "clat_p99_us": 1859.584,
       "slat_mean_us": 2.815022434,
       "actual_depth_percent": 99.998059,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/rand-write-r4.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/rand-write-r4.json"
     },
     {
       "operation": "seq-write",
@@ -386,7 +386,7 @@
       "clat_p99_us": 11862.016,
       "slat_mean_us": 43.702976979,
       "actual_depth_percent": 99.941273,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/seq-write-r5.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/seq-write-r5.json"
     },
     {
       "operation": "rand-write",
@@ -406,7 +406,7 @@
       "clat_p99_us": 1875.968,
       "slat_mean_us": 2.7918786829999998,
       "actual_depth_percent": 99.998036,
-      "original_workspace_source": "artifacts/epyc9654-data-fio-20261029/raw/rand-write-r5.json"
+      "original_workspace_source": "artifacts/x86-b-data-fio-20261029/raw/rand-write-r5.json"
     }
   ],
   "summary": {
@@ -654,11 +654,11 @@
       "host90_model": "HWE6AP443T2M00KN",
       "historical_source": "raw/host90-fio/hwe6a-20261023/fio-seq.txt",
       "metric": "bw_bytes_s",
-      "epyc9654_median": 6217021990,
+      "x86_b_median": 6217021990,
       "host90_historical_single": 7500512256,
-      "epyc9654_over_host90": 0.828879652189985,
-      "epyc9654_change_percent": -17.112034781001494,
-      "host90_over_epyc9654": 1.2064477603689479,
+      "x86_b_over_host90": 0.828879652189985,
+      "x86_b_change_percent": -17.112034781001494,
+      "host90_over_x86-b": 1.2064477603689479,
       "total_mean_latency_ratio": 1.206373208061161,
       "original_workspace_source": "artifacts/tlbi-isnotfc-v071-20261022/results/resume-diag-173334/fio-seq.txt"
     },
@@ -668,11 +668,11 @@
       "host90_model": "HWE6AP443T2M00KN",
       "historical_source": "raw/host90-fio/hwe6a-20261023/fio-rand.txt",
       "metric": "iops",
-      "epyc9654_median": 316931.27583,
+      "x86_b_median": 316931.27583,
       "host90_historical_single": 872655,
-      "epyc9654_over_host90": 0.36318049610670883,
-      "epyc9654_change_percent": -63.68195038932911,
-      "host90_over_epyc9654": 2.753451825524745,
+      "x86_b_over_host90": 0.36318049610670883,
+      "x86_b_change_percent": -63.68195038932911,
+      "host90_over_x86-b": 2.753451825524745,
       "total_mean_latency_ratio": 2.754761670524533,
       "original_workspace_source": "artifacts/tlbi-isnotfc-v071-20261022/results/resume-diag-173334/fio-rand.txt"
     },
@@ -682,11 +682,11 @@
       "host90_model": "HWE72P456T4M000N",
       "historical_source": "raw/host90-fio/hwe72-20261024/seq-read.json",
       "metric": "bw_bytes_s",
-      "epyc9654_median": 6217021990,
+      "x86_b_median": 6217021990,
       "host90_historical_single": 14012864618,
-      "epyc9654_over_host90": 0.4436653146576485,
-      "epyc9654_change_percent": -55.63346853423514,
-      "host90_over_epyc9654": 2.25395127129026,
+      "x86_b_over_host90": 0.4436653146576485,
+      "x86_b_change_percent": -55.63346853423514,
+      "host90_over_x86-b": 2.25395127129026,
       "total_mean_latency_ratio": 2.254002002902338,
       "original_workspace_source": "artifacts/tlbi-isnotfc-v071-20261022/results/newdisk/00-environment/fio/seq-read.json"
     },
@@ -696,11 +696,11 @@
       "host90_model": "HWE72P456T4M000N",
       "historical_source": "raw/host90-fio/hwe72-20261024/rand-read.json",
       "metric": "iops",
-      "epyc9654_median": 316931.27583,
+      "x86_b_median": 316931.27583,
       "host90_historical_single": 949872.408506,
-      "epyc9654_over_host90": 0.3336566816678917,
-      "epyc9654_change_percent": -66.63433183321084,
-      "host90_over_epyc9654": 2.997092685215156,
+      "x86_b_over_host90": 0.3336566816678917,
+      "x86_b_change_percent": -66.63433183321084,
+      "host90_over_x86-b": 2.997092685215156,
       "total_mean_latency_ratio": 2.999931453999553,
       "original_workspace_source": "artifacts/tlbi-isnotfc-v071-20261022/results/newdisk/00-environment/fio/rand-read.json"
     },
@@ -710,11 +710,11 @@
       "host90_model": "HWE72P456T4M000N",
       "historical_source": "raw/host90-fio/hwe72-20261024/seq-write.json",
       "metric": "bw_bytes_s",
-      "epyc9654_median": 1834064910,
+      "x86_b_median": 1834064910,
       "host90_historical_single": 11208901400,
-      "epyc9654_over_host90": 0.16362575104818033,
-      "epyc9654_change_percent": -83.63742489518197,
-      "host90_over_epyc9654": 6.111507471128707,
+      "x86_b_over_host90": 0.16362575104818033,
+      "x86_b_change_percent": -83.63742489518197,
+      "host90_over_x86-b": 6.111507471128707,
       "total_mean_latency_ratio": 6.112998231312964,
       "original_workspace_source": "artifacts/tlbi-isnotfc-v071-20261022/results/newdisk/00-environment/fio/seq-write.json"
     },
@@ -724,11 +724,11 @@
       "host90_model": "HWE72P456T4M000N",
       "historical_source": "raw/host90-fio/hwe72-20261024/rand-write.json",
       "metric": "iops",
-      "epyc9654_median": 424243.634182,
+      "x86_b_median": 424243.634182,
       "host90_historical_single": 957592.121051,
-      "epyc9654_over_host90": 0.4430316675082641,
-      "epyc9654_change_percent": -55.69683324917358,
-      "host90_over_epyc9654": 2.2571749907276017,
+      "x86_b_over_host90": 0.4430316675082641,
+      "x86_b_change_percent": -55.69683324917358,
+      "host90_over_x86-b": 2.2571749907276017,
       "total_mean_latency_ratio": 2.260143607379183,
       "original_workspace_source": "artifacts/tlbi-isnotfc-v071-20261022/results/newdisk/00-environment/fio/rand-write.json"
     }

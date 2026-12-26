@@ -13,9 +13,9 @@
 | 了解架构与版本变化 | [架构图](architecture/cubesandbox-minimal-v2.png)、[v0.5.1 → v0.7.1 演进](version-evolution/cubesandbox-v0.5.1-to-v0.7.1-evolution.zh-CN.md) | 架构概览与指定版本间的变化 |
 | 核对对比测试版本与补丁 | [二进制与内核清单](comparison-inventory-20261027/README.md) | 2026-10-27 公开报告：源码/组件SHA、生效条件、内核补丁和性能边界；原始证据未公开 |
 | 分析创建时延 | [perf 索引](perf/README.md) | 各轮报告、阶段定义、计时口径、时间轴与工具状态 |
-| 查看 EPYC 9654 当前持续运行 c100 | [2026-10-29 17:27–17:34 复测与瓶颈](perf/reports/v071-c100n100-epyc9654-current-profiler-20261029/README.md) | 15轮对照、五轮阶段抓取；无换版重启，storage长尾区间，当前入口缺口与公开数据边界明确 |
-| 查看 EPYC 9654 c100 入口与工具开销 | [2026-10-29 报告与数据](perf/reports/v071-c100n100-epyc9654-frontdoor-profiler-20261029/README.md) | 七组五轮、完整入口与模板子阶段、匿名逐请求数据及公开复算；原始日志未公开 |
-| 比较 Java 编码任务在裸机与单沙箱中的耗时 | [2026-12-24 鲲鹏 950 离线回放，附 EPYC 9654 裸机对照](perf/reports/java-replay-offline-kunpeng950-epyc9654-20261224/README.md) | 鲲鹏 950 裸机与单沙箱每组 6 次正式回放，不绑核；两台机器的裸机对照每组 5 次；报告、PPT、复现指南、依赖清单与公开数表，原始日志未公开 |
+| 查看 x86 机型 B 当前持续运行 c100 | [2026-10-29 17:27–17:34 复测与瓶颈](perf/reports/v071-c100n100-x86-b-current-profiler-20261029/README.md) | 15轮对照、五轮阶段抓取；无换版重启，storage长尾区间，当前入口缺口与公开数据边界明确 |
+| 查看 x86 机型 B c100 入口与工具开销 | [2026-10-29 报告与数据](perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/README.md) | 七组五轮、完整入口与模板子阶段、匿名逐请求数据及公开复算；原始日志未公开 |
+| 比较 Java 编码任务在裸机与单沙箱中的耗时 | [2026-12-24 ARM 机型 A 离线回放，附 x86 机型 B 裸机对照](perf/reports/java-replay-offline-arm-a-x86-b-20261224/README.md) | ARM 机型 A 裸机与单沙箱每组 6 次正式回放，不绑核；两台机器的裸机对照每组 5 次；报告、PPT、复现指南、依赖清单与公开数表，原始日志未公开 |
 | 比较机器配置 | [machine_config 快照与对比指南](machine_config/README.md) | 2026-10-20 `.90` 全模块 JSON / Markdown；已只读采集并校验，可离线对比 |
 | 复现 c100n100 优化 | [调优指南](c100n100-perf-tuning/README.zh-CN.md)、[测试指南](c100n100-perf-tuning/TESTING-GUIDE.zh-CN.md) | 配置、补丁、验证与回退方法；环境前提以正文为准 |
 | 使能 dirty_log / 绑定 Cubelet NUMA | [配置指南](c100n100-perf-tuning/feature-enable-20261029/GUIDE.zh-CN.md) | 2026-10-29：PR32 动态配置、Cubelet systemd drop-in、实际生效与撤销；源码/语法已核对，未部署或新增性能测试 |

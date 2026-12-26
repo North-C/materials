@@ -28,7 +28,7 @@
 | 项目 | 当前值 |
 |---|---|
 | 架构 | ARM64 / aarch64 |
-| 服务器 | Huawei / Kunpeng 950 7592C |
+| 服务器 | ARM 机型 A |
 | CPU | 384 logical CPU，2 socket，96 core/socket，2 thread/core |
 | 频率 | 1.2–2.3 GHz，boost disabled |
 | NUMA | 4 node；每 node 96 CPU |

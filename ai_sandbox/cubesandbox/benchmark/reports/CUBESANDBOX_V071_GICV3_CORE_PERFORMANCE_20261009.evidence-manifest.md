@@ -15,9 +15,9 @@
 
 | 文件 | 内容 | bytes | SHA256 |
 |---|---|---:|---|
-| [测试结果报告](CUBESANDBOX_V071_GICV3_CORE_PERFORMANCE_20261009.md) | 环境、条件、方法、逐项数据及适用范围的公开脱敏版 | 27245 | `9bd2560d94de843bc8af799c39de0745530c9e0291de4740b85253c8eca1a5b5` |
+| [测试结果报告](CUBESANDBOX_V071_GICV3_CORE_PERFORMANCE_20261009.md) | 环境、条件、方法、逐项数据及适用范围的公开脱敏版 | 27231 | `8628a9431fb22d647bbed7445192355e9d079d0513c2bc64bbdc97301d6f1c65` |
 | [性能CSV](CUBESANDBOX_V071_GICV3_CORE_PERFORMANCE_20261009.csv) | 53条指标记录，39列 | 24047 | `541e8d0475a5fb98b2e9175d6a60d3e537693e8306ec94291a519e82343310c2` |
-| [环境CSV](CUBESANDBOX_V071_GICV3_CORE_PERFORMANCE_20261009.environment.csv) | 41条环境、条件及指标定义，4列 | 6221 | `4683a93a0b4f27ed6a24d20d779918d77076ac911bb82a5c963230a6a63d76af` |
+| [环境CSV](CUBESANDBOX_V071_GICV3_CORE_PERFORMANCE_20261009.environment.csv) | 41条环境、条件及指标定义，4列 | 6206 | `0d4b50cc5a48f1b657a60374aac26ddadb84bad086de57d2ad6e27091c3c2a4b` |
 
 这些是报告/派生数据，不冒充原始逐请求日志。源数据只读，未重新执行测试。原始JSON、运行日志、精确ID台账、数据库备份、组件二进制和源码压缩包未上传；本次没有新增大文件，不需要Git LFS。
 

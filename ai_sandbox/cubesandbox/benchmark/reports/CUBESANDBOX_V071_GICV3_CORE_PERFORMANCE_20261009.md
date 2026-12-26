@@ -1,7 +1,7 @@
 ---
 title: CubeSandbox v0.7.1 GICv3 核心性能测试结果
 date: 2026-10-09
-description: Kunpeng 950 ARM64 单机环境下的 Template 创建、密度、Snapshot、Rollback、Clone 与 Pause/Resume 实测结果。
+description: ARM 机型 A ARM64 单机环境下的 Template 创建、密度、Snapshot、Rollback、Clone 与 Pause/Resume 实测结果。
 ---
 # CubeSandbox v0.7.1 GICv3 核心性能测试结果
 
@@ -38,7 +38,7 @@ CSV下载：[测试结果](CUBESANDBOX_V071_GICV3_CORE_PERFORMANCE_20261009.csv)
 | 项目                 | 实际环境                                                        |
 | ------------------ | ----------------------------------------------------------- |
 | 节点                 | `benchmark-host`，ARM64单机；压测客户端与服务端同机                         |
-| CPU                | HiSilicon Kunpeng 950 7592C；BIOS标称2.3GHz                    |
+| CPU                | ARM 机型 A；BIOS标称2.3GHz                    |
 | CPU拓扑              | 2 Socket × 96 Core × 2 Thread = **384逻辑CPU**                |
 | NUMA               | 4节点：0–95、96–191、192–287、288–383                             |
 | 物理内存               | OS可见2261.41GiB，约2.21TiB；`MemTotal=2371257028KiB`            |

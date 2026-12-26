@@ -30,7 +30,10 @@ def main():
     args = parser.parse_args()
     manifest = load('source-manifest.json')
     for entry in manifest['raw_copies']:
-        assert sha(BASE / entry['published_path']) == entry['published_sha256'] == entry['source_sha256']
+        assert sha(BASE / entry['published_path']) == entry['published_sha256']
+        # 换成机型代称的副本与原件不同，其余副本须逐字节一致。
+        if entry['transformation'].startswith('none'):
+            assert entry['published_sha256'] == entry['source_sha256']
     summary = load('derived/host231-summary.json')
     assert summary['valid_samples'] == 20 and len(summary['rows']) == 20
     assert summary['initialization_runs'] == 2 and summary['excluded_attempts'] == 2
@@ -81,8 +84,8 @@ def main():
         metric = comparison['metric']
         new = summary['summary'][comparison['operation']][metric]['median']
         close(comparison['host90_historical_single'], old[metric])
-        close(comparison['epyc9654_median'], new)
-        close(comparison['epyc9654_change_percent'], (new / old[metric] - 1) * 100)
+        close(comparison['x86_b_median'], new)
+        close(comparison['x86_b_change_percent'], (new / old[metric] - 1) * 100)
     assert summary['gate_summary']['count'] == 23 and summary['gate_summary']['all_passed']
     assert summary['cleanup']['complete'] and summary['cleanup']['directory_absent']
     for key in ['critical_warning', 'media_errors', 'num_err_log_entries', 'warning_temp_time', 'critical_comp_time']:

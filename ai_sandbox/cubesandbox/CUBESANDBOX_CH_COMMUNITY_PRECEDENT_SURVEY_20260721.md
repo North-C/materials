@@ -59,7 +59,7 @@ CubeSandbox 在 ARM64/openEuler 6.6 上 2 vCPU snapshot/restore 间歇性卡死�
 
 - **链接**：https://github.com/cloud-hypervisor/cloud-hypervisor/issues/6001
 - **症状**：aarch64 上 live migration（**走的就是 restore 路径**）后目标端 vCPU **100% 空转**，源端正常退出。与 CubeSandbox"残留持续 100% CPU 的 CubeShim"一字不差。
-- **环境**：FT-2000+/Kunpeng 系（与 CubeSandbox 的 Kunpeng 950 同族），RHEL 9 内核 5.15。
+- **环境**：FT-2000+/Kunpeng 系（与 CubeSandbox 的 ARM 机型 A 同族），RHEL 9 内核 5.15。
 - **社区结论**：维护者 **怀疑宿主内核太旧，建议升级内核**；最终因复现版本过时被关闭，**未给出确定根因**。
 - **意义**：与 CubeSandbox 当前处境一致 —— 社区也没把"恢复后 vCPU 空转 / 中断丢失"坐实。
 

@@ -21,7 +21,7 @@
 | 项目 | 配置 |
 | --- | --- |
 | 架构 | ARM64 / `aarch64` |
-| CPU | Kunpeng 950 7592C，2 Socket，384 逻辑 CPU，4 NUMA 节点 |
+| CPU | ARM 机型 A，2 Socket，384 逻辑 CPU，4 NUMA 节点 |
 | 内存 | 2.2 TiB |
 | 内核 | `6.6.0-132.0.0.111.oe2403sp3.aarch64-sbench-irqbypass-xarray` |
 | 数据盘 | `/dev/nvme3n1`，2.9T，XFS，挂载到 `/data/cubelet` |

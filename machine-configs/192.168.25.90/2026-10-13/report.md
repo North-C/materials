@@ -8,7 +8,7 @@
 | 配置项 | 值 | 说明 |
 | --- | --- | --- |
 | BIOS 固件 | 10.79 | 发布日期 02/10/2026 |
-| CPU 型号 | Kunpeng 950 7592C CPU @ 2.3GHz |  |
+| CPU 型号 | ARM 机型 A |  |
 | CPU 核心 | 2 路 × 96 核 × 2 线程 = 384 逻辑 CPU | SMT 开启 (sysfs) |
 | NUMA 节点分布 | 4 个 NUMA 节点 | node0: CPU 0-95; node1: CPU 96-191; node2: CPU 192-287; node3: CPU 288-383 |
 | CPU 调频策略 (governor) | performance | 驱动: cppc_cpufreq; 频率范围 1200 ~ 2600 MHz |

@@ -5,7 +5,7 @@
 ## 测试条件与验收
 
 - 日期：2026-10-12；90机器记录的官方报告时间为 `2026-10-12T14:15:44Z`。采集窗口 `2026-10-12T14:14:45.578277Z` 至 `2026-10-12T14:15:56.155873Z`。目录名使用控制机时间；不将控制机与90机器的绝对时钟混减。
-- 目标：192.168.25.90，Linux ARM64，双路 Kunpeng 950 7592C，192物理核/384逻辑CPU、4 NUMA节点，约2.21 TiB内存；宿主kernel `6.6.0-9999.sp3.vnmi.xarray.d383a36d`。运行时配置使用 `cubecow`，`force_wfi_trap=Y`、`halt_poll_ns=500000`。详见 [environment.json](environment.json)。
+- 目标：192.168.25.90，Linux ARM64，双路 ARM 机型 A，192物理核/384逻辑CPU、4 NUMA节点，约2.21 TiB内存；宿主kernel `6.6.0-9999.sp3.vnmi.xarray.d383a36d`。运行时配置使用 `cubecow`，`force_wfi_trap=Y`、`halt_poll_ns=500000`。详见 [environment.json](environment.json)。
 - API：node-local `http://127.0.0.1:3000`；官方 cube-bench 参数 `-c 100 -n 100 -w 3 -m create-only --no-tui`。本轮没有重编译或修改被测服务、关闭日志或重启服务。
 - 运行版本：v0.7.1，commit `31d911e430fdf8a8879bd062b8e78066c1a8e89d`。CubeAPI、CubeMaster、Cubelet、TemplateCenter的运行进程二进制SHA256与发布清单相符，前后PID/start_ticks/boot ID相同；Shim二进制与发布清单一致，runtime SHA256另存于环境文件。
 - Template：`tpl-cf2b04fdd4604b7c84e157fa`，**2 vCPU / 2048 MiB / 1G可写层**；使用已有READY本机副本。来源 `cube-sandbox-cn.tencentcloudcr.com/cube-sandbox/sandbox-code@sha256:e1cb43e12ba70b8453b45f0c063306faab8a6974aa3fd76982dc4d019d07c60d`，构建job `7c6f7d99-1a97-4b47-ade5-ce07bb3a57f4`。这是 Template restore 测试，不含模板构建/镜像下载时间。[构建请求、返回job/template及READY核验](template-build-provenance.json)

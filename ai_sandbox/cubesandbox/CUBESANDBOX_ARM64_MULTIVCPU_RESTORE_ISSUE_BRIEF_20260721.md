@@ -37,7 +37,7 @@ CubeSandbox 在指定 ARM64/openEuler 6.6 节点上，从 2 vCPU Template 创建
 | --- | --- |
 | 实验节点 | `root@192.168.25.90` |
 | 宿主架构 | `aarch64` |
-| CPU | Kunpeng 950 7592C，2 Socket，384 逻辑 CPU |
+| CPU | ARM 机型 A，2 Socket，384 逻辑 CPU |
 | NUMA / 内存 | 4 个 NUMA 节点，约 2.2 TiB |
 | 宿主内核 | `6.6.0-132.0.0.111.oe2403sp3.aarch64-sbench-irqbypass-xarray` |
 | KVM | API 12，`KVM_CAP_COUNTER_OFFSET=1` |
