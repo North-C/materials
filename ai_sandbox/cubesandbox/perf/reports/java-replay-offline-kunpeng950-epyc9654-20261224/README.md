@@ -137,9 +137,10 @@
 | --- | --- |
 | 报告：[Markdown](report/java-performance-brief.md) · [PDF](report/java-performance-brief.pdf) | 共 3 页：负载介绍、鲲鹏 950 裸机与单沙箱的同一设置对照、两台机器的裸机对照 |
 | 演示文稿：[PPTX](slides/Java离线回放_裸机与单沙箱_20261224.pptx) · [PDF](slides/Java离线回放_裸机与单沙箱_20261224.pdf) | 共 5 页，图表可编辑，含讲者备注。第 2 页为负载介绍，第 3 页为鲲鹏 950 的同一设置对照，第 4 页为两台机器的裸机对照，第 5 页为测试条件 |
-| 复现指南：[Markdown](guide/Java回放复现指南.md) · [PDF](guide/Java回放复现指南.pdf) | 主机检查、裸机与单沙箱操作、验收和排错 |
+| 复现指南：[Markdown](https://github.com/North-C/java-replay-bench/blob/main/docs/reproduction-guide.zh-CN.md) · [PDF](https://github.com/North-C/java-replay-bench/blob/main/docs/reproduction-guide.zh-CN.pdf) | 主机检查、裸机与单沙箱操作、验收和排错。指南随脚本在 java-replay-bench 仓库维护 |
 | [依赖清单](DEPENDENCIES.md) | 运行器版本、JDK、Maven、镜像摘要、校验值及获取状态 |
-| [两项对照的汇总数据](data/aligned/) · [负载数据](data/workload/) · [复现指南参考耗时的原始数据](data/offline/) | 汇总、逐次和逐步 CSV。两项对照只有汇总 |
+| [两项对照的汇总数据](data/aligned/) · [负载数据](data/workload/) · [复现指南参考耗时的原始数据](data/offline/) | 汇总、逐次和逐步 CSV。两项对照在本目录只有汇总 |
+| [density-bench 数据集](https://github.com/North-C/density-bench/tree/main/datasets/kunpeng950-java-quota-20261225) | 鲲鹏 950 同一设置对照的逐次、逐步记录和统计脚本，可独立复算，另含普通容器的结果 |
 | [java-replay-bench](https://github.com/North-C/java-replay-bench) | 裸机与单沙箱回放脚本，独立仓库 |
 
 ## 方法与环境
@@ -156,7 +157,7 @@
 | 透明大页 | always | never |
 | 睿频开关、硬件预取器、RCU | 测试当时没有记录 | 测试当时没有记录 |
 
-其余主机条件见[复现指南第 1 节](guide/Java回放复现指南.md#1-先对齐主机再准备输入)。指南中的主机配置（含睿频一栏）是 12 月 24 日实验完成后复核所得，不是这两项对照测试当时的记录。单沙箱通过 CubeSandbox Python SDK 0.7.3 调用。平台各组件的版本和构建标识未记录。
+其余主机条件见[复现指南第 1 节](https://github.com/North-C/java-replay-bench/blob/main/docs/reproduction-guide.zh-CN.md#1-先对齐主机再准备输入)。指南中的主机配置（含睿频一栏）是 12 月 24 日实验完成后复核所得，不是这两项对照测试当时的记录。单沙箱通过 CubeSandbox Python SDK 0.7.3 调用。平台各组件的版本和构建标识未记录。
 
 全部正式回放的逐步退出码和最终补丁都与参考结果一致。两项对照的条件如下。
 
@@ -202,12 +203,12 @@ for key, values in groups.items():
 PY
 ```
 
-`data/collect.py` 记录了由原始记录生成数表的过程，它的输入目录未公开。`report/render.py` 由数表生成报告和图，依赖 macOS 字体、ReportLab 和 Poppler。用 `sha256sum -c SHA256SUMS` 可核对本目录文件的完整性，校验值只对应发布副本。
+`data/collect.py` 记录了由原始记录生成数表的过程，它的输入目录未公开。`report/render.py` 由数表生成报告和图，依赖 macOS 字体、ReportLab 和 Poppler。`slides/build.py` 由数表重写演示文稿的文字、表格、图表和备注，并导出 PDF，依赖 python-pptx、LibreOffice 和 macOS 字体。用 `sha256sum -c SHA256SUMS` 可核对本目录文件的完整性，校验值只对应发布副本。
 
 ## 限制与未公开内容
 
 - 样本较少，同一设置对照每组 6 次，两机裸机对照每组 5 次。
-- 镜像 Bash 裸机测试和同一设置对照的逐条、逐步记录均未公开。同一设置对照同时测了 Docker 普通容器，本页未收录。
+- 两台机器裸机对照的逐次、逐步记录未公开。同一设置对照的记录见 [density-bench](https://github.com/North-C/density-bench/tree/main/datasets/kunpeng950-java-quota-20261225)，其中同时测量的 Docker 普通容器，本页未收录。
 - 未公开原始终端日志和平台日志。读者不能仅凭本目录重做日志审计。
 - 两个回放镜像已在 Docker Hub 公开，匿名回读的清单摘要与实测镜像一致，但尚未从公网完整重拉并回放，验证范围见[依赖清单](DEPENDENCIES.md)。
 
@@ -223,5 +224,6 @@ PY
 - 2026-12-26：鲲鹏 950 裸机与单沙箱的对照改用不绑核、2 CPU / 4 GiB 配额的测量。JDBC 单沙箱比裸机慢的幅度由绑核时的 7.98% 改为 15.84%，OpenRefine 改为 10.58%。补充 `data/aligned/same_setting.csv`，移除 `data/aligned/jdbc_paired.csv`。
 - 2026-12-26：撤下单沙箱的两机对比、EPYC 9654 单沙箱与裸机的对比、384 槽混合回放的两组对比，以及两个历史附录，理由见[已撤下的对比](#已撤下的对比)，相关图表和数表一并移除。报告由 10 页减为 3 页，演示文稿由 13 页减为 5 页，复现指南删去读取 12 月 23 日压测数据的第 6 节。
 - 2026-12-26：写明睿频开关、硬件预取器和 RCU 的设置在测试当时没有记录。
+- 2026-12-26：复现指南改为只在 java-replay-bench 维护，本目录的副本移除。公开同一设置对照的逐次、逐步记录。演示文稿改由脚本从数表生成，并更正第 1 页备注中过时的说明和数据来源，页面内容与数字不变。
 
 [返回性能分析索引](../../README.md)

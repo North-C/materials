@@ -69,4 +69,4 @@ Maven 离线模式由测试用户的 `~/.m2/settings.xml` 启用，轨迹中的�
 | `bisheng-jdk-21.0.11-b13-linux-x64.tar.gz` | `6b56c3695fa840f91cbf82499b655be6e15dfd40802d849ac9963bd86cc84f78` |
 | `inputs-common.tar.zst` | `8ae4f5457625d15c51e70880c327828b52f70109060cf685514ac8b9fa664495` |
 
-轨迹、参考补丁和源码目录的校验值见[复现指南附录](guide/Java回放复现指南.md#附录--归档实验的内容校验值)，以及运行器仓库的 `workload.sha256`、`expected.json` 和 `trees.sha256`。各上游软件适用各自的许可。
+轨迹、参考补丁和源码目录的校验值见[复现指南附录](https://github.com/North-C/java-replay-bench/blob/main/docs/reproduction-guide.zh-CN.md#附录--归档实验的内容校验值)，以及运行器仓库的 `workload.sha256`、`expected.json` 和 `trees.sha256`。各上游软件适用各自的许可。

@@ -14,7 +14,7 @@
 
 ## Java 编码任务回放 · 裸机与单沙箱
 
-[2026-12-24｜鲲鹏 950 裸机与单沙箱离线回放，附 EPYC 9654 裸机对照](reports/java-replay-offline-kunpeng950-epyc9654-20261224/README.md) · [报告](reports/java-replay-offline-kunpeng950-epyc9654-20261224/report/java-performance-brief.md) · [复现指南](reports/java-replay-offline-kunpeng950-epyc9654-20261224/guide/Java回放复现指南.md) · [依赖清单](reports/java-replay-offline-kunpeng950-epyc9654-20261224/DEPENDENCIES.md)
+[2026-12-24｜鲲鹏 950 裸机与单沙箱离线回放，附 EPYC 9654 裸机对照](reports/java-replay-offline-kunpeng950-epyc9654-20261224/README.md) · [报告](reports/java-replay-offline-kunpeng950-epyc9654-20261224/report/java-performance-brief.md) · [复现指南](https://github.com/North-C/java-replay-bench/blob/main/docs/reproduction-guide.zh-CN.md) · [依赖清单](reports/java-replay-offline-kunpeng950-epyc9654-20261224/DEPENDENCIES.md)
 
 实测报告，44 次正式回放均通过等价校验。鲲鹏 950 按同一设置测量（不绑核，每实例限 2 CPU、4 GiB，每组 6 次），单沙箱的命令总耗时中位数比裸机慢 15.84%（JDBC）和 10.58%（OpenRefine）。裸机单实例中，EPYC 9654 比鲲鹏 950 低 8.43% 和 10.30%，每组 5 次。睿频开关、硬件预取器和 RCU 的设置在测试当时没有记录。结果只适用于两台测试机和两项任务，不能归因于处理器架构，也不等于虚拟化开销。此前的单沙箱两机对比、384 槽混合回放对比和两个历史附录已撤下。
 
