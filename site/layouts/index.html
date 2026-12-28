@@ -1,0 +1,39 @@
+{{ define "td-style-layout" }}{{ .Store.Set "tdStyleLayout/html" "landing" }}{{ end }}
+{{ define "main" }}
+<div class="shelf">
+  <header>
+    <h1>虚拟化与沙箱工程</h1>
+    <button class="lookup" data-td-shell-search-open type="button">搜索 {{ len site.RegularPages }} 篇资料 <kbd>/</kbd></button>
+  </header>
+  <div class="spot">
+    <div>
+      <p>Java 离线回放</p>
+      <h2><a href="/experiments/java/">相同 CPU 配额下，<br>单沙箱慢在哪里？</a></h2>
+      <p>两条轨迹的耗时差距主要来自 Maven 编译。查看逐次记录，了解为什么不能把差距全部归因于虚拟化。</p>
+      <nav><a href="/experiments/java/#tables">核对数据</a><a href="/experiments/brief/">阅读简报</a><a href="/archive/java/">查看更正</a></nav>
+    </div>
+    <a href="/experiments/java/#同一设置对照arm-机型-a-不绑核"><img src="/files/offline.png" alt="ARM 机型 A 不绑核对照，查看 JDBC 与 OpenRefine 的命令、Maven 和其余步骤耗时"></a>
+  </div>
+  <div class="discovery">
+    <section>
+      <h2>按问题阅读</h2>
+      <a href="/knowledge/arm64/">从 ARM64 到 KVM，先学什么？</a>
+      <a href="/research/landscape/">从平台架构看，快照保存了什么？</a>
+      <a href="/practice/migration/">高 iowait 能说明磁盘忙吗？</a>
+      <a href="/practice/kata/">Kata 的三种启动计时如何选择？</a>
+      <a href="/practice/kunpeng-tap/">Kunpeng TAP 两个版本如何分别验收？</a>
+      <a href="/research/evolution/">CubeSandbox 的组件和存储如何演进？</a>
+      <a href="/research/observability/">虚拟机故障先查哪一层日志？</a>
+      <a href="/experiments/correction/">哪项 Cubelet 内存统计已更正？</a>
+    </section>
+    <section>
+      <h2>最近更新</h2>
+      {{ range first 8 (where site.RegularPages.ByLastmod.Reverse "Section" "ne" "archive") }}
+        <a href="{{ .RelPermalink }}"><time>{{ .Lastmod.Format "01-02" }}</time>{{ .Title }}</a>
+      {{ end }}
+    </section>
+  </div>
+  <nav class="shelves">{{ range site.Sections.ByWeight }}<a href="{{ .RelPermalink }}">{{ .Title }} <small>{{ len .RegularPages }}</small></a>{{ end }}</nav>
+  <p class="fine">最近更新按可见的 Git 记录排序。已验证仅限各页标明的范围，待核资料供查阅，草稿保留设计意图。被替代的结论与旧环境记录见<a href="/archive/">历史归档</a>。</p>
+</div>
+{{ end }}

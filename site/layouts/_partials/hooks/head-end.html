@@ -1,0 +1,2 @@
+{{ with resources.Get "library.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+<meta name="referrer" content="no-referrer">

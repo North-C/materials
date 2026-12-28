@@ -1,0 +1,21 @@
+{{- $page := .page -}}
+{{- $sidebar := .sidebar -}}
+{{ range $page.FirstSection.RegularPages.GroupByParam "topic" }}
+  <details class="topic-group" id="{{ if $sidebar }}nav-{{ end }}topic-{{ .Key | anchorize }}"
+           {{- if and $sidebar $page.IsPage (eq $page.Params.topic .Key) }} open{{ end }}>
+    <summary><span>{{ .Key }}</span><small>{{ len .Pages }} 篇</small></summary>
+    {{ if $sidebar }}
+      <ul class="td-shell-tree__list td-shell-tree__list--2">
+        {{ range .Pages.ByWeight }}
+          {{ partial "shell/sidebar-node.html" (dict "page" $page "section" . "active" (eq $page .)) }}
+        {{ end }}
+      </ul>
+    {{ else }}
+      <ul class="reading-list" id="{{ .Key | anchorize }}">
+        {{ range .Pages.ByWeight }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><small>{{ .Params.state }}</small></li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </details>
+{{ end }}
