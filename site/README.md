@@ -11,10 +11,10 @@
 ```sh
 sh site/setup.sh
 python3 site/build.py
-python3 -m http.server 18327 --bind 127.0.0.1 --directory site/.local/public
+python3 site/preview.py 18327
 ```
 
-打开 [本机预览](http://127.0.0.1:18327/)。用 Ctrl+C 停止该进程。预览运行时只需另开终端执行第二条命令并刷新页面。端口已占用时请另选空闲端口，同时调整 [hugo.yaml](hugo.yaml) 的 baseURL，保留回环绑定。只提供生成目录，切勿在仓库根目录直接启动文件服务。
+打开 [本机预览](http://127.0.0.1:18327/)。用 Ctrl+C 停止该进程。预览运行时只需另开终端执行第二条命令并刷新页面。[预览服务](preview.py)仅在本机提供生成目录，浏览器每次请求都会先核对缓存。若此前打开的标签页仍显示平铺列表，可直接打开[技术知识分组页](http://127.0.0.1:18327/knowledge/?view=topics)。端口已占用时请另选空闲端口，同时调整 [hugo.yaml](hugo.yaml) 的 baseURL。
 
 ## 从问题进入
 
