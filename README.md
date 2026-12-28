@@ -4,6 +4,14 @@
 
 补充材料前先读 [Agent 材料补充规范](AGENTS.md)；CubeSandbox 另有 [专项归档规则](ai_sandbox/cubesandbox/AGENTS.md)，规定存放位置、索引更新和测试证据要求。
 
+## 按问题阅读
+
+[Materials 中文本地站](site/README.md)（2026-12-28，Hugo + OINK，已验证本地构建、搜索和阅读路径）按知识、研究、实验、实践与历史组织资料。原文和附件保留在原目录。
+
+- Java 回放的同机与跨机对照有何区别？看[主报告](ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/README.md)、[简报](ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/report/java-performance-brief.md)和[旧基线更正说明](site/java-history.md)。
+- 学 ARM64 虚拟化从哪里开始？沿[学习地图](virtualization/arm64_KVM学习阅读地图.md)进入 [KVM/QEMU 系列](kvm/)，再看 [virtio 规范笔记](virtualization/virtio/virtualization_virtio规范阅读笔记.md)。
+- 不同平台保存了哪些状态？先看 [CubeSandbox 运行时快照](ai_sandbox/cubesandbox/snapshot-runtime-deep-dive.md)，再看[跨平台对照](ai_sandbox/micro-vm-analysis/snapshot-restore-cross-project.md)。
+
 ## 主题分类
 
 | 类别 | 入口 | 内容 |

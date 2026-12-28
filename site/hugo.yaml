@@ -1,0 +1,43 @@
+baseURL: http://127.0.0.1:18327/
+title: Materials
+theme: oink
+defaultContentLanguage: zh
+languages:
+  zh:
+    label: 简体中文
+    locale: zh-CN
+    hasCJKLanguage: true
+    params:
+      description: 虚拟化、沙箱与云原生工程资料
+timeZone: Asia/Singapore
+contentDir: .local/content
+staticDir: .local/static
+disableKinds: [taxonomy, term, RSS, sitemap, robotsTXT, "404"]
+outputs:
+  home: [HTML]
+  page: [HTML]
+  section: [HTML]
+markup:
+  tableOfContents:
+    startLevel: 1
+    endLevel: 3
+  goldmark:
+    parser:
+      wrapStandAloneImageWithinParagraph: false
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+params:
+  offline_search: true
+  offline_search_index: content
+  copyright:
+    authors: Materials
+    from_year: 2026
+  ui:
+    preset: paper
+    theme_color: "#12685f"
+    dark_mode: true
+    sidebar_menu_foldable: true
+    image_zoom: true
+    backlinks: true

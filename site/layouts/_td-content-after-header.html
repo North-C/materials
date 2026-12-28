@@ -1,0 +1,15 @@
+{{ $key := strings.Trim .RelPermalink "/" }}
+<aside class="context">
+  <div class="stamp"><strong>{{ .Params.state }}</strong> {{ .Params.topic }} {{ if not .Lastmod.IsZero }} · 更新 {{ .Lastmod.Format "2006-01-02" }}{{ else }} · 更新日期待核{{ end }}</div>
+  {{ with index hugo.Data.reading.topics .Params.topic }}<p>{{ . | markdownify }}</p>{{ end }}
+  {{ with index hugo.Data.reading.pages $key }}<div>{{ . | markdownify }}</div>{{ end }}
+  {{ with .Params.gaps }}<details><summary>原文引用范围</summary>
+    {{ range $key, $n := . }}{{ $key }} {{ $n }} 处。{{ end }}
+    仅统计识别出的行内引用。代码示例中的文件名不代表可下载的附件。
+  </details>{{ end }}
+  {{ with .Params.source }}<details><summary>仓库原文位置</summary><code>{{ . }}</code></details>{{ end }}
+</aside>
+{{ $pages := where (where site.RegularPages "Params.topic" .Params.topic) "RelPermalink" "ne" .RelPermalink }}
+{{ with $pages }}<details class="also"><summary>相关文章 · {{ len . }} 篇</summary>
+  <ul>{{ range .ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> · {{ .Params.state }}</li>{{ end }}</ul>
+</details>{{ end }}

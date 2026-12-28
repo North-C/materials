@@ -1,0 +1,173 @@
+route	topic	status	title	source	sha256
+knowledge/arm64	机制入门	待核	ARM64 与 KVM 学习地图	virtualization/arm64_KVM学习阅读地图.md	9583d93233bc434a38bc133a0bcefff139df7b60af7949eeb0963bfe1254207e
+knowledge/manual	机制入门	待核	ARM 虚拟化手册章节索引	virtualization/arm64_虚拟化相关章节整理.md	9051a1218b8768e74b4f42984ac633160537995027322885ecf8919f85c84f71
+knowledge/kvm	机制入门	待核	KVM/QEMU · 虚拟化概述	kvm/01_KVM-Qemu分析_概述.md	4b523b3956f4dd4812d3faadb4cea2dfe979a248183d8bd159cad7463bcb834b
+knowledge/armv8	机制入门	待核	KVM/QEMU · ARMv8 虚拟化	kvm/02_KVM-Qemu分析_ARMv8虚拟化.md	bcb98838aeaba0f3ec9b23d9462d83209939fb0fd2e8ec140532ddc76d3612e5
+knowledge/kernel	机制入门	待核	KVM/QEMU · 内核源码	kvm/03_KVM-Qemu分析_KVM源码.md	2fc24c9e18fba59d5820a6f20a549695077730e12cb1c18b7dd0ebda166aecdc
+knowledge/cpu	机制入门	待核	KVM/QEMU · CPU 虚拟化	kvm/04_KVM-Qemu分析_CPU虚拟化.md	9d3d92f0867d90e942dabdbe7f3970a4c4783ebcfd56c27ae2d3f24617968f9b
+knowledge/memory	机制入门	待核	KVM/QEMU · 内存虚拟化	kvm/05_KVM-Qemu分析_内存虚拟化.md	24a303f4f1e441abd395e10f93bc18bc4ffa8433c0aaae325699c74cd5c3d230
+knowledge/interrupt	机制入门	待核	KVM/QEMU · 中断虚拟化	kvm/06_KVM-Qemu分析_中断虚拟化.md	e0a1036f4ca130ba722791eb3854b8afc91c0740c8ab259ce15921295cd5929c
+knowledge/timer	机制入门	待核	KVM/QEMU · 定时器虚拟化	kvm/07_KVM-Qemu分析_timer虚拟化.md	1f36f34e68e5fa7a94d0350bf679b0c9da5b16e89d0030cb8f8cae981c6fe77f
+knowledge/virtio-intro	机制入门	待核	KVM/QEMU · virtio 初探	kvm/08_KVM-Qemu分析_virtio初探.md	194a469d7eca8433adb1d0c2418c1fa7dca1ec442015799c350f043d9d3b1947
+knowledge/device	机制入门	待核	KVM/QEMU · virtio 设备	kvm/09_KVM-Qemu分析_virtio设备.md	410310689d345111907e82db97e600af62525d48703032eb3d753e5e60e45ef2
+knowledge/driver	机制入门	待核	KVM/QEMU · virtio 驱动	kvm/10_KVM-Qemu分析_virtio驱动.md	d984396942c0c30c7d4507ab7a39fcbf11807e1ef8e8b7cc3afbc6a86d375af9
+knowledge/queue	机制入门	待核	KVM/QEMU · virtqueue	kvm/11_KVM-Qemu分析_virtqueue.md	e7051b6a10c8c5ed34785026e5391470f3da704715609024ec08d21695ec6056
+knowledge/virtio	机制入门	待核	virtio 规范阅读笔记	virtualization/virtio/virtualization_virtio规范阅读笔记.md	c59ed086d2b04c5429cea3a7779cf8b111a49c07b259f5dcda78bc998210b929
+knowledge/pci	设备与传输	待核	PCI 总线与 PCIe	kvm/PCI驱动框架分析_一.md	cf51b5819674b049eb3346aeec4ce9a893c0e1e4f69617f74707af5c238a4cea
+knowledge/pci-enumeration	设备与传输	待核	PCI 驱动与设备枚举	kvm/PCI驱动框架分析_二.md	2285e78ce234ef0c2719a4859c7965140c6ded989bea7ba8c8b4a2813313adde
+knowledge/balloon	设备与传输	待核	virtio-balloon 客户机驱动	virtualization/virtio/edver_blog/02_virtio简介_virtio-balloon_guest侧驱动.md	3482a3d91ae3f3ffbabe01ef435b4308a57094e45c658aa154f2060a995f43b7
+knowledge/virtio-device	设备与传输	待核	从零实现 virtio 设备	virtualization/virtio/edver_blog/04_virtio简介_从零实现一个virtio设备.md	d95a3829d625cab522587a9fcf6a3bbfc1c8fb6a36d6801a33c0d18e2ba14561
+knowledge/virtio-net	设备与传输	待核	virtio 网络与数据路径	virtualization/virtio/networking_virtio网络介绍.md	ada5bb0e4189cf5626ca8c8845b07d1fb71d86ba3b1aa7f1f037fc2645e5dd42
+knowledge/vhost	设备与传输	待核	Rust 的 vhost 与 vhost-user	virtualization/virtio/rust_virtio_vhost_libs.md	6365afb1ea5c729f72e54cf3354452f7d3a4dfead3fe4b7b1abd6ecb61da4856
+knowledge/kubelet	节点资源	待核	kubelet 构建与启动	kubelet源代码解析/Background - kubelet的启动.md	a80fe3a93f9edd34756f63cb2c8e9ab2024c8a3bba959ae4ae6967a2bb726d26
+knowledge/cgroup	节点资源	待核	cgroup 框架	kubelet源代码解析/cgroup框架.md	268d3e44adbbbd34018e74c22d68f5c098e81ed09aeec96e0b026f2419183fa3
+knowledge/systemd	节点资源	待核	systemd 与 cgroup	kubelet源代码解析/systemd与cgroup机制解析.md	2c542af7488da9e1b21c17042be7251c118d0235ef1e36676bccf509c5913259
+knowledge/gc	节点资源	待核	Kubernetes 垃圾回收机制	kubelet源代码解析/垃圾回收机制.md	8bfda20e8f5a280b48bb1bb69ed1217b1e1189e0aa6eeb1990e43b9a7fa9ca78
+knowledge/mpam	节点资源	待核	MPAM 硬件资源隔离	mpam/mpam内核解析.md	6407bd06fba696a00145abc7f70f89c364ef974256c446ede9963c178c2de48a
+knowledge/nydus	镜像加载	待核	Nydus 架构与存储后端	ai_sandbox/nydus/architecture-analysis.md	cd89a449598f957b725b169244d427e50e56b05cc94201d85658313402b4cbea
+knowledge/mounts	镜像加载	待核	Nydus 挂载与懒加载全流程	ai_sandbox/nydus/08-Nydus-镜像挂载与懒加载分析报告.md	c704da7a910468479fb67824552525798e20f0272a4f1f0b3d39214b7d6d9952
+knowledge/drivers	镜像加载	待核	Nydus 三种文件系统驱动速查	ai_sandbox/08-Nydus-镜像挂载与懒加载分析报告.md	6af7ed5711694cfd05889a434c04266599969d1e0353861a8891571ba03cbaa9
+knowledge/snapshotter	镜像加载	待核	Snapshotter 的职责	ai_sandbox/nydus/09-Nydus-Snapshotter-第一层-实现了什么功能.md	881d0c44e84b8cd9f09f037da46861ffe3801ad66823989002c339e7cd21d502
+knowledge/prepare	镜像加载	待核	Prepare 与 Mounts	ai_sandbox/nydus/10-Nydus-Snapshotter-第二层-Prepare-Mounts-Commit-Remove.md	eb018a36c5b6fb8805e67e2f9e5f3a9ac2ff9461a5cddbd9c75a6ec9043debb8
+knowledge/mount	镜像加载	待核	fs.Mount 到运行时	ai_sandbox/nydus/11-Nydus-Snapshotter-第三层-fs-Mount-与-fs_driver-分叉.md	ec85fc10f651e290f5d215ed8aa4e0b1cfac239e195c1779d13f4cd91363194f
+knowledge/rootfs	镜像加载	待核	从挂载列表到 rootfs	ai_sandbox/nydus/12-Nydus-Snapshotter-第四层-mount-slice-到-rootfs.md	2b6d8c055a64cd0b9e38684704abb3e66b2d43ff80fd2a861251d9ea4d989cf5
+knowledge/lazy	镜像加载	待核	从 rootfs 到懒加载	ai_sandbox/nydus/13-Nydus-Snapshotter-第五层-rootfs-到-懒加载读路径.md	d9674533e7f54e6e868e97c7dac93aff49f03f5da08d20e77c080f9b9b55e343
+knowledge/modules	镜像加载	待核	挂载调用链与模块分工	ai_sandbox/nydus/14-Nydus-Snapshotter-第六层-整体调用链与模块职责总览.md	e682cbdcb8ffef112e82382eeeb8614f1dc2c8a76a36a08ce126f4d1e1e64719
+knowledge/daemon	镜像加载	待核	nydusd 内部结构	ai_sandbox/nydus/15-Nydus-Snapshotter-第七层-nydusd-的内部职责边界.md	859e40b4c3cc083bfb7dd31ea79974e72255964ace6058e996abae77b6f27b97
+knowledge/rafs	镜像加载	待核	RAFS 元数据	ai_sandbox/nydus/16-Nydus-Snapshotter-第八层-RAFS-bootstrap-的运行时作用.md	a89da5bfd022bca996d11f51817749acad72b4e75596853ebddfb14c52bd2750
+knowledge/blobs	镜像加载	待核	数据块与缓存	ai_sandbox/nydus/17-Nydus-Snapshotter-第九层-data-blobs-chunk-与-cache-运行时角色.md	19adc95d31627576d01afce91c15ec677a34c66f7c52cfecac546c1c752d3a71
+knowledge/prefetch	镜像加载	待核	预取与冷启动	ai_sandbox/nydus/18-Nydus-Snapshotter-第十层-prefetch-与-冷启动优化位置.md	342f082e9ded2a8a81ca119c5ab24b7fb8c7f8fbda5dcb239832713a5a84b4a9
+knowledge/integrity	镜像加载	待核	数据完整性校验	ai_sandbox/nydus/19-Nydus-Snapshotter-第十一层-完整性校验与数据可信性边界.md	1e57854e30c935bb8e1104a57a68e997773fcd502e393bf53a8f09e4f8602a83
+knowledge/recovery	镜像加载	待核	守护进程故障恢复	ai_sandbox/nydus/20-Nydus-Snapshotter-第十二层-故障恢复与-daemon-重建机制.md	5c93bb6483ea1a89ece54b51fbc1f6cd3ea4bb3755c52b5713f44d1e407ab0c8
+research/landscape	平台架构	待核	轻量虚拟机全景与学习路线	ai_sandbox/micro-vm-analysis/vm-design-landscape-overview.md	8f60d2b423987ef50a10bf9e83a287609a387770a3c3a87c0838f75dc3545815
+research/firecracker	平台架构	待核	Firecracker 微虚拟机	ai_sandbox/01-Firecracker-架构分析报告.md	d3ef5f8f5d58d533e425d2f656e641f218e17fd9249f17b789dff81e04562ad1
+research/cloud-hypervisor	平台架构	待核	Cloud Hypervisor 架构	ai_sandbox/02-Cloud-Hypervisor-架构分析报告.md	a58c4d75ae8bbbacbce0257917a74de553d0e909f4a3c8288cdcf6d47f17f6f0
+research/stratovirt	平台架构	待核	StratoVirt 微虚拟机	ai_sandbox/03-StratoVirt-架构分析报告.md	c1ec6de0e286e316e09f81610cbfe7a03ec198a8dd5f13e5ab8eaaf27080e89c
+research/kata	平台架构	待核	Kata Containers 架构	ai_sandbox/kata-containers/04-Kata-Containers-架构分析报告.md	ae39b7ca18c02609a2c6e6c1c605a9cae239e27e99e69035dcc448f2b71f07c0
+research/gvisor	平台架构	待核	gVisor 架构与隔离	ai_sandbox/05-gVisor-架构分析报告.md	160738eeb84eb72de62ae47727596befa76bc3ebf55470c2c5514d5c08444b23
+research/e2b	平台架构	待核	E2B 平台概览	ai_sandbox/E2B/07-1-E2B-整体介绍.md	d037c70d7eabec6827f8b45fb8f71f55dd056cfa60d20883e8b3bb635d44269e
+research/e2b-start	平台架构	待核	E2B 组件与启动流程	ai_sandbox/E2B/07-2-E2B-组件架构与沙箱启动流程.md	0e2318cc7cc102353087bdd45f92c49c679a2fa606dc3248ef6e3cce13434282
+research/agentenv	平台架构	待核	AgentENV 架构与核心流程	ai_sandbox/agentenv/architecture-analysis.md	cff0974f3ee47759c2660f0abf923b5a0f5f33b477da5d8c7faa1aecedf7d016
+research/template	平台架构	待核	从 SDK 到模板启动	ai_sandbox/agentenv/template-sandbox-launch.md	6d59ce9cd59fbf6825f2c735137e4e14f56e5ca0f87bd9402d63a3b17382cc26
+research/kata-life	平台架构	待核	Kata 沙箱与容器生命周期	ai_sandbox/kata-containers/kata-sandbox-container-lifecycle-analysis-ch-ppt-outline.md	2cc966b94377d37da2066eea579846fbf14494b251fb41191f4a7e0f0aa44969
+research/kata-perf	平台架构	待核	Kata 性能优化机制	ai_sandbox/kata-containers/05-Kata-Containers-性能优化技术分析报告.md	884a01effebbf4d916b0664ba93101c9637371c2b73b1902150ab858d6f86070
+research/kata-nydus	平台架构	待核	Cloud Hypervisor 与 Nydus	ai_sandbox/kata-containers/06-Cloud-Hypervisor-Nydus-实现细节与性能原理分析报告.md	399579aa2a925bf04f48eaf0b2d0f028c1d0245b068651d0dac3821d9a2c33f0
+research/snapshot	快照与恢复	待核	CubeSandbox 运行时快照	ai_sandbox/cubesandbox/snapshot-runtime-deep-dive.md	c7aa0ef4fe9fd155e3efca1110cef654d4b54af03ec69e53bc47383de81bbc22
+research/pause	快照与恢复	待核	CubeSandbox 快照与暂停的差异	ai_sandbox/cubesandbox/benchmark/reports/CUBESANDBOX_RUNTIME_SNAPSHOT_PAUSE_CLONE_COMMUNITY_ALIGNED_20260824.md	b4e5d0a6648610542c206d54e56494be44e8b0447b84620cadf4e2da5c28be81
+research/restore	快照与恢复	待核	ARM64 暂停、快照与恢复调用链	ai_sandbox/cubesandbox/CUBESANDBOX_ARM64_PAUSE_RESUME_RESTORE_CALL_CHAIN_ANALYSIS_20260721.md	4a3ccc4b1ecd29ca80012fe664e68716295ee09bdb456e536d328c3c3f84045d
+research/quiesce	快照与恢复	待核	ARM64 模板静止窗口与 KVM	ai_sandbox/cubesandbox/CUBESANDBOX_ARM64_TEMPLATE_QUIESCENCE_KVM_ANALYSIS_20260720.md	6172947389359b2ccde31f1967f1cfe47e7117572712dcff3be3a9394ce2addb
+research/compare	快照与恢复	待核	跨平台快照、恢复与克隆	ai_sandbox/micro-vm-analysis/snapshot-restore-cross-project.md	607207eafb635d983e517b9cd02ddde4c7832605b4b1f2c0b29ebb7ccb26da89
+research/snapshot-kernel	快照与恢复	待核	快照依赖的内核机制	ai_sandbox/micro-vm-analysis/snapshot-restore-kernel-deep-dive.md	5d1d0b7b2d559bd6e002f14dab1faa111d536dbf9b6dc6d500cbee3c936df306
+research/protected-snapshot	快照与恢复	待核	受保护虚拟机与迁移边界	ai_sandbox/micro-vm-analysis/protected-vm-snapshot-migration-cross-project.md	740b097087eabe693aa69931e276c51747591a8141d38f8cd285befa7102333d
+research/cow	快照与恢复	待核	写时复制与宿主机内存记账	ai_sandbox/cubesandbox/benchmark/analysis/cubesandbox-cow-memory-accounting-model.md	3d981387fa0e5be73371808f83c107361d6ca83f806ff8f209268cc2fc9884bc
+research/arm-x86	跨平台机制	待核	ARM64 与 x86 架构差异	ai_sandbox/micro-vm-analysis/arm64-x86-cross-project-matrix.md	9a95a6e3b3c10b21c32232906c0aad31667c26b47f298eb60d654a69b5f9e9b2
+research/boot	跨平台机制	待核	启动路径与控制面	ai_sandbox/micro-vm-analysis/boot-control-plane-cross-project.md	46c49106855526419198bbce01b34468c20158396604971869769db36d73afac
+research/protected	跨平台机制	待核	机密计算与受保护虚拟机	ai_sandbox/micro-vm-analysis/coco-pvm-protected-vm-cross-project.md	b4d2a6172b9346d7862b25b800f62b18ee1e351d2762320bb1cc832e547fbb24
+research/cpu	跨平台机制	待核	CPU、中断控制器与机器描述	ai_sandbox/micro-vm-analysis/cpu-interrupt-machine-cross-project.md	6606806523a2617dc8a90b6297bb21e4777fd20c2f924ea66bad627821d04352
+research/devices	跨平台机制	待核	设备模型与隔离边界	ai_sandbox/micro-vm-analysis/device-model-isolation-cross-project.md	bcbdc4df3909c08676bda7b36af8d826407210ce02005dde48ad8d0f5dc5d76e
+research/guest	跨平台机制	待核	Guest Agent 与运行时语义	ai_sandbox/micro-vm-analysis/guest-agent-runtime-cross-project.md	3cfa138899d4a763f5666e3955d7796bfb4105f105dff05847c20918d835dd1f
+research/dma	跨平台机制	待核	客户机内存与地址转换	ai_sandbox/micro-vm-analysis/guest-memory-dma-iommu-cross-project.md	b8f45459249ad429f2310e16613291061bef21b98a5db8a2dd3752654b0dd924
+research/kvm	跨平台机制	待核	Hypervisor 与 KVM 执行边界	ai_sandbox/micro-vm-analysis/hypervisor-kvm-vcpu-cross-project.md	26d4daa0890eb22ae7d9440990e9da5357eed0470b4b2679ae65822de186dfc1
+research/interrupts	跨平台机制	待核	中断与事件通知	ai_sandbox/micro-vm-analysis/interrupt-event-notification-cross-project.md	498a991cb02202f667a4bc7bab8cedd1eb9294c5f06c768e2813c48a508a2db1
+research/network	跨平台机制	待核	网络与连接模型	ai_sandbox/micro-vm-analysis/network-connectivity-cross-project.md	1558536295981bc29e2620dadee72db803e6cfcd86b4f510efe0bacf27706e7b
+research/perf	跨平台机制	待核	性能设计的依据	ai_sandbox/micro-vm-analysis/performance-design-basis-cross-project.md	ec32d9f6e36b7c1b59780df8ab131b43e2f63c3d6c841bb3157dce799c403a63
+research/qos	跨平台机制	待核	资源管理与服务质量	ai_sandbox/micro-vm-analysis/resource-qos-cross-project.md	583411c16065b5c959e1e0a839a9ba849b024b0ec2ef606bff8d83505d60a7fc
+research/hotplug	跨平台机制	待核	运行时控制与热插拔	ai_sandbox/micro-vm-analysis/runtime-control-hotplug-cross-project.md	e045771434ea9048db7318e33d52f157fcc7468ad5082e613d5247e8c8bc1ed1
+research/isolation	跨平台机制	待核	安全隔离边界	ai_sandbox/micro-vm-analysis/security-isolation-cross-project.md	a5e42e660a9d28735327da4e0ae040c15b5daff994cd254145321ab520d3c0a9
+research/storage	跨平台机制	待核	存储与共享文件系统	ai_sandbox/micro-vm-analysis/storage-rootfs-sharefs-cross-project.md	eb69c6e033be12536c23ebe79df98d98f893d3177a0213bb3869eec2e42ec743
+research/virtio	跨平台机制	待核	virtio 传输与数据路径	ai_sandbox/micro-vm-analysis/virtio-data-path-cross-project.md	352383b2459e0c8b1a07ada92aeffd2c4d3be1628f000f7c44a30f650f4265fe
+research/catalog	负载选择	待核	Agent 基准分类与用途	research/agent_benchmark_catalog.md	69e4575cf1353dd296c5eaa6667a61963f96e9b85431b6487eea3aeed66d1940
+research/toolkit	负载选择	待核	无模型 CPU 测试工具包	research/agent_cpu_sandbox_toolkit/README.md	48360a77d4b5b142d4db659ab4008a14baf193123d6239ead908d1757d8f12a9
+research/alphaeval	负载选择	待核	AlphaEval 评估方法	research/alphaeval_core_summary.md	f0a401282f927c4e2b9918ecedfe5b995775b972a4df17e52d9251a7d28f76d9
+research/cpu-tasks	负载选择	待核	Agent 评估中的 CPU 负载	research/cpu_agent_benchmark_report.md	14c5c9440f95a4cef31837a0d31f8a9ea1819d76b2bbd5e018518c1c13983bb8
+research/selection	负载选择	待核	如何筛选 CPU 密集型任务	research/cpu_focused_benchmark_filter.md	c9ba225ac3ecbe194384022f4ba3347bfd50603b941405d4c4927c0a6d64f69e
+research/conditions	负载选择	待核	沙箱 CPU 测试条件	research/sandbox_benchmark_test_conditions.md	82219c39d1db016474921ee58628117af4824a424a384447b5ad0170da887bf8
+research/swe	负载选择	待核	SWE-bench 无模型用例筛选	research/swe_bench_task_filter_v0.md	8993ec5bf98f532ce7fb0424b4d2167064315279d2272fd0a8e6d1725d72d4da
+research/long-task	负载选择	待核	Terminal-Bench 长任务候选	research/terminal_bench_long_task_candidates.md	b8c97c62880c4e4169665838126c055a95c13fbf7fbc4dcd2be8771cfd8af123
+research/p2p	设计提案	草稿	P2P 制品传输设计	ai_sandbox/agentenv/p2p-design.md	43bb5bb4d152c898904aeeaf7835d58335258c2cc5a26a19b331f71a2d24e83a
+research/swe-design	设计提案	草稿	SWE-bench CPU 测试工具设计	research/swe_cpu_benchmark_tool_design.md	967d3ba5ee3e23a05757ecfe698720fe06ab15e6c42041789af0647cf1254b4b
+research/framework	设计提案	草稿	代理与资源协调框架设计	design.md	89ff52f9ba86899ed4017511503a20c4498b18a165856daac6098d91464f6247
+experiments/java	Java离线回放	已验证	Java 离线回放｜裸机与单沙箱	ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/README.md	b871fdce86a2dee56a814110654cd0e67fb5e372093c26246b2200e754ebeee8
+experiments/brief	Java离线回放	已验证	Java 回放简报与汇报图表	ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/report/java-performance-brief.md	17b0633af40f8819240271c22010d0027964301e01b90506be3e4a02f181c90d
+experiments/dependencies	Java离线回放	待核	Java 回放依赖与镜像清单	ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/DEPENDENCIES.md	c0d64760823f385151c11cde1477c85d121257e6995f8de42fcdba68a04c65be
+experiments/timer	创建时延	待核	CubeSandbox 百并发创建与定时器对照	ai_sandbox/cubesandbox/perf/reports/v071-arm-a-c100-pr32614-20261221/REPORT.md	5ac849dad3a9691bba02dd7ff6602711665aa64bdaa4b2adbd1d4b8df5b695e0
+experiments/timer-evidence	创建时延	待核	百并发创建的证据与复算	ai_sandbox/cubesandbox/perf/reports/v071-arm-a-c100-pr32614-20261221/EVIDENCE.md	59fd1e15a161720fb55793eddb0027a6ba4f1332c65d167ca7dfbe9ef37c3605
+experiments/stages	创建时延	待核	Template 启动阶段与计时口径	ai_sandbox/cubesandbox/perf/scripts_v071/STAGES.md	2822463f25a9ce2265edcb35636b9794c85c5b4524ba9c055d36ab3fc34da656
+experiments/container	创建时延	待核	容器启动与沙箱创建路径	ai_sandbox/cubesandbox/perf/CUBESANDBOX_RUNCONTAINER_PROBE_CALL_CHAIN.md	3f16b3c247ada9cc38077ed9ec5a2ed86f9d59ef864c349b82e55389b4711057
+experiments/readiness	创建时延	待核	Template 并发就绪判定	ai_sandbox/cubesandbox/CUBESANDBOX_READINESS_INITIAL_ROOT_CAUSE_ANALYSIS_20260728.md	daa3d1110e090b27ab3afc4eecfe40fd6ae7c6d4c49bca1150fa845c270b930b
+experiments/correction	资源与记账	待核	Cubelet 的 cgroup v1 采集勘误	ai_sandbox/cubesandbox/benchmark/analysis/cubelet-cgroup-v1-collection-erratum.md	f9382c8581f2b3ad287de5f06bdfe56224f3bb44d0430d3f0017eba7e5920d4c
+experiments/metrics	资源与记账	待核	Cubelet 十五轮指标快照	cube-bench-go-numa-20261016/cubelet-metrics.md	dcba683a47a68b747fa213445cac9bb5437c2d4f468ad70f5c72acc3e1e44129
+experiments/audit	资源与记账	待核	Go 与 NUMA 十五轮数据审计	cube-bench-go-numa-20261016/data-audit.md	26318ec1a5d9b2b89c7727e0840c15356f5b811972ab95bec372de21efb402ca
+experiments/numa	资源与记账	待核	Go 与 NUMA 三种配置汇总	cube-bench-go-numa-20261016/results.md	110f72e01c8f5ed2001dded9bc9644a0d770607aaa810f19a6301c36b60e86fd
+experiments/versions	资源与记账	待核	两个版本的六轮创建对比	cube-bench对比/report/REPORT.md	dec1cafc1d453bf6f548c76e5377b9d4b017bbb47d357303e8c9c25d788e5840
+experiments/identity	资源与记账	待核	cube-bench 版本一致性证据	cube-bench对比/version-evidence/v071-master/README.md	c63e01d62faca8671be084d7b18d40cb6bc2432b9a288421a910771e3a0f9ebf
+practice/migration	故障定位	待核	从高 iowait 追到 NUMA 页迁移	ai_sandbox/cubesandbox/perf/CUBESANDBOX_TEMPLATE_STARTUP_NUMA_BALANCING_ANALYSIS.md	29111f18247f6bff0aa4d3fe1131b9b060a807e7b77fbde01f1c94cf31d52bb9
+practice/gic	故障定位	待核	Arm GIC 与多核恢复	ai_sandbox/cubesandbox/CUBESANDBOX_ARM_GIC_BASICS_AND_CPU1_TICK_CHAIN_20260721.md	63b5e2a146fd45e4d4e43f2eb15c00638fda155f63bd6fddf322d957d89a3eae
+practice/precedent	故障定位	待核	多核恢复故障与上游先例	ai_sandbox/cubesandbox/CUBESANDBOX_CH_COMMUNITY_PRECEDENT_SURVEY_20260721.md	8ecfda9df7961574c2ae4081e45ea5ea794df628bcea437572f45e41aa9b6d02
+practice/vgic	故障定位	待核	vGIC NMI-active 实验与假设检验	ai_sandbox/cubesandbox/bug-fixes/analysis/arm64-vgic-ap1r-nmi-active-20260731/EXPERIMENT_DESIGN_AND_ANALYSIS_CHAIN.md	5c376596d6c3917cbc817f0c61aea8365afd834b7e8826b73b09f2ac7130727c
+practice/tag	故障定位	待核	OpenCloudOS 内核标签核验	kvm/opencloudos-kernel-pr657-tag-verification.md	a01460468c99f4ec4768c692bfbf9401ed6398e0cd0d81a49714c3932ea3e446
+practice/kubectl	故障定位	草稿	kubectl cp 与反向代理排查笔记	bug-fix/bugfix-kubectl_cp.md	2ae23be14c17b9937eda9e1e832072f84421ebdf5283511ef014e27b3bf2f7d2
+practice/execsync	故障定位	草稿	ExecSync 反向代理差异笔记	bug-fix/bugfix-execSync.md	0afd0478a579b5366f4b5b2eed89a5ea97afe1c721ff63cc67f3bf0708c4a17b
+practice/network	采样方法	待核	ARM64 网络样本成熟度	ai_sandbox/micro-vm-analysis/arm64-network-evidence-maturity-matrix.md	dfbe64ffffa1ce48e7f0e7ab802dcaf1678772a74a1aea397e617ff59033ff52
+practice/network-runbook	采样方法	待核	ARM64 网络取样指南	ai_sandbox/micro-vm-analysis/arm64-network-sample-collection-runbook.md	52a2807dc391d7dc38178481b87b4d8c165fd161856d568fcc5b8e7a535925f7
+practice/risk	采样方法	待核	ARM64 非网络风险	ai_sandbox/micro-vm-analysis/arm64-non-network-risk-map.md	821ab2526e19205b0683024df0982c90adda48a4c1a45af67473614979f95058
+practice/gaps	采样方法	待核	非网络证据缺口	ai_sandbox/micro-vm-analysis/non-network-evidence-gaps.md	553ebe0a88e082bff910ac75e2727bdd3917726277918b3f795087f0e9dc892a
+practice/samples	采样方法	待核	非网络样本采集指南	ai_sandbox/micro-vm-analysis/non-network-sample-collection-runbook.md	1c34913c33fadfd34539dde12a716d108b7f966519806f8705056b8ea2d5d541
+practice/kata	Kata启动计时	待核	Kata 基础日志计时	kata-startup-latency-lite/README.md	8eb8b18bc5286ac1a8702d9102b10a2a2c77b8b1c9f4e4fda84f1cbfcf058b58
+practice/direct	Kata启动计时	待核	Kata 直接调用 CRI	kata-startup-latency-direct-lite/README.md	2db2980e5cb02e94a789db37c025e5fd686844ff08a91470530c5e00fc73f4e1
+practice/nydus	Kata启动计时	待核	Kata 直接调用 CRI 与 Nydus	kata-startup-latency-direct-nydus-lite/README.md	91b4aa89d6291e2e7f194fb7ac970718ca430d328da3561b487e2a7fcfb296fd
+practice/swe	SWE密度回放	待核	SWE 轨迹与密度测试边界	ai_sandbox/cubesandbox/benchmark/swe-replay-density/README.md	7775592021374b3752c5b41ab04dce08f81a34e0f3249958ebf29e55b341b76a
+practice/cube	SWE密度回放	待核	CubeSandbox 的 SWE 测试流程	ai_sandbox/cubesandbox/benchmark/swe-replay-density/CUBESANDBOX.md	ff9077bcf19d45b3c4795569596e53bb59570e6606fd93ae68af8cc879e3d06e
+practice/density	SWE密度回放	待核	密度测试准备与验收	ai_sandbox/cubesandbox/benchmark/swe-replay-density/docs/CUBESANDBOX_DENSITY_GUIDE.md	4f4f7b91cf821e84b48202c4cb6a74d9e6d266494589e49fbb661a01c733c2df
+practice/cloud	工程方法	待核	Cloud Hypervisor 与 Nydus 配置	ai_sandbox/kata-containers/07-Cloud-Hypervisor-Nydus-配置与优化指南.md	d3336fd6363244d2ebd9ea15d1512316264c7bac70546e4904480d867610b3b9
+practice/tap	工程方法	待核	Kunpeng TAP 二进制与镜像构建	ai_sandbox/kata-containers/kunpeng-tap-pcore-biding-binary-and-image-build-guide.md	2ef380cb95e9faccc17757dbd7d3044b346db33ad8d85950dcc5cfa648867b4e
+practice/klog	工程方法	待核	klog 日志实践	klog日志实践.md	69dd8749a91850e1c62b70188d818bf3853defb8e47039534516fa3fe864af67
+practice/writing	工程方法	待核	设计文档写作参考	软件工程/如何编写设计文档.md	7165b5746304475f33383cd40717d2016080bdcdeac194ec7f68707e72714bdb
+practice/refactor	工程方法	待核	重构与测试	软件工程/重构.md	d531b4c7fd07973a56c3fba4e5f7e70fa909e3022a6be18dfb0f90a35384b02d
+archive/java	结论更正	被替代	Java 离线回放的旧基线为何被替代	site/java-history.md	b48bc7701132a37fc5d067d0221eb5e26c6e7fb89626faed59bf3942c56eafc0
+archive/pr4	创建时延	归档	ARM64 创建复测与瓶颈采样	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-pr4-agentwarn-unbound-20261019/REPORT.md	5ac4dc7efd4fc9d27e31ab5de7de8e3edbafcdcc9f0a2ee51c9b578736a5e8b3
+archive/x86	创建时延	归档	x86 机型 B 持续运行服务复测	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-current-profiler-20261029/REPORT.md	43b93d0a557e604003601caf644d9ffc014aea669cc6e786fd3764795833f257
+archive/x86-stages	创建时延	归档	x86 机型 B 的阶段与尾部	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-current-profiler-20261029/STAGES.md	449e69d16cad868c46a5de6d0f4c7ccf522168f67992138ee5e30f39ce0c85c7
+archive/comparison	创建时延	归档	x86 机型 B 分析器对照	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/COMPARISON.md	f03f49410a585caba300adc3b12edebd57b434ad33e77b35ce1e1f18cf5a23ec
+archive/profiler	创建时延	归档	x86 机型 B 入口时延与分析器	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/REPORT.md	c8479f80396937b5a67e20dbd1f073622cdc3aa0a8eab906b83ace504e534bcb
+archive/coverage	创建时延	归档	x86 机型 B 五轮阶段覆盖	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/STAGES.md	9e467408025a0cf06ea4187779ff0a96607c79eba2324400e7950e3a0cefac32
+archive/service-scope	创建时延	归档	持续运行服务的公开范围	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-current-profiler-20261029/PUBLICATION.md	990f64fd492a90dcd96f987983d298554f2a42ea5684d51a505c4c73af100c43
+archive/projection	创建时延	归档	持续运行服务的数表字段	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-current-profiler-20261029/data/DATA-PROJECTION.zh-CN.md	371a94ac604efd8b60acf8507a6f7fbc213086b8b0f1b4416fc846f67fe56ef3
+archive/repair	创建时延	归档	分析器对照的采集异常与更正	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/EXECUTION-NOTES.md	b6dd30186dfb1d491fa50405ce670039f0492e4c0a431023d9980ea8c96019ad
+archive/publication	创建时延	归档	分析器对照的证据边界	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/PUBLICATION.md	00ced1131319e767acd7d776de1ad5e6c92241920a2cf2777652390da68fbfd2
+archive/trace	创建时延	归档	追加的 Go 运行时轨迹未采集	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/RUNTIME-TRACE-STATUS.md	096f489f40cfda471596cb66938afb7c64517d1cec17897745405a7de63e475a
+archive/samples	创建时延	归档	分析器对照的采样与统计	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/data/README.zh-CN.md	62ead0dc791a5a5bb119d88af76014525c0dd3b41e8c6d805b3a86f176c15fd5
+archive/binaries	创建时延	归档	分析器对照的构建与版本	ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/evidence/BUILD-AND-ENVIRONMENT.zh-CN.md	4910fdaafacd5201d08eb34d595e4d8b9fd03706c7331b8d1718f8e917d11b99
+archive/audit	创建时延	归档	早期分析脚本与计时审计	ai_sandbox/cubesandbox/perf/scripts_v071/AUDIT_V2.md	b872e80b1d1b02cb17a772ffdc685fc88e3cdefc39cafd14c589fe6a617c7944
+archive/changes	版本记录	归档	CubeSandbox v16 与 v0.5.1 差异	ai_sandbox/cubesandbox/CUBESANDBOX_V16_VS_COMMUNITY_V051_CHANGE_ANALYSIS_20260722.md	0178ae6bb27c7405ce63ca0ede187ebdc22dc955f3e860bf28efc559845e294b
+archive/agent	版本记录	归档	2026 年 6 月的 Agent 产品调研	research/agent_ai_trend/OpenAI_Anthropic_Agentic_AI_业务布局与演进报告.md	8d650f439ea66e7de78b2e9f7edc72367db4d65d6d6d4276dcb087e5598b6967
+archive/cloud	版本记录	归档	云原生技术进展摘录	Paperwork/cloud-native-report-2026-02.md	3473fcee280844aee8277391892ab0cc747a672aa3b17609c7d54707bd28a1c4
+archive/trends	版本记录	归档	云原生趋势资料汇编	cloud-native-trends-report.md	4a46d337fb53bafa16a37d7b31045952079c7362b5bf926a23caeea0c2183256
+files/sandbox-create-overview.svg				ai_sandbox/E2B/diagrams/e2b-architecture/sandbox-create-overview.svg	024bebabe4a04e5131da7cb5d83aa20973b1c4247c6dd8af20586da69da59aae
+files/sandbox-create-sequence-detailed.svg				ai_sandbox/E2B/diagrams/e2b-architecture/sandbox-create-sequence-detailed.svg	6912c2f1560339820b22527262177859a6b7a2b9ce2baad64255f510c2ed7152
+files/compact-nydus-fs-drivers-comparison.svg				ai_sandbox/diagrams/e2b-architecture/themes/solarized-light/nydus-fs-drivers-comparison.svg	7fe1f4011bce20fb5112bdb0fa4a178e1c08a7ba156172596ff8a202c927f0ed
+files/nydus-fs-drivers-comparison.svg				ai_sandbox/nydus/docs/images/nydus-fs-drivers-comparison.svg	47ee398a64b29a5e2312aa948ede2cb767ba908460d16c4e42383e3a5c924562
+files/nydus-image-startup-lazyload-flow.svg				ai_sandbox/nydus/docs/images/nydus-image-startup-lazyload-flow.svg	58aa5eb95430ddd857f2cb9b8a8b556d558f11f180bbfaf474857707d2972417
+files/template-startup-stages.svg				ai_sandbox/cubesandbox/perf/scripts_v071/diagrams/template-startup-stages.svg	0433490971f6e6cc922cb4c8bd496e01f238a293be75ceab6456ee6c14e918f7
+files/offline.png				ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/report/figures/offline.png	281630385c753eb3faf0662b6879a41dd8372f40cbdfd648ba09cf74bb40bcc4
+files/hosts.png				ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/report/figures/hosts.png	7e37963bfe53dcea4e8eeebb251bfcffc5cd05fc2807928968aab1637bf771b6
+files/workload.png				ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/report/figures/workload.png	577195dc4aadeb3ee5aea42e34ab86f36532bc238648cc31b4e8f2a7868e5b46
+files/batch.png				ai_sandbox/cubesandbox/perf/reports/v071-arm-a-c100-pr32614-20261221/batch.png	3138186cd3daf3cfc58b223575a02f5d5af2a106667a91cdf7acfa5132d34095
+files/latency.png				ai_sandbox/cubesandbox/perf/reports/v071-arm-a-c100-pr32614-20261221/latency.png	f4c7cefad1652d2a71390cb10f89a3b2af14540f9047bb644fe1f602f8909cc6
+files/image-1.png				kubelet源代码解析/image-1.png	75b1b5b52b029c176d9b52262defbf7a4bca9130e47f784c9a65ea7b41f84b22
+files/rust_virtio_vhost_libs_20230203144854.png				virtualization/virtio/img/rust_virtio_vhost_libs_20230203144854.png	a954d2a7b8e0498c5f0c06e67a3f64e33b1dd5557676d6e1feeeeca0e83d2686
+files/rust_virtio_vhost_libs_20230203170841.png				virtualization/virtio/img/rust_virtio_vhost_libs_20230203170841.png	34be9260e3d2e40e41720a043c9f33c7a66a3021763e68eeec5bf1c0cfc2f773
+files/rust_virtio_vhost_libs_20230206095715.png				virtualization/virtio/img/rust_virtio_vhost_libs_20230206095715.png	4be95969675058be9a5f76d1a109cba421d391b6600196b4a96e1cb60e8dc3f0
+files/java-brief.pdf				ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/report/java-performance-brief.pdf	7becdf18c48a831cd32798963a78d7a413afc65d350ff9106eb81022b9ca4b43
+files/java-single.csv				ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/data/aligned/single.csv	96fe6a7c4da252dcae6b8063127ffbac8306ccc771a93b848137d4dd875fe75f
+files/java-same_setting.csv				ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/data/aligned/same_setting.csv	f1da5398436431e5934f5f7ca41e63ac8c2d927f707cc3102a0329312500ce87
+files/java-summary.csv				ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/data/workload/summary.csv	479145789697462673299e33820878e39be077e5391010e01b00c75a8635d827
+files/java-steps.csv				ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/data/workload/steps.csv	79ea76e34910429a81eeb9e4b50b7bb2e9cd5db0ed406cfa6371086b08147a61
+files/timer-rounds.csv				ai_sandbox/cubesandbox/perf/reports/v071-arm-a-c100-pr32614-20261221/data/rounds.csv	14f52bc60d23db3fce56af4bab1d9f1454a6803b60c1bdb20249bd405764ab98
+files/timer-requests.csv				ai_sandbox/cubesandbox/perf/reports/v071-arm-a-c100-pr32614-20261221/data/requests.csv	af95f8339695fb1b14d7ec0d9450113e7ccb982d1a29829cb66180686d50478e
+files/timer-summary.csv				ai_sandbox/cubesandbox/perf/reports/v071-arm-a-c100-pr32614-20261221/data/summary.csv	9478c71a4a00e9fc3a7036712ba1a55757295d0b04c655645ee8961ab0805ee3
+files/profiler-rounds.csv				ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/data/rounds.csv	6d68d66663001c2a6fe8cc742f2e28d6a811cb12230be9b4e00f287bb33e7db0
+files/profiler-contrasts.csv				ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/data/contrasts.csv	8db659be395a073ddea44245cc2650620f872fbbe43b2a51723417924ce7243f
+files/profiler-stage-rounds.csv				ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-frontdoor-profiler-20261029/data/stage-rounds.csv	e61c8c40bec88295d97f8befee05c3b6b078c813bf9c7e7363de4347f0846bb1
+files/service-rounds.csv				ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-current-profiler-20261029/data/rounds.csv	d561d638c9d8666ba3c5acd1d3f6faa5eadb11601a340a59a63f703cf3a0fbe7
+files/service-stage-rounds.csv				ai_sandbox/cubesandbox/perf/reports/v071-c100n100-x86-b-current-profiler-20261029/data/stage-rounds.csv	161b11a29c33e7d3528b7c860ef8fdd562a1b3dcb535c1871d0b7ec3b55009e6
