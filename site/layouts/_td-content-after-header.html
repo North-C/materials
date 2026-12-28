@@ -3,6 +3,7 @@
   <div class="stamp"><strong>{{ .Params.state }}</strong> {{ .Params.topic }} {{ if not .Lastmod.IsZero }} · 更新 {{ .Lastmod.Format "2006-01-02" }}{{ else }} · 更新日期待核{{ end }}</div>
   {{ with index hugo.Data.reading.topics .Params.topic }}<p>{{ . | markdownify }}</p>{{ end }}
   {{ with index hugo.Data.reading.pages $key }}<div>{{ . | markdownify }}</div>{{ end }}
+  {{ if .Params.edited }}<p class="fine">阅读副本已省略部分环境信息、标识或操作片段。命令可能不完整，复核时请查原件。</p>{{ end }}
   {{ with .Params.gaps }}<details><summary>原文引用范围</summary>
     {{ range $key, $n := . }}{{ $key }} {{ $n }} 处。{{ end }}
     仅统计识别出的行内引用。代码示例中的文件名不代表可下载的附件。

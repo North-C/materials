@@ -21,11 +21,14 @@
       <a href="/research/landscape/">从平台架构看，快照保存了什么？</a>
       <a href="/practice/migration/">高 iowait 能说明磁盘忙吗？</a>
       <a href="/practice/kata/">Kata 的三种启动计时如何选择？</a>
+      <a href="/practice/kunpeng-tap/">Kunpeng TAP 两个版本如何分别验收？</a>
+      <a href="/research/evolution/">CubeSandbox 的组件和存储如何演进？</a>
+      <a href="/research/observability/">虚拟机故障先查哪一层日志？</a>
       <a href="/experiments/correction/">哪项 Cubelet 内存统计已更正？</a>
     </section>
     <section>
       <h2>最近更新</h2>
-      {{ range first 5 (where site.RegularPages.ByLastmod.Reverse "Section" "ne" "archive") }}
+      {{ range first 8 (where site.RegularPages.ByLastmod.Reverse "Section" "ne" "archive") }}
         <a href="{{ .RelPermalink }}"><time>{{ .Lastmod.Format "01-02" }}</time>{{ .Title }}</a>
       {{ end }}
     </section>

@@ -14,9 +14,28 @@ topics:
     [运行时快照](/research/snapshot/) 与 [模板静止窗口](/research/quiesce/) 关注不同阶段。比较平台时看 [状态边界](/research/compare/)，排查故障时看 [多核恢复实验](/practice/vgic/)。
   跨平台机制: 按原文记录的实现阅读，兄弟仓库的源码和分析没有随站点收录。未固定版本的部分需另核源码。
   负载选择: 从 [基准分类](/research/catalog/) 选择任务，再看 [测试条件](/research/conditions/)。筛选建议不代表已实测。
+  版本演进: 从 [v0.5.1 到 v0.7.1](/research/evolution/) 看组件职责与存储变化，对照[快照状态](/research/snapshot-state/)和[阶段计时](/experiments/stages/)。原文按对应版本阅读。
+  平台对比: 先读[三平台的启动路径](/research/platforms/)，再查[跨项目观测入口](/research/observability/)和[恢复排查清单](/research/restore-check/)。仓库外源码定位仅作线索。
+  拓扑资源分配: 先核对 [Kunpeng TAP 构建条件](/practice/tap/)，再按[双版本指南](/practice/kunpeng-tap/)选择接口和指标。部署和运行操作会改变节点状态，本站未执行。
+  恢复故障: 这些记录保留早期假设与观测。判断原因请先看 [7 月 31 日修正](/practice/vgic-fix/)、[两处修复的析因实验](/practice/vgic/)和[多模板验证](/practice/vgic-concurrency/)。旧文中的根因判断不能直接套用。
+  取证案例: 真实基线、异常归类与排查步骤有不同用途。按[样本索引](/practice/sample-index/)查场景，[取证清单](/practice/samples-matrix/)注明证据缺口。
+  现场取证: 按[证据记录模板](/practice/evidence-template/)准备采集。本文提供的是采集计划，不能据此宣布故障已经复现。
+  Kata运行时: 对照 [Kata 快照支持边界](/research/kata-snapshot/)与[三种启动计时流程](/practice/kata/)。设计、公告与源码说明均限原文对象。
+  基准用例: 先看[执行顺序](/research/test-sequence/)和[数据流](/research/test-images/)，再查[用例来源](/research/test-code/)。用例定义不代表测试已通过。
+  基准使用: 请先核对[镜像与来源](/practice/image-sources/)及[参数](/practice/parameters/)。不同运行器的结果不能合并。
+  采集与计时: 从[终端计时偏差](/practice/timing/)到[阶段定义](/experiments/stages/)，再看[采集方法](/practice/profiling/)。原脚本适用版本不同。
+  镜像与内核: 先区分[镜像与内核的职责](/practice/guest-layout/)。命令和补丁仅适用于对应版本，执行前需核对运行环境。
+  性能实验方法: 这些方法说明如何建立对照。目标、计划和历史报告中的现场操作均未在本站执行。
+  任务回放: 对照[候选任务](/research/task-filter/)、[回放方法](/practice/kata-tasks/)与[概念验证结果](/experiments/terminal-poc/)。
+  回放与密度: 单步超时、整条轨迹完成、结果等价是不同条件。请按实验各自的分母和验收标准阅读。
+  对比条件: 对照[组件来源](/experiments/binaries/)、[内核补丁](/experiments/kernel-patches/)和[生效配置](/experiments/go-matrix/)，避免将多项变化归因于一种机制。
+  镜像与启动: 仅保留该测试环境的历史观察。请将[镜像身份](/practice/guest-layout/)和[恢复故障修正](/practice/vgic-fix/)分开核对。
+  核心性能: 只适用于原报告的版本、模板和批次。部分运行被中止，覆盖范围以各报告的成功、失败和排除记录为准。
   设计提案: 仅记录目标与方案。实现、部署及测量状态待核。
   Java离线回放: |
     [主报告](/experiments/java/) · [三页简报](/experiments/brief/) · [简报 PDF](/files/java-brief.pdf) · [依赖清单](/experiments/dependencies/) · [对照更正](/archive/java/)
+
+    **指南用于操作，12 月 24 日的参考耗时不能复现本页数字。** 那批裸机使用宿主机 Bash，单沙箱写入沙箱磁盘，参考值只能检查数量级。核对本页同机结果请用 [12 月 25 日逐次记录](https://github.com/North-C/density-bench/blob/main/datasets/arm-a-java-quota-20261225/runs.csv) 和 [同机汇总](/files/java-same_setting.csv)。跨机裸机只公开了[汇总表](/files/java-single.csv)。
 
     [原始数据与统计脚本](https://github.com/North-C/density-bench/tree/main/datasets/arm-a-java-quota-20261225) · [唯一复现指南](https://github.com/North-C/java-replay-bench/blob/main/docs/reproduction-guide.zh-CN.md)
   创建时延: >-
@@ -31,6 +50,28 @@ topics:
   工程方法: 按原文版本核对依赖和操作范围。站点未运行这些命令。
   版本记录: 文中版本与趋势判断仅作历史参考，未按当前发布状态重核。
 pages:
+  practice/kunpeng-tap: |
+    **两个版本分开验收。** 工作节点的 [release-0.2](/practice/kunpeng-tap/#3-release-02cri-代理模式手工测试步骤工作节点) 使用 CRI 代理，控制面节点的 [release-0.3](/practice/kunpeng-tap/#4-release-03nri-模式手工测试步骤控制面节点) 使用 NRI。两个版本分别有 11 和 6 个用例。核对 allocated_millicores 时，前者按 CPU 上限统计，后者按 CPU 请求统计。不能直接对比两版数值。
+  practice/tap: 完成二进制和镜像准备后，转到[双版本测试与指标验收](/practice/kunpeng-tap/)。
+  research/juicefs-ub: 原文讨论共享卷存放镜像与跨节点获取冷数据的方案，尚未完成概念验证。保留[提案图](/files/juicefs-proposal.png)。原现状图含部署路径，未随站点提供。请对照[存储机制](/research/storage/)和[版本演进](/research/evolution/)阅读。
+  research/evolution: 先比较模板与存储的变化，再判断旧测试是否适用。跨节点镜像设计见[尚未测量的 JuiceFS 提案](/research/juicefs-ub/)，日志证据见[观测与诊断](/research/observability/)。
+  research/observability: 从进程日志、设备指标到客户机可见性，先确定证据所在层次。再查 [CubeSandbox 阶段指标](/practice/profiler-code/)或[网络失败签名](/practice/signatures/)。
+  research/e2b-interpreter: 这是根目录的代码解释器分析。[平台目录版](/research/e2b-infra/)在第 4.4 节增加架构专题，未发现两版互相替代的说明。
+  research/e2b-infra: 与[概览版](/research/e2b-interpreter/)有较多相同段落。本版另有模板管理、虚拟机生命周期和网络专题，配合[启动流程](/research/e2b-start/)阅读。
+  research/e2b: 对照[代码解释器概览](/research/e2b-interpreter/)和[含架构专题的版本](/research/e2b-infra/)，两篇同题异文均保留。
+  research/arm-port: 另有[英文版](/research/arm-en/)，两份内容均保留原语言。
+  research/arm-en: 参见[中文适配记录](/research/arm-port/)。
+  research/kata-advisory: 保留历史公告的影响范围，未收录操作性复现实例。另见[设备权限背景](/research/kata-filesystem/)。
+  experiments/swe-density: 这里比较 SWE 轨迹的密度与超时，并非[两条 Java 单实例轨迹](/experiments/java/)。[汇总表](/files/swe-runs.csv)与[采集说明](/practice/swe-data/)应一起核对。
+  experiments/memory-footprint: 读取组件表时优先采用 [Cubelet 的 cgroup v1 勘误](/experiments/correction/)，原始组件读数不能直接用于推导进程内存。
+  experiments/memory-current: 请对照[内存测量方法](/practice/memory-method/)与[采集勘误](/experiments/correction/)。原文件名包含机器标识，站内仅提供阅读副本。
+  archive/timer-hypothesis: 这份早期报告把物理定时器中断卡住视为根因。[后续验证](/practice/vgic-fix/)将物理中断停止归为下游表现，修复针对虚拟中断状态的两处注入路径。
+  practice/tuning: 原文的第 5.1 节包含机器恢复、运行时修改和回退命令。此处只保留其适用前提，未收录现场操作。
+  archive/restore-prior: 原报告的判断已由[后续修复报告](/practice/vgic-fix/)修正，保留故障现象及当时的排除过程。
+  archive/storage: 按在用数据盘容量区分两台主机。960 GB 数据盘取五轮中位数，3.2 TB 数据盘取历史单轮。此页省略现场设备清单与操作记录。磁盘测试不能直接解释创建时延或预测换盘收益。精确机器对应关系仅保留于原件。
+  archive/aborted: 原运行因连续失败中止，没有可用于比较的核心性能样本。
+  archive/gic-results: 请同时核对[统计口径与样本范围](/archive/gic-evidence/)和[性能数表](/files/gicv3.csv)。
+  archive/create-v051: 比较[重启后的复测](/archive/retest-v051/)时仍需保留两批的失败记录。
   experiments/java: |
     **同一设置下单沙箱耗时较长。** ARM 机型 A 不绑核，限 2 CPU 和 4 GiB。每组 6 次正式回放，单沙箱命令总耗时中位数比裸机高 15.84%（JDBC）和 10.58%（OpenRefine）。已按公开逐次记录复算这两项差值，不能把全部差异归为虚拟化开销。
 
@@ -44,8 +85,9 @@ pages:
     [逐批数据](/files/timer-rounds.csv) · [逐请求样本](/files/timer-requests.csv) · [汇总](/files/timer-summary.csv) · [复核边界](/experiments/timer-evidence/)。仅测创建，未覆盖业务就绪。
   research/compare: 先确认快照保存的是虚拟机、运行时还是平台元数据。兄弟仓库的源码定位只作线索，未验证对应版本。
   research/restore: 原引用的调用链图未在对应位置找到。可对照 [运行机制](/research/snapshot/) 与 [内核机制](/research/snapshot-kernel/) 阅读。
-  practice/nydus: 原文的迁移说明和两组运行结果使用本机链接。仓库同目录有 MIGRATION.md，未纳入站点。两组结果未在跟踪文件中找到。
+  practice/nydus: 原文的本机链接已对应到[迁移清单](/practice/nydus-port/)。两组运行结果未在跟踪文件中找到。
   practice/precedent: 上游相似问题只能提供假设。内核与虚拟机监控器分别修复的结果见 [析因实验](/practice/vgic/)。
+  practice/vgic-fix: 原报告明确修正[前序因果链](/archive/restore-prior/)。两处修复针对恢复期间的异常状态，容器创建超时另查。[数据对应关系](/practice/vgic-data/)只覆盖留存部分。
   practice/vgic: 原报告第 8 阶段记录两处同时修复后串行通过 20 次，单独修复各通过 5 次，每组均测试 20 次。仓库仅有部分关键记录，原文所指的完整远端结果目录缺失。该结论只针对恢复故障，未消除容器创建超时。
   practice/migration: 本例的等待栈和页迁移计数支持 NUMA 页迁移解释。单看 iowait 无法作出该判断。
   archive/changes: 原文的 11 处远端结果引用和 17 处证据引用在此版本中缺件，版本差异仅供追溯。

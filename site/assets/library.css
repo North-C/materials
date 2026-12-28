@@ -30,6 +30,8 @@
 .context p,.context details { margin:.6rem 0 0; }
 .context strong { color:var(--jade); margin-right:.4em; }
 .also { margin-bottom:1.5rem; }
+.subject-nav { display:flex; flex-wrap:wrap; gap:.6rem 1.3rem; padding-block:1rem; }
+.subject-nav a { font-size:.93rem; }
 .td-content .reading-list { padding:0; }
 .reading-list li { border-bottom:1px solid var(--rule); padding:.6rem 0; flex-wrap:nowrap; }
 .reading-list small { flex:none; }

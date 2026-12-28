@@ -2,8 +2,12 @@
 <div class="td-content">
   {{ partial "page-title.html" . }}
   <p>{{ index hugo.Data.reading.sections .Section | markdownify }}</p>
-  {{ range .RegularPages.GroupByParam "topic" }}
-    <h2>{{ .Key }}</h2>
+  {{ $groups := .RegularPages.GroupByParam "topic" }}
+  <nav class="subject-nav" aria-label="跳到专题">{{ range $groups }}
+    <a href="#{{ .Key | anchorize }}">{{ .Key }} ({{ len .Pages }})</a>
+  {{ end }}</nav>
+  {{ range $groups }}
+    <h2 id="{{ .Key | anchorize }}">{{ .Key }}</h2>
     <ul class="reading-list">{{ range .Pages.ByWeight }}
       <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><small>{{ .Params.state }}</small></li>
     {{ end }}</ul>
