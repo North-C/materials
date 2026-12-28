@@ -1,0 +1,11 @@
+{{/* The active topic is page-specific, even for sections with a cached OINK tree. */}}
+<div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="{{ T "ui_sidebar_nav" }}"
+       data-td-sidebar-root-id="{{ .FirstSection.RelPermalink }}">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      {{ partial "shell/sidebar-node.html" (dict "page" . "section" .FirstSection
+          "treeRoot" true "iconPolicy" "all" "active" .IsSection) }}
+    </ul>
+    {{ partial "topic-groups.html" (dict "page" . "sidebar" true) }}
+  </nav>
+</div>

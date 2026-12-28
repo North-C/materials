@@ -2,15 +2,17 @@
 <div class="td-content">
   {{ partial "page-title.html" . }}
   <p>{{ index hugo.Data.reading.sections .Section | markdownify }}</p>
-  {{ $groups := .RegularPages.GroupByParam "topic" }}
-  <nav class="subject-nav" aria-label="跳到专题">{{ range $groups }}
-    <a href="#{{ .Key | anchorize }}">{{ .Key }} ({{ len .Pages }})</a>
-  {{ end }}</nav>
-  {{ range $groups }}
-    <h2 id="{{ .Key | anchorize }}">{{ .Key }}</h2>
-    <ul class="reading-list">{{ range .Pages.ByWeight }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><small>{{ .Params.state }}</small></li>
-    {{ end }}</ul>
-  {{ end }}
+  {{ partial "topic-groups.html" (dict "page" . "sidebar" false) }}
 </div>
+<script>
+  // Keep expansion local to this history entry. Fresh visits start collapsed.
+  const groups = Array.from(document.querySelectorAll("details.topic-group"));
+  if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+    for (const group of groups) group.open = history.state?.openTopics?.includes(group.id) ?? false;
+  }
+  for (const group of groups) group.addEventListener("toggle", () => {
+    const openTopics = groups.filter(item => item.open).map(item => item.id);
+    history.replaceState({ ...history.state, openTopics }, "");
+  });
+</script>
 {{ end }}
